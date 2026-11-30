@@ -48,7 +48,7 @@ const Policy = () => {
                 Terms & Policies
               </h1>
               <p className="text-muted-foreground font-inter">
-                Updated on 17 August 2026
+                Updated on 30 November 2026
               </p>
             </div>
 
