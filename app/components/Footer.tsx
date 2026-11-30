@@ -79,7 +79,7 @@ const Footer = () => {
             <p className="text-slate-400 text-sm font-inter">© {__BUILD_YEAR__} Channex. All rights reserved.</p>
             <div className="flex space-x-6 text-sm text-slate-400">
               <a href="/policy#terms" className="hover:text-white transition-colors font-inter">Terms of Service</a>
-              <a href="/policy#privacy" className="hover:text-white transition-colors font-inter">Privacy Policy</a>
+              <a href="/privacy" className="hover:text-white transition-colors font-inter">Privacy Policy</a>
               <a href="/policy#security" className="hover:text-white transition-colors font-inter">Security Policy</a>
             </div>
           </div>
