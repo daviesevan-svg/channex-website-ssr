@@ -28,7 +28,7 @@ const SecurityPolicy = () => {
             <strong>Platform data is hosted in the European Union.</strong> We use EU regions for the Channex platform and its databases, so the availability, rate and booking data you send us — including guest personal data — is stored in the EU.
           </p>
           <p>
-            Some supporting services we use, such as website analytics, may process limited data outside the EU. Where that involves a restricted transfer of personal data, we put the appropriate safeguards in place — see the International transfers section of our Privacy Policy. A current list of our subprocessors is available on request from support@channex.io.
+            Some supporting services we use may process limited data outside the EU. Where that involves a restricted transfer of personal data, we put the appropriate safeguards in place — see the International transfers section of our Privacy Policy. A current list of our subprocessors is available on request from support@channex.io.
           </p>
         </div>
 
