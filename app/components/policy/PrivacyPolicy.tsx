@@ -83,7 +83,7 @@ const PrivacyPolicy = () => {
             </div>
             <div>
               <p>
-                <strong>Google user data.</strong> If you sign in with Google or connect a Google account, we receive the Google account information you authorise. What that includes, and how we use, store, share, protect and delete it, is set out under "Google user data" below.
+                <strong>Google user data.</strong> If you sign in with Google, we receive your name, email address and Google account ID. How we use, store, share, protect and delete that information is set out under "Google user data" below.
               </p>
             </div>
           </div>
@@ -122,30 +122,30 @@ const PrivacyPolicy = () => {
         <div id="google-user-data">
           <h3 className="text-xl font-semibold text-foreground mb-3">Google user data</h3>
           <p>
-            When you choose to sign in with Google, or to connect a Google account to the Services, Google shares with us the Google user data you authorise on Google's consent screen. This section explains what that data is, and how we use, store, share, protect and delete it. It applies to information received from Google APIs. Website analytics cookies, including Google Analytics, are described separately under "Cookies and similar technologies" and are not Google account data.
+            Google is used only for sign-in. When you choose to sign in with Google, Google shares your basic profile — your name, email address and Google account ID — so we can authenticate you and create or sign you in to your Channex account. We do not use Google for any other purpose, and we do not access any other Google user data. This section explains how we use, store, share, protect and delete that information. It applies to information received from Google APIs.
           </p>
           <p className="mt-4">
-            Where you choose Google sign-in or a Google connection, our lawful basis is performance of our contract to provide the Services and, where the connection is optional, your consent. You can withdraw that consent at any time by revoking access, as described below. Withdrawing consent does not affect processing that took place before you withdrew it.
+            Where you choose to sign in with Google, our lawful basis is performance of our contract to provide the Services and your consent. You can withdraw that consent at any time by revoking access, as described below. Withdrawing consent does not affect processing that took place before you withdrew it.
           </p>
           <div className="mt-4 space-y-4">
             <div>
               <p>
-                <strong>What we access.</strong> Google account information you authorise, such as your name, email address and the account identifier Google associates with that sign-in or connection, and any other categories of Google user data listed on the consent screen for the feature you turn on. We request only the permissions that feature needs. We do not access Google user data you have not authorised.
+                <strong>What we access.</strong> Your name, your email address, and your Google account ID. That is the whole of the Google user data we access. We do not request access to any other Google data.
               </p>
             </div>
             <div>
               <p>
-                <strong>How we use it.</strong> We use Google user data only to provide or improve user-facing features of the Services that you have chosen — for example, to authenticate you, to create or sign you in to your Channex account, and to operate the Google connection you enabled. If a feature needs Google user data for a further purpose, we will describe that purpose before we ask you to authorise it. Other uses described in this policy, including marketing and analysis to develop new features, do not apply to information received from Google APIs.
+                <strong>How we use it.</strong> We use your name, email address and Google account ID only to authenticate you and to create or sign you in to your Channex account. We do not use them for any other purpose. Other uses described in this policy, including marketing and analysis to develop new features, do not apply to information received from Google APIs.
               </p>
             </div>
             <div>
               <p>
-                <strong>How we store it.</strong> Google user data we retain is stored with your Channex account. The platform and its databases are hosted in the European Union, as described under "International transfers". Where a connection needs a token or similar credential to keep working, we store that credential only so the connection you enabled can continue to function.
+                <strong>How we store it.</strong> Your name, email address and Google account ID are stored with your Channex account. The platform and its databases are hosted in the European Union, as described under "International transfers". Where Google issues a credential so the sign-in can complete, we store that credential only for that sign-in.
               </p>
             </div>
             <div>
               <p>
-                <strong>How we share it.</strong> We do not sell Google user data, and we do not transfer or disclose it to third parties for their own purposes. We share it only with service providers who process it on our instructions to host and operate the Services; with a party you direct us to share it with so that a feature you enabled can work; for security purposes, such as investigating abuse; to comply with applicable law; or as part of a merger, acquisition or sale of assets, with the notice described under "Business transfers". We do not transfer Google user data to advertising platforms, data brokers or information resellers.
+                <strong>How we share it.</strong> We do not sell Google user data, and we do not transfer or disclose it to third parties for their own purposes. We share it only with service providers who process it on our instructions to host and operate the Services; for security purposes, such as investigating abuse; to comply with applicable law; or as part of a merger, acquisition or sale of assets, with the notice described under "Business transfers". We do not transfer Google user data to advertising platforms, data brokers or information resellers.
               </p>
             </div>
             <div>
@@ -155,7 +155,7 @@ const PrivacyPolicy = () => {
             </div>
             <div>
               <p>
-                <strong>How long we keep it, and how to revoke access or ask for deletion.</strong> We keep Google user data only for as long as we need it to provide the feature you authorised. You can revoke Channex's access at any time from your Google Account permissions at <a href="https://myaccount.google.com/permissions" className="text-primary hover:text-primary/80" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>. Where the Services offer a control to disconnect a Google account, you can remove the connection there as well. After you revoke access or disconnect, we stop calling Google APIs for that connection and delete the Google user data we hold for it. Where we have stored a token or similar credential for that connection, we delete that credential too. Details that have become part of your Channex account, such as the name and email address on the account, are then kept under the same rules as other account and contact information, described under "How long we keep information" and in the Data Retention section of our Security Policy. You can ask us to delete Google user data by emailing support@channex.io. We will respond within one month, as described under "Your rights", and we may ask you to verify your identity first. If you close your Channex account, Google user data held with that account is deleted on the same schedule as other account data: within 30 days of cancellation, or sooner on request, except for the minimum account, contact and accounting records this policy says we keep to meet a legal obligation. Copies on backup media are deleted on the normal backup rotation cycle and are not restored into production after deletion.
+                <strong>How long we keep it, and how to revoke access or ask for deletion.</strong> We keep your name, email address and Google account ID for as long as we need them to sign you in and to administer your Channex account. You can revoke Channex's access at any time from your Google Account permissions at <a href="https://myaccount.google.com/permissions" className="text-primary hover:text-primary/80" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>. After you revoke access, we stop using Google to sign you in and delete the sign-in credential we hold. Your name and email address, once they form part of your Channex account, are then kept under the same rules as other account and contact information, described under "How long we keep information" and in the Data Retention section of our Security Policy. You can ask us to delete your Google account ID, and any other Google user data we hold, by emailing support@channex.io. We will respond within one month, as described under "Your rights", and we may ask you to verify your identity first. If you close your Channex account, Google user data held with that account is deleted on the same schedule as other account data: within 30 days of cancellation, or sooner on request, except for the minimum account, contact and accounting records this policy says we keep to meet a legal obligation. Copies on backup media are deleted on the normal backup rotation cycle and are not restored into production after deletion.
               </p>
             </div>
             <div>
@@ -177,10 +177,7 @@ const PrivacyPolicy = () => {
         <div>
           <h3 className="text-xl font-semibold text-foreground mb-3">Cookies and similar technologies</h3>
           <p>
-            We use cookies and similar technologies to keep you signed in, remember your preferences, and understand how our website and platform are used. Strictly necessary cookies are set without consent because the Services cannot function without them. Analytics and any advertising cookies are set only where you have consented, and you can change or withdraw that consent at any time through the cookie settings on our website or your browser settings.
-          </p>
-          <p className="mt-4">
-            We currently use Google Analytics to understand website usage. You can prevent Google Analytics from collecting your data using Google's opt-out browser add-on.
+            We use cookies and similar technologies to keep you signed in and remember your preferences. These are strictly necessary cookies, set without consent because the Services cannot function without them. You can control cookies through your browser settings.
           </p>
         </div>
 
@@ -189,7 +186,7 @@ const PrivacyPolicy = () => {
           <div className="space-y-4">
             <div>
               <p>
-                <strong>Service providers.</strong> We use third parties for hosting, infrastructure, backup and storage, email delivery, payment processing, analytics and customer support tooling. They process information on our instructions and are bound by contractual data protection obligations. A current list of our subprocessors is available on request from support@channex.io.
+                <strong>Service providers.</strong> We use third parties for hosting, infrastructure, backup and storage, email delivery, payment processing, and customer support tooling. They process information on our instructions and are bound by contractual data protection obligations. A current list of our subprocessors is available on request from support@channex.io.
               </p>
             </div>
             <div>
@@ -218,7 +215,7 @@ const PrivacyPolicy = () => {
         <div>
           <h3 className="text-xl font-semibold text-foreground mb-3">International transfers</h3>
           <p>
-            <strong>The Channex platform and its databases are hosted in the European Union</strong>, on infrastructure provided by Amazon Web Services and DigitalOcean. Booking and guest data you send us is stored in the EU. Some supporting services — such as website analytics — may process limited data outside the UK and EEA. Where personal information is transferred outside the UK or the EEA, we make the transfer in accordance with data protection law — relying on UK adequacy regulations or a European Commission adequacy decision where one covers the destination, and otherwise putting in place the UK International Data Transfer Agreement or Addendum, or the European Commission's standard contractual clauses, with any supplementary measures required. You can request details of the safeguards applying to a specific transfer by emailing support@channex.io.
+            <strong>The Channex platform and its databases are hosted in the European Union</strong>, on infrastructure provided by Amazon Web Services and DigitalOcean. Booking and guest data you send us is stored in the EU. Some supporting services may process limited data outside the UK and EEA. Where personal information is transferred outside the UK or the EEA, we make the transfer in accordance with data protection law — relying on UK adequacy regulations or a European Commission adequacy decision where one covers the destination, and otherwise putting in place the UK International Data Transfer Agreement or Addendum, or the European Commission's standard contractual clauses, with any supplementary measures required. You can request details of the safeguards applying to a specific transfer by emailing support@channex.io.
           </p>
         </div>
 
