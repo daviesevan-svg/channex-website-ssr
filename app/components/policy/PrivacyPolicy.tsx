@@ -5,7 +5,7 @@ const PrivacyPolicy = () => {
         Privacy Policy
       </h2>
       <p className="text-sm text-muted-foreground font-inter italic">
-        Effective from: 17 August 2026
+        Effective from: 17 August 2026 · Last updated: 30 November 2026
       </p>
 
       <div className="space-y-6 text-muted-foreground font-inter leading-relaxed">
@@ -81,6 +81,11 @@ const PrivacyPolicy = () => {
                 <strong>Usage analytics.</strong> Information about which features of the platform are used and how, so that we can understand what works and what needs improving.
               </p>
             </div>
+            <div>
+              <p>
+                <strong>Google user data.</strong> If you sign in with Google or connect a Google account, we receive the Google account information you authorise. What that includes, and how we use, store, share, protect and delete it, is set out under "Google user data" below.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -111,6 +116,61 @@ const PrivacyPolicy = () => {
           </p>
           <p className="mt-4">
             <strong>We do not use the data flowing through the platform to market to your clients or their guests.</strong> This commitment is also a contractual one — see Section 5.4 of our Customer Agreement.
+          </p>
+        </div>
+
+        <div id="google-user-data">
+          <h3 className="text-xl font-semibold text-foreground mb-3">Google user data</h3>
+          <p>
+            When you choose to sign in with Google, or to connect a Google account to the Services, Google shares with us the Google user data you authorise on Google's consent screen. This section explains what that data is, and how we use, store, share, protect and delete it. It applies to information received from Google APIs. Website analytics cookies, including Google Analytics, are described separately under "Cookies and similar technologies" and are not Google account data.
+          </p>
+          <p className="mt-4">
+            Where you choose Google sign-in or a Google connection, our lawful basis is performance of our contract to provide the Services and, where the connection is optional, your consent. You can withdraw that consent at any time by revoking access, as described below. Withdrawing consent does not affect processing that took place before you withdrew it.
+          </p>
+          <div className="mt-4 space-y-4">
+            <div>
+              <p>
+                <strong>What we access.</strong> Google account information you authorise, such as your name, email address and the account identifier Google associates with that sign-in or connection, and any other categories of Google user data listed on the consent screen for the feature you turn on. We request only the permissions that feature needs. We do not access Google user data you have not authorised.
+              </p>
+            </div>
+            <div>
+              <p>
+                <strong>How we use it.</strong> We use Google user data only to provide or improve user-facing features of the Services that you have chosen — for example, to authenticate you, to create or sign you in to your Channex account, and to operate the Google connection you enabled. If a feature needs Google user data for a further purpose, we will describe that purpose before we ask you to authorise it. Other uses described in this policy, including marketing and analysis to develop new features, do not apply to information received from Google APIs.
+              </p>
+            </div>
+            <div>
+              <p>
+                <strong>How we store it.</strong> Google user data we retain is stored with your Channex account. The platform and its databases are hosted in the European Union, as described under "International transfers". Where a connection needs a token or similar credential to keep working, we store that credential only so the connection you enabled can continue to function.
+              </p>
+            </div>
+            <div>
+              <p>
+                <strong>How we share it.</strong> We do not sell Google user data, and we do not transfer or disclose it to third parties for their own purposes. We share it only with service providers who process it on our instructions to host and operate the Services; with a party you direct us to share it with so that a feature you enabled can work; for security purposes, such as investigating abuse; to comply with applicable law; or as part of a merger, acquisition or sale of assets, with the notice described under "Business transfers". We do not transfer Google user data to advertising platforms, data brokers or information resellers.
+              </p>
+            </div>
+            <div>
+              <p>
+                <strong>How we protect it.</strong> Google user data is protected by the measures in our Security Policy. Data is encrypted in transit using TLS and encrypted at rest using our hosting providers' encryption. Access is limited to the people and systems that need it to provide the Services, and the credentials we use to call Google APIs are kept confidential. No system can be guaranteed impenetrable, and we cannot guarantee that information will be absolutely safe from intrusion.
+              </p>
+            </div>
+            <div>
+              <p>
+                <strong>How long we keep it, and how to revoke access or ask for deletion.</strong> We keep Google user data only for as long as we need it to provide the feature you authorised. You can revoke Channex's access at any time from your Google Account permissions at <a href="https://myaccount.google.com/permissions" className="text-primary hover:text-primary/80" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>. Where the Services offer a control to disconnect a Google account, you can remove the connection there as well. After you revoke access or disconnect, we stop calling Google APIs for that connection and delete the Google user data we hold for it. Where we have stored a token or similar credential for that connection, we delete that credential too. Details that have become part of your Channex account, such as the name and email address on the account, are then kept under the same rules as other account and contact information, described under "How long we keep information" and in the Data Retention section of our Security Policy. You can ask us to delete Google user data by emailing support@channex.io. We will respond within one month, as described under "Your rights", and we may ask you to verify your identity first. If you close your Channex account, Google user data held with that account is deleted on the same schedule as other account data: within 30 days of cancellation, or sooner on request, except for the minimum account, contact and accounting records this policy says we keep to meet a legal obligation. Copies on backup media are deleted on the normal backup rotation cycle and are not restored into production after deletion.
+              </p>
+            </div>
+            <div>
+              <p>
+                <strong>Advertising, credit and artificial intelligence.</strong> We do not use Google user data to serve advertisements, including targeted, personalised, retargeted or interest-based advertising. We do not sell it. We do not use it to determine credit-worthiness or for lending. We do not use information received from Google APIs — and we do not transfer it to any other app or third party so that they can — to develop, improve or train generalised or non-personalised artificial intelligence or machine-learning models.
+              </p>
+            </div>
+            <div>
+              <p>
+                <strong>Who at Channex can see it.</strong> People at Channex do not read Google user data unless you have agreed that we may view specific data, it is necessary for security (for example, investigating abuse or a fault), it is necessary to comply with applicable law, or the data is aggregated and used for internal operations in line with applicable privacy law.
+              </p>
+            </div>
+          </div>
+          <p className="mt-4">
+            <strong>Limited Use.</strong> Channex's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-primary hover:text-primary/80" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.
           </p>
         </div>
 
@@ -232,7 +292,7 @@ const PrivacyPolicy = () => {
         <div>
           <h3 className="text-xl font-semibold text-foreground mb-3">Changes to this Privacy Policy</h3>
           <p>
-            We may update this Privacy Policy from time to time. When we do, we will revise the "Effective from" date at the top. If we make a material change, we will give you additional notice — by email, or by a notice in the platform or on our website — before it takes effect.
+            We may update this Privacy Policy from time to time. When we do, we will revise the "Last updated" date at the top. If we make a material change to how we use Google user data, or any other material change, we will give you additional notice — by email, or by a notice in the platform or on our website — and, where Google user data is concerned, ask you to consent to the updated policy before we use that data in a new way.
           </p>
         </div>
 
