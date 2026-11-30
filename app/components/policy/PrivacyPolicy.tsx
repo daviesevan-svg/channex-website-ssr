@@ -1,9 +1,14 @@
-const PrivacyPolicy = () => {
+const PrivacyPolicy = ({ heading = "h2" }: { heading?: "h1" | "h2" }) => {
+  const Title = heading;
+  // /policy keeps this as a section under "Terms & Policies". /privacy is the
+  // page Google's OAuth review fetches, so the same text is the page title.
+  const standalone = heading === "h1";
+
   return (
-    <div id="privacy" className="space-y-6 border-t pt-8">
-      <h2 className="text-3xl font-bold text-foreground font-inter">
+    <div id="privacy" className={standalone ? "space-y-6" : "space-y-6 border-t pt-8"}>
+      <Title className={standalone ? "text-4xl lg:text-5xl font-bold text-foreground font-inter" : "text-3xl font-bold text-foreground font-inter"}>
         Privacy Policy
-      </h2>
+      </Title>
       <p className="text-sm text-muted-foreground font-inter italic">
         Effective from: 17 August 2026 · Last updated: 30 November 2026
       </p>

@@ -23,6 +23,9 @@ export default [
   route("blog", "routes/blog.tsx"),
   route("blog/:slug", "routes/blog.$slug.tsx"),
   route("policy", "routes/policy.tsx"),
+  // Dedicated privacy policy. /policy#privacy stays, but OAuth review fetches
+  // the URL without the fragment and must see a privacy policy, not the terms.
+  route("privacy", "routes/privacy.tsx"),
   route("pricing-calculator", "routes/pricing-calculator.tsx"),
   // Removed page; 301 to /features so old links still land somewhere.
   route("comparison/siteminder", "routes/comparison-siteminder-redirect.ts"),
