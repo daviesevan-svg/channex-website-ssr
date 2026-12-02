@@ -6025,16 +6025,10 @@ export const integrations: Integration[] = [
     "website": "https://easyrural.net/"
   },
   {
-    // From escale.voyage (home, /channel-manager-gite, /mentions-legales), 2026-12-02.
-    // Escale APP, SASU, 1 place Jacques Favrot, 53340 Saulges, France. The
-    // channel-manager page says the direct Airbnb, Booking.com and Abritel
-    // links run "via le connecteur certifié Channex". The supplied wordmark
-    // uses the same chevron-and-mint-triangle as their published app icon
-    // (brand/escale-icone-app.svg). Already transparent; cropped and resized
-    // to 320px wide, like the other wide PMS wordmarks.
+    // Escale APP, Saulges, France. Wordmark cropped to 320px.
     "id": "escale",
     "name": "Escale",
-    "description": "French channel manager for gîtes and furnished holiday lets, made in France by Escale APP in Saulges. One calendar for Airbnb, Booking.com, Abritel and direct bookings, with iCal for Gîtes de France, GreenGo, Clévacances and Leboncoin. Direct links for Airbnb, Booking.com and Abritel run through the certified Channex connector: bookings arrive immediately, and prices and availability go back to those platforms. Also drafts guest replies for you to send, sends stay messages and access codes, calculates the local tourist tax, and offers a direct booking page.",
+    "description": "",
     "icon": "/lovable-uploads/pms-catalog-escale.webp",
     "categories": [
       "PMS",
@@ -6390,13 +6384,10 @@ export const integrations: Integration[] = [
     "website": "https://kimisuite.com/en"
   },
   {
-    // From kimchee.io (home, /features.html) and the footer legal line, 2026-12-02.
-    // Kimchee Geha Korea Co., Ltd., Busan, Korea. The supplied wordmark is already
-    // transparent; cropped to the mark and resized to 320px wide, in line with
-    // the other wide PMS wordmarks (the tile slot is 64px).
+    // Kimchee Geha Korea Co., Ltd., Busan. Wordmark cropped to 320px.
     "id": "kimchee-pms",
     "name": "Kimchee PMS",
-    "description": "All-in-one PMS from Busan, Korea, for hotels, hostels, guesthouses and short-term rentals, including hanok stays. One drag-and-drop calendar down to each dorm bed, with nightly prices and minimum stay. Airbnb, Booking.com, Agoda, Expedia, Trip.com and Hostelworld sync both ways onto that calendar. Upload a listing screenshot or PDF and the assistant fills in the address, check-in times, rooms and prices; you choose what is saved. Adds ID-checked self check-in with a door code, a housekeeping list staff work with a PIN, and guest messages in the guest's language. Operated by Kimchee Geha Korea Co., Ltd.",
+    "description": "",
     "icon": "/lovable-uploads/pms-catalog-kimchee-pms.webp",
     "categories": [
       "PMS",
