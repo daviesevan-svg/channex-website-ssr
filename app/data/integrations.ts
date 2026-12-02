@@ -6371,6 +6371,22 @@ export const integrations: Integration[] = [
     "website": "https://kimisuite.com/en"
   },
   {
+    // From kimchee.io (home, /features.html) and the footer legal line, 2026-12-02.
+    // Kimchee Geha Korea Co., Ltd., Busan, Korea. The supplied wordmark is already
+    // transparent; cropped to the mark and resized to 320px wide, in line with
+    // the other wide PMS wordmarks (the tile slot is 64px).
+    "id": "kimchee-pms",
+    "name": "Kimchee PMS",
+    "description": "All-in-one PMS from Busan, Korea, for hotels, hostels, guesthouses and short-term rentals, including hanok stays. One drag-and-drop calendar down to each dorm bed, with nightly prices and minimum stay. Airbnb, Booking.com, Agoda, Expedia, Trip.com and Hostelworld sync both ways onto that calendar. Upload a listing screenshot or PDF and the assistant fills in the address, check-in times, rooms and prices; you choose what is saved. Adds ID-checked self check-in with a door code, a housekeeping list staff work with a PIN, and guest messages in the guest's language. The PMS stays on a free plan with no time limit. Channel connections are free for the first month; after that the English site lists short-term rentals at $10 per unit a month, and hotels and guesthouses at Lite from $45 or Pro from $70. Operated by Kimchee Geha Korea Co., Ltd.",
+    "icon": "/lovable-uploads/pms-catalog-kimchee-pms.webp",
+    "categories": [
+      "PMS",
+      "Asia Pacific"
+    ],
+    "slug": "kimchee-pms",
+    "website": "https://kimchee.io"
+  },
+  {
     "id": "koopsdesk",
     "name": "KoopsDesk",
     "description": "Hospitality management software for accommodation reservations and operational workflows.",
