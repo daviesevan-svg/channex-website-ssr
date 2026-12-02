@@ -6025,6 +6025,19 @@ export const integrations: Integration[] = [
     "website": "https://easyrural.net/"
   },
   {
+    // Escale APP, Saulges, France. Wordmark cropped to 320px.
+    "id": "escale",
+    "name": "Escale",
+    "description": "",
+    "icon": "/lovable-uploads/pms-catalog-escale.webp",
+    "categories": [
+      "PMS",
+      "Europe"
+    ],
+    "slug": "escale",
+    "website": "https://escale.voyage"
+  },
+  {
     "id": "facility-hotel",
     "name": "Facility Hotel",
     "description": "Cloud hotel PMS with reservation, front-desk and hotel management tools.",
@@ -6369,6 +6382,19 @@ export const integrations: Integration[] = [
     ],
     "slug": "kimisuite",
     "website": "https://kimisuite.com/en"
+  },
+  {
+    // Kimchee Geha Korea Co., Ltd., Busan. Wordmark cropped to 320px.
+    "id": "kimchee-pms",
+    "name": "Kimchee PMS",
+    "description": "",
+    "icon": "/lovable-uploads/pms-catalog-kimchee-pms.webp",
+    "categories": [
+      "PMS",
+      "Asia Pacific"
+    ],
+    "slug": "kimchee-pms",
+    "website": "https://kimchee.io"
   },
   {
     "id": "koopsdesk",
