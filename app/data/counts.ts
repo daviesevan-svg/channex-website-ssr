@@ -10,14 +10,14 @@
 // reminder to bump them here.
 
 /** Integrations tagged "OTA" — the booking channels with their own page. */
-export const OTA_CHANNEL_COUNT = 78;
+export const OTA_CHANNEL_COUNT = 79;
 
 /** PMS/booking-engine/tech partners listed in the directory (non-OTA). */
-export const PARTNER_COUNT = 484;
+export const PARTNER_COUNT = 485;
 
 /** Integrations tagged "PMS" specifically — narrower than PARTNER_COUNT, which
  *  also covers booking engines, RMS and payment gateways. */
-export const PMS_COUNT = 468;
+export const PMS_COUNT = 469;
 
 /** Everything in the integrations dataset. */
 export const INTEGRATION_COUNT = OTA_CHANNEL_COUNT + PARTNER_COUNT;
