@@ -5589,6 +5589,20 @@ export const integrations: Integration[] = [
     website: "https://bookd.direct/"
   },
   {
+    // KozyHoliday LLC; the site and its local team are in Kaş, Antalya.
+    // Logo is the cyan four-leaf mark from the SVG Evan supplied, cut out of
+    // the 280x34 lockup (the wordmark is unreadable at tile size); the path
+    // is unmodified, only the viewBox is cropped to it.
+    id: "kozyholiday",
+    slug: "kozyholiday",
+    name: "KozyHoliday",
+    aliases: ["Kozy Holiday"],
+    description: "Booking site for villas, holiday homes, hotels, apart-hotels and guesthouses in Kaş, on Turkey's Antalya coast. Every property is vetted for location, quality, photo accuracy and guest experience before it is listed, and a local team in Kaş supports guests over WhatsApp before and during their stay. Guests can pay 30% at booking and the rest in any amounts before the final due date, or in three interest-free card instalments.",
+    icon: "/images/integrations/ota-kozyholiday.svg",
+    categories: ["Vacation Rentals", "Europe", "OTA"],
+    website: "https://www.kozyholiday.com/"
+  },
+  {
     // Logo is the SVG Evan supplied, committed byte for byte. 32 KB because it
     // is raw Inkscape output — the rounded corners are clipPaths rather than
     // rx, so the cruft is load-bearing and cannot be stripped without redrawing
@@ -7078,6 +7092,19 @@ export const integrations: Integration[] = [
     ],
     "slug": "wacheckin",
     "website": "https://wacheckin.com/"
+  },
+  {
+    // Designed in Kaş, Turkey; invitation-only for now. Logo is the SVG Evan
+    // supplied (a turtle with a "W" shell), committed byte for byte. Tagged
+    // like the other Turkish PMSs.
+    "id": "wehnt",
+    "name": "Wehnt",
+    "aliases": ["Wehnt PMS"],
+    "description": "AI-first hotel platform from Kaş, Turkey, for hotels, apart-hotels and villas: you tell its assistant what you need and it does the daily work. Covers front office and reservations, a channel manager that pushes rates to Booking.com, Airbnb, Expedia, Agoda, Trip.com and the property's own website and closes a night everywhere once it sells, Turkish e-invoicing, KBS guest ID reporting to the police, housekeeping and maintenance, stock and supplier orders, staff shifts, and a morning occupancy and revenue report. Currently open by invitation only.",
+    "icon": "/lovable-uploads/pms-catalog-wehnt.svg",
+    "categories": ["PMS", "Europe", "Middle East"],
+    "slug": "wehnt",
+    "website": "https://www.wehnt.io/"
   },
   {
     "id": "welasync",
