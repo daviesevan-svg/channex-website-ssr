@@ -6170,6 +6170,21 @@ export const integrations: Integration[] = [
     "website": "https://www.happybooking.se/"
   },
   {
+    // Agence Cinquante5 SAS, France; most of its customers are in Cambodia and
+    // Southeast Asia (ABA PayWay and KHQR payments). Logo is their 192px
+    // favicon, which has transparent corners; the 512px app icon sits on a
+    // solid blue square that would box out on our tiles. Channex is the first
+    // channel manager in their integrations list.
+    "id": "heroespms",
+    "name": "Heroes PMS",
+    "aliases": ["Heroes", "Agence Cinquante5"],
+    "description": "All-in-one hotel software for independent hotels, B&Bs, hostels, vacation rentals and multi-property managers. Combines drag-and-drop Gantt planning, a channel manager connecting Booking.com, Airbnb, Expedia, Agoda, Trip.com and Hostelworld through Channex, a commission-free direct booking website, guest card payments, and automated revenue management. Adds a unified guest inbox with AI replies, housekeeping and maintenance tasks with photo reports, team chat, smart-lock door codes and reporting. Available in 14 languages, with a free plan for one property of up to 10 rooms.",
+    "icon": "/lovable-uploads/pms-catalog-heroespms.webp",
+    "categories": ["PMS", "Europe", "Asia"],
+    "slug": "heroespms",
+    "website": "https://www.heroespms.com/"
+  },
+  {
     // From heytia.fr (home page and mentions légales). Published by Jérémy
     // Teulet, entrepreneur individuel, Arcachon. Their integrations section
     // credits the channel sync to "notre channel manager certifié Channex".
