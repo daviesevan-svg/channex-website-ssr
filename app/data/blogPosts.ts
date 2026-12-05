@@ -36,6 +36,391 @@ export const blogCategories: BlogCategory[] = [
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "airbnb-days-2027",
+    title: "Airbnb Days 2027: How to Get Your Listings In Before 11 January",
+    seoTitle: "Airbnb Days 2027: Opt In from Channex",
+    slug: "airbnb-days-2027",
+    excerpt: "Airbnb Days is Airbnb's new two-week booking campaign across Europe, the Middle East and Africa, running 11–24 January 2027. To be featured, a listing needs a discount of at least 15% in place before 11 January. Here is what qualifies and how to set it up from Channex.",
+    content: `
+      <p>January is when a lot of travellers sit down and plan the year ahead. In 2027 Airbnb is putting a campaign behind that moment. <strong>Airbnb Days</strong> is a new two-week booking event across Europe, the Middle East and Africa, running from <strong>11 to 24 January 2027</strong>, with Airbnb's marketing on TV, social media, creators, billboards and online.</p>
+
+      <p>Hosts have to opt in to take part, and the way to opt in is simple: put a discount of at least 15% on your listing before 11 January. If you are on Channex, you can set the qualifying discounts from your Airbnb channel without opening the Airbnb extranet. This guide covers what qualifies, which discount to pick and the dates to keep in mind.</p>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">What is Airbnb Days?</h2>
+
+      <p>Airbnb describes it as one simple two-week offer, backed by a big campaign across Europe. The essentials:</p>
+
+      <table style="width: 100%; border-collapse: collapse; margin: 2rem 0; border: 1px solid #e2e8f0;">
+        <tbody>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Booking window</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">11–24 January 2027</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Minimum discount</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">15% or more</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Opt-in deadline</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Before 11 January 2027, and keep the discount on through the booking window</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Opting out</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Possible at any time until 24 January 2027</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Where it is advertised</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">TV and social media ads in France, the UK, Germany, Italy, Spain and the Netherlands; Airbnb's other marketing channels across Europe, the Middle East and Africa</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size: 1.375rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: #1e293b;">What an opted-in listing gets</h3>
+
+      <ul>
+        <li><strong>A crossed-out original price</strong>, so the saving is visible at a glance.</li>
+        <li><strong>A place on the special Airbnb Days campaign page</strong>, where Airbnb says higher discounts may appear higher.</li>
+        <li><strong>Exposure to the campaign's traffic.</strong> Airbnb expects millions of prospective guests to see the marketing. Listings that do not opt in are not eligible to appear in those deal search results.</li>
+      </ul>
+
+      <p>Airbnb also points out that the extra bookings and guest engagement can help a listing's search ranking after the campaign ends, since popularity and engagement are factors in search alongside price, quality and availability.</p>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">The two rules for being featured</h2>
+
+      <p>To be featured on the campaign page, a listing has to meet both of these:</p>
+
+      <ol>
+        <li><strong>At least a 15% discount</strong>, set through one of Airbnb's eligible promotional tools. Airbnb's in-app wording is that hosts can offer "any discounts that add up to 15% or more".</li>
+        <li><strong>The discount has to cover the dates the guest is searching for.</strong> A listing is only featured in a search when its discount applies to those dates.</li>
+      </ol>
+
+      <p>The second rule is the one that catches people out, and it should drive which discount you choose. More on that below.</p>
+
+      <h3 style="font-size: 1.375rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: #1e293b;">Eligible discounts, and where to find them in Channex</h3>
+
+      <p>Airbnb lists eight eligible tools. Six of them can be set straight from your Airbnb channel in Channex:</p>
+
+      <table style="width: 100%; border-collapse: collapse; margin: 2rem 0; border: 1px solid #e2e8f0;">
+        <thead>
+          <tr style="background-color: #f8fafc;">
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 600;">Airbnb discount</th>
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 600;">Where to set it in Channex</th>
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 600;">Which stays it covers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Top-rated guests discount</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Listing tab → Promotions → <em>High-Rated Guest Discount</em> (15%)</td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Any dates, for guests rated 4.8+ with at least 3 reviews</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Early-bird discount</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Listing tab → Actions → Price settings → Add discount rule → <em>Booking ahead</em></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Stays booked at least your chosen window ahead (Airbnb allows 1–24 months)</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Weekly discount</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Price settings → weekly stay discount</td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Stays of 7 nights or more</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Monthly discount</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Price settings → monthly stay discount</td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Stays of around a month or more</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Last-minute discount</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Price settings → Add discount rule → <em>Last-minute</em></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Stays booked shortly before arrival</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>New listing promotion</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Listing tab → Promotions, where Airbnb offers it for a new listing</td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">A new listing's first bookings</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The other two eligible tools are Airbnb's custom promotions and custom length-of-stay discounts. Most hosts won't need them, because one of the six above is enough to qualify.</p>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Which discount should you pick?</h2>
+
+      <p>Go back to rule two: your listing only shows up for searches whose dates your discount covers. Some discounts cover far more searches than others.</p>
+
+      <ul>
+        <li><strong>A last-minute discount</strong> only covers stays a few days or weeks out. A guest planning a May trip during Airbnb Days won't see it.</li>
+        <li><strong>A weekly or monthly discount</strong> only covers searches long enough to trigger it, so a three-night search won't see it.</li>
+        <li><strong>An Early-bird discount</strong> covers every stay booked at least your chosen window ahead. With a short window, around one month, that includes nearly everything a January planner is looking at, from February half-term to summer.</li>
+        <li><strong>The Top-rated guests discount</strong> applies on any dates, but only for Airbnb's top-rated guests.</li>
+      </ul>
+
+      <p>For most listings, the strongest setup is an <strong>Early-bird discount of 15% with a short window</strong>, plus the <strong>Top-rated guests discount</strong> if you want to reward Airbnb's best-reviewed travellers as well. We cover both in more depth in <a href="/blog/airbnb-early-bird-discount" style="color: #2563eb; text-decoration: underline;">our Early Bird guide</a> and <a href="/blog/airbnb-high-rated-guest-discount" style="color: #2563eb; text-decoration: underline;">our High-Rated Guest Discount guide</a>.</p>
+
+      <p style="background-color: #f8fafc; border-left: 4px solid #cbd5e1; padding: 1rem 1.25rem; margin: 1.5rem 0; color: #475569; font-size: 0.9375rem;"><strong>Watch out for promotions overriding discounts.</strong> In Channex's Promotions panel, promotions override discounts. If a listing runs a New Listing Promotion, guests get that promotion instead of a discount such as last-minute or early bird. If you have several things switched on, check the price a guest actually sees before you count on them adding up.</p>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Why January bookings are worth chasing</h2>
+
+      <p>A 15% discount is a real cost, so it helps to know who books in January. Airbnb has published these figures about January guests in Europe, the Middle East and Africa:</p>
+
+      <table style="width: 100%; border-collapse: collapse; margin: 2rem 0; border: 1px solid #e2e8f0;">
+        <thead>
+          <tr style="background-color: #f8fafc;">
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 600;">Airbnb figure</th>
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 600;">What it means</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>~40%</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">of January bookings were for groups of 3 or more</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>2x+</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">higher average nightly rate for those groups, versus 1–2 guests</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>~1.7x</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">longer lead time for groups, versus 1–2 guests</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>~47%</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">of group trips are in the quieter months of January, February and March</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Airbnb's argument is that early bookers often pay more, so even at 15% off you may earn more than from a last-minute booking. The campaign is also a chance to fill quieter months like February and March while locking in summer income months ahead.</p>
+
+      <p style="background-color: #f8fafc; border-left: 4px solid #cbd5e1; padding: 1rem 1.25rem; margin: 1.5rem 0; color: #475569; font-size: 0.9375rem;"><strong>Source:</strong> Airbnb data on bookings made from 1 January to 1 February 2026 in Europe, the Middle East and Africa. Groups are bookings with 3 or more guests, not counting infants. Quieter months are the four with the fewest nights checked in during 2025.</p>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Your Airbnb Days checklist</h2>
+
+      <table style="width: 100%; border-collapse: collapse; margin: 2rem 0; border: 1px solid #e2e8f0;">
+        <thead>
+          <tr style="background-color: #f8fafc;">
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 600;">When</th>
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 600;">What to do in Channex</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Now</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Open your Airbnb channel, go to the <strong>Listing</strong> tab and decide which listings should take part.</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Before 11 January</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Set a discount of at least 15% on each of those listings: an Early-bird rule in <strong>Price settings</strong>, the High-Rated Guest Discount in <strong>Promotions</strong>, or both.</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>Before 11 January</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Open more nights. Airbnb's advice is that more availability puts you in more searches. Check the listing's <strong>Availability settings</strong> (how many days ahead guests can book) and make sure your summer 2027 dates are open and priced.</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>11–24 January</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Leave the discount switched on for the whole booking window. You can opt out at any time until 24 January if you need to.</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>After 24 January</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Review what landed and decide which discounts to keep for the spring.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>If you work with an Airbnb account manager, Airbnb says they can also add eligible, time-bound discounts to your listings in bulk.</p>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Get started</h2>
+
+      <p>Taking part is optional, and you stay in control of your pricing the whole time. But the deadline is fixed: a discount set after 11 January misses the start of the campaign. Log in to Channex, open your Airbnb channel and set your discounts this week. You can read Airbnb's own introduction in <a href="https://www.airbnb.co.uk/resources/hosting-homes/a/introducing-airbnb-days-784" target="_blank" rel="noopener" style="color: #2563eb; text-decoration: underline;">Introducing Airbnb Days</a>.</p>
+    `,
+    author: {
+      name: "Channex Team",
+      avatar: "/placeholder.svg",
+      bio: "Actionable distribution tips and product guidance."
+    },
+    publishDate: "2026-12-05",
+    category: blogCategories[0],
+    tags: ["Airbnb", "Airbnb Days", "Promotions", "Discounts", "Early Bird", "Revenue Management", "Channex"],
+    featuredImage: "/lovable-uploads/blog-airbnb-days-2027-header.webp",
+    readTime: 6,
+    metaDescription: "Airbnb Days runs 11–24 January 2027. Listings need a 15%+ discount set before 11 January to be featured. See which discounts qualify and how to set them in Channex."
+  },
+  {
+    id: "airbnb-early-bird-discount",
+    title: "Airbnb Early Bird Discount: Turn January Planners into Summer Bookings",
+    seoTitle: "Airbnb Early Bird Discount in Channex",
+    slug: "airbnb-early-bird-discount",
+    excerpt: "January is when Airbnb's planners book, and groups book furthest ahead. A 15% Early Bird discount set from Channex rewards them, and it qualifies your listing for Airbnb Days (11–24 January 2027).",
+    content: `
+      <p>Every year there is a stretch in January when travellers sit down with a calendar and book the trips they have been talking about all winter: the spring break, the family week in the sun, the summer house with friends. They are booking months ahead, and they are often booking for a group.</p>
+
+      <p>Airbnb's <strong>Early Bird discount</strong> is built for exactly these guests. It rewards anyone who books far enough in advance, and from 2027 it matters more than usual: an Early Bird discount of 15% or more is one of the ways to qualify for <a href="/blog/airbnb-days-2027" style="color: #2563eb; text-decoration: underline;">Airbnb Days</a>, Airbnb's two-week booking campaign running 11–24 January 2027. You can set it from Channex in a couple of minutes.</p>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">What is the Early Bird discount?</h2>
+
+      <p>It is a percentage off the nightly rate for stays booked at least a set amount of time before arrival. Airbnb's own description is a discount "for stays booked 1–24 months before arrival", and the host chooses both the window and the percentage.</p>
+
+      <p>In Channex the same rule is called <strong>Booking ahead</strong>. You set the window in days, and because Airbnb counts it in months, the number of days is a multiple of 28 or 30. So 56 days is two months, and 90 days is three. Channex pushes the rule to Airbnb, which then applies it automatically to every eligible booking. The guest doesn't enter a code and you don't approve anything.</p>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Why it pays off in January</h2>
+
+      <p>Airbnb has published figures on who books in January across Europe, the Middle East and Africa. They make a strong case for rewarding guests who book early:</p>
+
+      <table style="width: 100%; border-collapse: collapse; margin: 2rem 0; border: 1px solid #e2e8f0;">
+        <thead>
+          <tr style="background-color: #f8fafc;">
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 600;">Airbnb figure</th>
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 600;">Why it matters for an early bird discount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>~40%</strong> of January bookings were for groups of 3 or more</td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">A large share of January demand is group travel.</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>~1.7x</strong> longer lead time for groups</td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Groups book further ahead than couples and solo travellers, so they are the guests an early bird rule reaches.</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>2x+</strong> higher average nightly rate for groups</td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">They are also the higher-value bookings, so 15% off a group stay can still beat a full-price booking from a couple.</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>~47%</strong> of group trips are in January, February and March</td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">A short early-bird window also reaches your quieter months, not just the summer.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Airbnb sums it up this way: early bookers often pay more, so even at 15% off you may earn more than from a last-minute booking.</p>
+
+      <p style="background-color: #f8fafc; border-left: 4px solid #cbd5e1; padding: 1rem 1.25rem; margin: 1.5rem 0; color: #475569; font-size: 0.9375rem;"><strong>Source:</strong> Airbnb data on bookings made from 1 January to 1 February 2026 in Europe, the Middle East and Africa. Groups are bookings with 3 or more guests, not counting infants. Quieter months are the four with the fewest nights checked in during 2025. Your own market may differ.</p>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">How to set it up in Channex</h2>
+
+      <h3 style="font-size: 1.375rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: #1e293b;">Step 1: Open Price settings</h3>
+
+      <p>Open your Airbnb channel in Channex and go to the <strong>Listing</strong> tab. Find the listing you want, open the <strong>Actions</strong> menu and choose <strong>Price settings</strong>.</p>
+
+      <figure style="margin: 2rem 0;">
+        <img src="/lovable-uploads/blog-discounts-step1.webp" alt="Channex Airbnb Listing tab with the Actions menu open and Price settings highlighted" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Price settings, from the Actions menu on any listing</figcaption>
+      </figure>
+
+      <h3 style="font-size: 1.375rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: #1e293b;">Step 2: Add a discount rule</h3>
+
+      <p>In the Price settings window, find the <strong>Length of stay discounts</strong> section and click <strong>Add discount rule</strong>.</p>
+
+      <figure style="margin: 2rem 0;">
+        <img src="/lovable-uploads/blog-discounts-step2.webp" alt="Channex Price settings window with the Add discount rule link" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Add discount rule, under Length of stay discounts</figcaption>
+      </figure>
+
+      <h3 style="font-size: 1.375rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: #1e293b;">Step 3: Choose Booking ahead</h3>
+
+      <p>Pick <strong>Booking ahead</strong> from the list. This is Airbnb's Early Bird discount.</p>
+
+      <figure style="margin: 2rem 0;">
+        <img src="/lovable-uploads/blog-discounts-step3.webp" alt="Discount rule type menu showing Booking ahead, Last-minute and Long-term stay" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Booking ahead is the Early Bird discount</figcaption>
+      </figure>
+
+      <h3 style="font-size: 1.375rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: #1e293b;">Step 4: Set the window and the percentage</h3>
+
+      <p>Choose how far ahead a guest must book and the discount they get. The screenshot below shows 10% for bookings 56 days ahead. <strong>To qualify for Airbnb Days, set the discount to 15% or more.</strong> Save, and Channex pushes the rule to Airbnb.</p>
+
+      <figure style="margin: 2rem 0;">
+        <img src="/lovable-uploads/blog-discounts-step4.webp" alt="Booking ahead discount rule set to 56 days with a percentage discount" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Set the window in days and the discount percentage</figcaption>
+      </figure>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Choosing the window</h2>
+
+      <p>The window decides which stays get the discount. For Airbnb Days it also decides which searches you appear in, because Airbnb only features a listing when its discount covers the dates the guest is searching for.</p>
+
+      <table style="width: 100%; border-collapse: collapse; margin: 2rem 0; border: 1px solid #e2e8f0;">
+        <thead>
+          <tr style="background-color: #f8fafc;">
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 600;">Window</th>
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 600;">What it covers</th>
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 600;">Good for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>About 1 month</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Almost every stay a January planner looks at, from late February onwards</td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">The widest Airbnb Days coverage, and filling February and March</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>2–3 months</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Spring and summer stays booked in January</td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Properties whose late-winter dates already sell well at full price</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;"><strong>6 months or more</strong></td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Only the far horizon, such as summer 2027 booked in January</td>
+            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">Locking in peak-season income early, at the cost of appearing in fewer Airbnb Days searches</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>If Airbnb Days is the goal, start short. You can always lengthen the window after the campaign ends on 24 January.</p>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Pair it with the High-Rated Guest Discount</h2>
+
+      <p>The Early Bird discount works well alongside Airbnb's <strong>Top-rated guests discount</strong>, which Channex shows as the <a href="/blog/airbnb-high-rated-guest-discount" style="color: #2563eb; text-decoration: underline;">High-Rated Guest Discount</a>. It gives 15% to guests rated 4.8 or higher with at least 3 reviews, and Airbnb labels it as one that <strong>combines with other discounts</strong>. A top-rated guest who also books early can get both, so budget for that before you switch both on, and check the final price a guest sees.</p>
+
+      <p style="background-color: #f8fafc; border-left: 4px solid #cbd5e1; padding: 1rem 1.25rem; margin: 1.5rem 0; color: #475569; font-size: 0.9375rem;"><strong>One rule to remember:</strong> in Channex's Promotions panel, promotions override discounts. A listing running a New Listing Promotion gives guests the promotion instead of the Early Bird discount.</p>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Open your calendar far enough ahead</h2>
+
+      <p>An early bird discount can't sell dates that guests can't book. Airbnb's advice for Airbnb Days is to add availability so you appear in more searches. In Channex, open the listing's <strong>Availability settings</strong> from the same Listing tab and check how many days ahead guests can book. Then make sure the room and rate behind the listing have prices and availability loaded well into summer 2027.</p>
+
+      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Get started</h2>
+
+      <p>To be part of Airbnb Days, the discount must be in place before 11 January 2027 and stay on until 24 January. Log in to Channex, open your Airbnb channel, add a <strong>Booking ahead</strong> rule of 15% or more to each listing you want in the campaign, and open your summer dates. For the rest of the campaign details, read <a href="/blog/airbnb-days-2027" style="color: #2563eb; text-decoration: underline;">our Airbnb Days guide</a>.</p>
+    `,
+    author: {
+      name: "Channex Team",
+      avatar: "/placeholder.svg",
+      bio: "Actionable distribution tips and product guidance."
+    },
+    publishDate: "2026-12-05",
+    category: blogCategories[4],
+    tags: ["Airbnb", "Early Bird", "Airbnb Days", "Discounts", "Pricing Strategy", "Revenue Management", "Channex"],
+    featuredImage: "/lovable-uploads/blog-airbnb-early-bird-discount-header.webp",
+    readTime: 6,
+    metaDescription: "Set Airbnb's Early Bird discount from Channex. A 15%+ Booking ahead rule rewards January planners and qualifies listings for Airbnb Days (11–24 January 2027)."
+  },
+  {
     id: "airbnb-high-rated-guest-discount",
     title: "Airbnb High-Rated Guest Discount: Reward Your Best Guests Automatically",
     seoTitle: "Airbnb High-Rated Guest Discount in Channex",
