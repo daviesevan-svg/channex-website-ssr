@@ -6745,6 +6745,24 @@ export const integrations: Integration[] = [
     "website": "https://quarto-studio.com/"
   },
   {
+    // From quller.com (home page, /llms.txt and the app bundle). Costa Rica:
+    // es-CR locale, +506 WhatsApp support, first tenant is Lizard King Hotel
+    // in Puerto Viejo. The app imports OTA reservations and pushes ARI through
+    // Channex ("Channex OTA import"). No company name is published. Logo is
+    // their /assets/images/quller/homepage-logo.webp byte for byte; the
+    // official-logo.png is a render on a dark backdrop.
+    "id": "quller",
+    "name": "Quller",
+    "description": "Hotel software for independent properties: reservations, a direct booking website on a hosted hotel subdomain, OTA channel sync through Channex, guest management, Stripe card payments, housekeeping and maintenance tasks with a mobile app, and reporting. In English and Spanish.",
+    "icon": "/lovable-uploads/pms-catalog-quller.webp",
+    "categories": [
+      "PMS",
+      "Latin America"
+    ],
+    "slug": "quller",
+    "website": "https://quller.com/"
+  },
+  {
     "id": "qvision-roomzy-pms",
     "name": "QVision / Roomzy PMS",
     "description": "Hospitality software vendor offering Roomzy PMS.",
