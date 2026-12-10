@@ -6216,6 +6216,26 @@ export const integrations: Integration[] = [
     "website": "https://hostalio.pl/"
   },
   {
+    // From hostemi.com (home page, /llms.txt, /imprint.md, /docs/channels.md).
+    // Operated by Kiss Industries (CHE-356.644.168), Basel, Switzerland; English
+    // and Hungarian; connects Szállás.hu. Their channel docs name Channex.io as
+    // the connectivity provider for Booking.com, Szállás.hu, Expedia, Agoda,
+    // Trip.com, Hostelworld and Vrbo. Logo is their /icon.svg with only a
+    // declared width/height added so it fills the tile slot.
+    "id": "hostemi",
+    "name": "Hostemi",
+    "aliases": ["Kiss Industries"],
+    "description": "Vacation rental software combining a PMS and channel manager: one calendar and one set of prices kept in step across Airbnb, Booking.com, Expedia, Vrbo, Agoda, Trip.com, Hostelworld, Hopper, Despegar, Szállás.hu and the host's own booking website, with a unified guest inbox, and occupancy and revenue reports. AI assistants can work in it over MCP, a command line or a REST API, with every change previewed for the host to approve. In English and Hungarian, from €15 a month with a 7-day free trial. Operated by Kiss Industries, Basel.",
+    "icon": "/lovable-uploads/pms-catalog-hostemi.svg",
+    "categories": [
+      "PMS",
+      "Vacation Rentals",
+      "Europe"
+    ],
+    "slug": "hostemi",
+    "website": "https://hostemi.com/"
+  },
+  {
     "id": "hosteo",
     "name": "Hosteo",
     "description": "Moroccan property management system and channel manager for riads, guesthouses, apartments, villas, aparthotels and hotels, combining reservations, online check-in with police registration forms, housekeeping, maintenance, a WhatsApp Business inbox, a direct booking website and finances in dirhams with tourist tax.",
