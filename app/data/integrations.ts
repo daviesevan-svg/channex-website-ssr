@@ -6773,6 +6773,25 @@ export const integrations: Integration[] = [
     "website": "https://www.patelhms.com/property-management/"
   },
   {
+    // From pinapina.app (home page, /llms.txt, /terms and /legal). Their terms
+    // name Channex as the connectivity partner behind the paid plans' API
+    // connections (Booking.com, Airbnb, Agoda). Sole trader trading as PINA in
+    // Valencia, Spain. Logo is their /pina-logo.png (transparent, 209x135)
+    // converted to lossless WebP, pixels unchanged.
+    "id": "pina",
+    "name": "Pina",
+    "aliases": ["Pina PMS", "pinapina"],
+    "description": "Mobile-first PMS and channel manager for vacation rental owners, property managers and boutique hotels: one calendar across Airbnb, Booking.com, Vrbo, Expedia, Agoda and 80+ platforms, with real-time API connections through Channex on paid plans, a commission-free direct booking page with an in-room QR card, automatic cleaning tasks, a guest inbox, and derived rate plans with stay restrictions. Free for up to 3 properties on iCal; API plans from €9 a month. In English, Spanish, Portuguese, Lithuanian and Russian. Based in Valencia, Spain.",
+    "icon": "/lovable-uploads/pms-catalog-pina.webp",
+    "categories": [
+      "PMS",
+      "Vacation Rentals",
+      "Europe"
+    ],
+    "slug": "pina",
+    "website": "https://pinapina.app/"
+  },
+  {
     // From propool.ai (home page, /llms.txt and /privacy). Operated by
     // TEKNIKOZ SOFTWARE PRIVATE LIMITED. Their site doesn't mention Channex;
     // listed on Evan's word. Logo is the house-and-magnifier mark cut from the
