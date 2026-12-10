@@ -5490,6 +5490,26 @@ export const integrations: Integration[] = [
     website: "https://www.heytripgo.com/"
   },
   {
+    // From tripaffiliates.com (home, About Us, Hotel Switch). Trip Affiliates
+    // Network (TA Network), established 2014, headquartered in Singapore,
+    // operating in 12+ countries. Channex adapter code "TripAffiliates"
+    // (docs.channex.io/channel-api-examples/trip-affiliates): hotel_code
+    // connection, bookings pushed to Channex. Their partner and inventory
+    // counts (200,000 hotels etc.) are attributed rather than carried.
+    //
+    // Logo is the cube mark alone, cropped losslessly to its ink box from
+    // their header logo.png (666x209); the two-line wordmark beside it is too
+    // small to read in a tile.
+    id: "tripaffiliates",
+    slug: "tripaffiliates",
+    name: "Trip Affiliates",
+    aliases: ["Trip Affiliates Network", "TA Network", "TripAffiliates", "TAN"],
+    description: "Singapore-based B2B travel distribution network, established in 2014, connecting hotels with travel agents, wholesalers and DMCs. Its Hotel Switch lets a hotel reach the network's buyers through one connection, moving static agent and corporate channels online. Active across Asia-Pacific, including Singapore, China, Japan and Southeast Asia.",
+    icon: "/images/integrations/ota-tripaffiliates.webp",
+    categories: ["B2B", "Asia", "Distribution", "OTA"],
+    website: "https://www.tripaffiliates.com/"
+  },
+  {
     // From kizan.com.sa (home page; the site has no separate About page). The
     // Jeddah address and the TBO joint venture are from its footer, which
     // links tbo.com. Its testimonials are generic and are not carried.
