@@ -6025,6 +6025,25 @@ export const integrations: Integration[] = [
     "website": "https://easyrural.net/"
   },
   {
+    // From easyvermieten.de (/llms.txt, /integrationen/booking-com). NOVA
+    // Succession GmbH (brand NOVA Partners), Celle, Germany. Their Booking.com
+    // page tells hosts to pick "Channex" as the connectivity provider. Logo is
+    // the green house icon cut from their easyvermieten-logo-quer.svg (the
+    // lockups are 5.2:1 and stacked, too small in a 64px tile).
+    "id": "easyvermieten",
+    "name": "easyVermieten",
+    "aliases": ["easy Vermieten", "NOVA Partners", "NOVA Succession"],
+    "description": "Accounting software and channel manager for holiday-flat and holiday-home hosts in Germany. Real-time sync with Booking.com, Airbnb, FeWo-direkt (Vrbo), Expedia, Agoda and Google, plus iCal for other portals; an occupancy calendar, a unified guest inbox and a commission-free direct booking page with Stripe payments and online check-in. Every paid booking becomes income in the journal; receipts are read from a photo, portal commission is booked with reverse charge, and it prepares the VAT pre-return and Anlage V. In the browser and as iPhone and Android apps; free for one unit.",
+    "icon": "/lovable-uploads/pms-catalog-easyvermieten.svg",
+    "categories": [
+      "PMS",
+      "Vacation Rentals",
+      "Europe"
+    ],
+    "slug": "easyvermieten",
+    "website": "https://easyvermieten.de/"
+  },
+  {
     // Escale APP, Saulges, France. Wordmark cropped to 320px.
     "id": "escale",
     "name": "Escale",
