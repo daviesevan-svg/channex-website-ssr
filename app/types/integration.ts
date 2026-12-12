@@ -3,8 +3,13 @@ export type Integration = {
   name: string;
   /** Former or alternate names retained for directory search. */
   aliases?: string[];
-  description: string;
-  icon: string;
+  /** Booking channels (OTA) only: shown on the listing card and detail page.
+   *  PMS and tech partner records keep just what their listing tile shows:
+   *  id, name, aliases, icon and categories (plus slug when an old URL used
+   *  one that differs from the id, so it still 301s to /integrations). */
+  description?: string;
+  /** Logo path; absent means the tile shows the name's initials. */
+  icon?: string;
   categories: string[];
   slug?: string;
   longDescription?: string;
