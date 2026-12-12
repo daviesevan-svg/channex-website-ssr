@@ -7136,6 +7136,26 @@ export const integrations: Integration[] = [
     "website": "https://vectorguest.com/"
   },
   {
+    // From vesia.io (home page, /llms.txt and /en/legal). Not a PMS itself:
+    // an online check-in / digital-key / AI-concierge layer that reads and
+    // writes the hotel's PMS (filed under PMS like WACheckin and VectorGuest).
+    // Their site doesn't mention Channex; listed on Evan's word. "Vesia by
+    // Freedolia", a sole trader in Esplugues de Llobregat (Barcelona). Logo is
+    // their /favicon.svg with width/height set to 64: the vesia.io lockup is
+    // 3.2:1 by its ink box, too wide to read in the tile.
+    "id": "vesia",
+    "name": "Vesia",
+    "aliases": ["Vesia.io", "Freedolia"],
+    "description": "Automated front desk for hotels: online check-in and check-out in the guest's phone browser with no app, guest registration for police reporting, PIN room access (also in Apple Wallet and Google Wallet), extras and payments charged to the reservation in the hotel's PMS, and Seby, an AI concierge for requests and upselling. Reads and writes the hotel's existing PMS. In Spanish, Catalan and English. Based near Barcelona, Spain.",
+    "icon": "/lovable-uploads/pms-catalog-vesia.svg",
+    "categories": [
+      "PMS",
+      "Europe"
+    ],
+    "slug": "vesia",
+    "website": "https://vesia.io/"
+  },
+  {
     "id": "vive",
     "name": "Vive",
     "description": "Hospitality management software for accommodation booking and operational workflows.",
