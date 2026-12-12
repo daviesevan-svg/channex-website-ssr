@@ -108,7 +108,7 @@ export function integrationsIndex(): IntegrationsIndex {
       ...(i.aliases?.length ? { aliases: i.aliases } : {}),
       slug: integrationSlug(i),
       categories: i.categories,
-      description: i.description,
+      description: i.description ?? "",
       logo: i.icon || null,
     }))
     .sort(byName);
@@ -147,7 +147,7 @@ export function relatedChannels(current: Integration, limit = 3): ChannelRow[] {
       name: i.name,
       slug: integrationSlug(i),
       categories: i.categories,
-      description: i.description,
+      description: i.description ?? "",
       logo: i.icon || null,
     }));
 }
