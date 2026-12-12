@@ -5855,6 +5855,17 @@ export const integrations: Integration[] = [
     ]
   },
   {
+    "id": "pina",
+    "name": "Pina",
+    "aliases": ["Pina PMS", "pinapina"],
+    "icon": "/lovable-uploads/pms-catalog-pina.webp",
+    "categories": [
+      "PMS",
+      "Vacation Rentals",
+      "Europe"
+    ]
+  },
+  {
     "id": "propool",
     "name": "Propool",
     "aliases": [
