@@ -6134,6 +6134,16 @@ export const integrations: Integration[] = [
     ]
   },
   {
+    "id": "vesia",
+    "name": "Vesia",
+    "aliases": ["Vesia.io", "Freedolia"],
+    "icon": "/lovable-uploads/pms-catalog-vesia.svg",
+    "categories": [
+      "PMS",
+      "Europe"
+    ]
+  },
+  {
     "id": "vive",
     "name": "Vive",
     "icon": "/lovable-uploads/pms-catalog-vive.webp",
