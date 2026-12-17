@@ -5506,10 +5506,12 @@ export const integrations: Integration[] = [
   },
   {
     "id": "hostieboard",
-    "name": "Hostieboard",
-    "icon": "/lovable-uploads/pms-catalog-hostieboard.webp",
+    "name": "HostieBoard",
+    "aliases": ["Hostie"],
+    "icon": "/lovable-uploads/pms-catalog-hostieboard.svg",
     "categories": [
       "PMS",
+      "Vacation Rentals",
       "Europe"
     ]
   },
