@@ -5166,6 +5166,17 @@ export const integrations: Integration[] = [
     ]
   },
   {
+    "id": "bergpms",
+    "name": "bergPMS",
+    "aliases": ["berg PMS", "Van den Berg Holding"],
+    "icon": "/lovable-uploads/pms-catalog-bergpms.svg",
+    "categories": [
+      "PMS",
+      "Vacation Rentals",
+      "Europe"
+    ]
+  },
+  {
     "id": "bindroom",
     "name": "Bindroom",
     "icon": "/lovable-uploads/pms-catalog-bindroom.webp",
