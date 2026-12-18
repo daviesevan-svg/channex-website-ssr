@@ -3116,6 +3116,17 @@ export const integrations: Integration[] = [
     ]
   },
   {
+    "id": "hemmabo",
+    "name": "HemmaBo",
+    "aliases": ["Hemma Bo"],
+    "icon": "/lovable-uploads/pms-catalog-hemmabo.webp",
+    "categories": [
+      "PMS",
+      "Vacation Rentals",
+      "Europe"
+    ]
+  },
+  {
     "id": "xcaliber",
     "name": "Xcaliber",
     "aliases": [
