@@ -3127,6 +3127,16 @@ export const integrations: Integration[] = [
     ]
   },
   {
+    "id": "riadadmin",
+    "name": "Riad Admin",
+    "aliases": ["RiadAdmin", "Riad Invest"],
+    "icon": "/lovable-uploads/pms-catalog-riadadmin.webp",
+    "categories": [
+      "PMS",
+      "Africa"
+    ]
+  },
+  {
     "id": "xcaliber",
     "name": "Xcaliber",
     "aliases": [
