@@ -1,0 +1,9 @@
+<svg viewBox="0 0 512 512" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+  <title>Vidimo</title>
+  <rect width="512" height="512" rx="112" fill="#314d3c"/>
+  <svg x="77.50" y="88.49" width="320.94" height="327.68" viewBox="0 0 452.5 462" fill="#d2b166">
+  <path d="M0 53.7 L99 53.7 L223.1 280.7 L307 127.2 L406 127.2 L223.1 461.7Z" />
+  <path d="M435.8 127.2 L447 127.2 L447 461.7 L358 461.7 L358 269.5Z" />
+  <circle cx="402.5" cy="50" r="50" />
+  </svg>
+</svg>

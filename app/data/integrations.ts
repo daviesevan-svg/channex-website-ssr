@@ -3137,6 +3137,17 @@ export const integrations: Integration[] = [
     ]
   },
   {
+    "id": "vidimo",
+    "name": "Vidimo",
+    "aliases": ["Vidimo PMS"],
+    "icon": "/lovable-uploads/pms-catalog-vidimo.svg",
+    "categories": [
+      "PMS",
+      "Vacation Rentals",
+      "Europe"
+    ]
+  },
+  {
     "id": "xcaliber",
     "name": "Xcaliber",
     "aliases": [
