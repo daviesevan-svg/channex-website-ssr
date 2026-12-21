@@ -3969,11 +3969,13 @@ export const integrations: Integration[] = [
     ]
   },
   {
-    "id": "stayfleximmo",
-    "name": "STAYFLEX IMMO",
-    "icon": "/lovable-uploads/pms-stayfleximmo.webp",
+    "id": "stay-core",
+    "name": "StayCore",
+    "aliases": ["Stay Core", "STAYGROUP"],
+    "icon": "/lovable-uploads/pms-catalog-stay-core.webp",
     "categories": [
       "PMS",
+      "Vacation Rentals",
       "Europe"
     ]
   },
