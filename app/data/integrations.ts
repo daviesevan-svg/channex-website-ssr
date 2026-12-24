@@ -4933,6 +4933,24 @@ export const integrations: Integration[] = [
     website: "https://www.heytripgo.com/"
   },
   {
+    // From 7-beds.com (home page, incl. its B2B and FAQ sections). 7beds SH.P.K,
+    // Tirana. It sells to travel companies only, not to travellers. Hotel and
+    // partner counts are attributed as theirs. No Channex channel code was
+    // published in the docs when this was added.
+    //
+    // Logo is the 1024x1024 brand tile supplied by the partner (white wordmark
+    // on navy), cropped to a 960x600 landscape so the wordmark is readable in
+    // our tiles; pixels are untouched.
+    id: "7beds",
+    slug: "7beds",
+    name: "7beds",
+    aliases: ["7-beds", "7 beds", "7beds Hotel Collection"],
+    description: "Albanian B2B accommodation provider and destination management company based in Tirana. It contracts hotels directly and supplies them to tour operators, wholesalers, OTAs and travel agencies through one contract, by booking-engine connection or partner portal. By its own count it offers more than 150 hotels, from the Ionian Riviera to Tirana, Berat and Gjirokastër.",
+    icon: "/images/integrations/ota-7beds.webp",
+    categories: ["Regional", "Europe", "B2B", "OTA"],
+    website: "https://7-beds.com/"
+  },
+  {
     // From tripaffiliates.com (home, About Us, Hotel Switch). Trip Affiliates
     // Network (TA Network), established 2014, headquartered in Singapore,
     // operating in 12+ countries. Channex adapter code "TripAffiliates"
