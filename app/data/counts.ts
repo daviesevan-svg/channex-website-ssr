@@ -13,11 +13,11 @@
 export const OTA_CHANNEL_COUNT = 80;
 
 /** PMS/booking-engine/tech partners listed in the directory (non-OTA). */
-export const PARTNER_COUNT = 493;
+export const PARTNER_COUNT = 494;
 
 /** Integrations tagged "PMS" specifically — narrower than PARTNER_COUNT, which
  *  also covers booking engines, RMS and payment gateways. */
-export const PMS_COUNT = 477;
+export const PMS_COUNT = 478;
 
 /** Everything in the integrations dataset. */
 export const INTEGRATION_COUNT = OTA_CHANNEL_COUNT + PARTNER_COUNT;
