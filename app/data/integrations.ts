@@ -2774,6 +2774,17 @@ export const integrations: Integration[] = [
   }
 ,
   {
+    "id": "norli",
+    "name": "Norli",
+    "aliases": ["Norli Stay"],
+    "icon": "/lovable-uploads/pms-catalog-norli.webp",
+    "categories": [
+      "PMS",
+      "Vacation Rentals",
+      "Europe"
+    ]
+  },
+  {
     "id": "nuzul",
     "name": "Nuzul",
     "categories": [
