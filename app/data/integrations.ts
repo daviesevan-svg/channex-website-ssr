@@ -5705,6 +5705,16 @@ export const integrations: Integration[] = [
     ]
   },
   {
+    "id": "keyhotel",
+    "name": "KeyHotel PMS",
+    "aliases": ["KeyHotel", "Query Soft", "QuerySoft"],
+    "icon": "/lovable-uploads/pms-catalog-keyhotel.webp",
+    "categories": [
+      "PMS",
+      "Middle East"
+    ]
+  },
+  {
     "id": "keylo",
     "name": "Keylo",
     "icon": "/lovable-uploads/pms-catalog-keylo.webp",
