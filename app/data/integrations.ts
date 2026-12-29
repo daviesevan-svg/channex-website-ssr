@@ -4984,6 +4984,24 @@ export const integrations: Integration[] = [
     website: "https://www.tripaffiliates.com/"
   },
   {
+    // From switzerlandtravelcentre.com (home, About us, Travel trade, Tourism
+    // industry suppliers) and the swisshotels.com imprint, which names
+    // Switzerland Travel Centre AG, Zurich, as the operator of that site.
+    // Hotel count is attributed as theirs. Channex adapter and channel code
+    // STC (docs: channel-api-examples/switzerland-travel-centre).
+    //
+    // Logo is the Swiss-cross mark cropped from their stc_logo.png (2523x619);
+    // the two-line wordmark beside it is too small to read in a tile.
+    id: "switzerland-travel-centre",
+    slug: "switzerland-travel-centre",
+    name: "Switzerland Travel Centre",
+    aliases: ["STC", "Switzerland Travel Center", "SwissHotels.com"],
+    description: "Zurich-based tour operator specialising in holidays in Switzerland, owned by HotellerieSuisse, Switzerland Tourism, SBB and several regional railways. It sells hotels, rail passes, train journeys and tours to individual travellers, tour operators and travel agencies, and runs the hotel booking site SwissHotels.com. By its own count it offers more than 2,000 hotels and other places to stay across Switzerland.",
+    icon: "/images/integrations/ota-switzerland-travel-centre.webp",
+    categories: ["Regional", "Europe", "OTA"],
+    website: "https://switzerlandtravelcentre.com/en"
+  },
+  {
     // From kizan.com.sa (home page; the site has no separate About page). The
     // Jeddah address and the TBO joint venture are from its footer, which
     // links tbo.com. Its testimonials are generic and are not carried.
