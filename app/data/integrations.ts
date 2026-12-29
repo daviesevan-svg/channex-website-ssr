@@ -5267,6 +5267,16 @@ export const integrations: Integration[] = [
     ]
   },
   {
+    "id": "blawby",
+    "name": "Blawby",
+    "icon": "/lovable-uploads/pms-catalog-blawby.webp",
+    "categories": [
+      "PMS",
+      "Vacation Rentals",
+      "North America"
+    ]
+  },
+  {
     "id": "bookmatrix",
     "name": "Bookmatrix.com",
     "aliases": [
