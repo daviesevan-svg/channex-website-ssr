@@ -82,6 +82,22 @@ Open and click tracking are explicitly disabled (`options.open_tracking` /
 `options.click_tracking`). Both default to on in SparkPost; leaving them on
 would inject a tracking pixel and rewrite every link through a tracking domain.
 
+### Delivery alerts
+
+SparkPost accepts mail for an address on its own suppression list and then drops
+it, so `emailed = 1` means accepted, **not** delivered. Once a day (07:00 UTC,
+with the quarantine digest) `app/lib/delivery-monitor.server.ts` checks that the
+inbox isn't suppressed and that the last day's enquiries were delivered. Problems
+go to a chat webhook, not email, so the alert can't be lost the same way.
+
+Setup, both in the Cloudflare dashboard or SparkPost:
+
+1. Create an incoming webhook in Google Chat or Slack and add its URL as an
+   encrypted **Secret** named `ALERT_WEBHOOK_URL`. The URL is a credential: don't
+   commit it. Until it's set, problems are only logged and the digest says so.
+2. Give the SparkPost API key read access to suppression lists and message
+   events. Without it the check reports that it couldn't look.
+
 ### Reading stored enquiries
 
 ```sh
@@ -90,7 +106,7 @@ npx wrangler d1 execute channex-website --remote \
 ```
 
 `emailed = 0` means the row was captured but the email didn't go out — worth
-following up manually.
+following up manually. `emailed = 1` means SparkPost accepted it (see above).
 
 ### Local development
 

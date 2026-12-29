@@ -46,6 +46,10 @@ const CHECKS = [
     needs: [[/export async function sendQuarantineDigest/, "the digest is exported"]],
   },
   {
+    file: "app/lib/delivery-monitor.server.ts",
+    needs: [[/export async function checkEnquiryDelivery/, "the delivery check is exported"]],
+  },
+  {
     file: "app/lib/contact.server.ts",
     needs: [
       [/classifySpam/, "the classifier is called"],
@@ -65,7 +69,10 @@ const CHECKS = [
   },
   {
     file: "workers/app.ts",
-    needs: [[/sendQuarantineDigest/, "the cron handler sends the digest"]],
+    needs: [
+      [/sendQuarantineDigest\(\)/, "the cron handler sends the digest"],
+      [/checkEnquiryDelivery\(\)/, "the cron handler checks enquiries are delivered"],
+    ],
   },
   {
     file: "wrangler.jsonc",

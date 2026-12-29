@@ -29,6 +29,8 @@ const DEFAULT_FROM_NAME = "Channex website";
 const DEFAULT_API_URL = "https://api.eu.sparkpost.com";
 
 export interface MailResult {
+  /** SparkPost ACCEPTED the message. Not proof that it was delivered: sends to
+   *  a suppressed address are accepted too. */
   ok: boolean;
   /** Why it failed, so failures aren't invisible. */
   error?: string;
@@ -46,6 +48,32 @@ export function notificationRecipient(): string {
   return bindings().CONTACT_TO || DEFAULT_TO;
 }
 
+const apiBase = () => (bindings().SPARKPOST_API_URL || DEFAULT_API_URL).replace(/\/+$/, "");
+
+export interface SparkpostRead {
+  ok: boolean;
+  /** 0 when no response came back. */
+  status: number;
+  body?: unknown;
+  error?: string;
+}
+
+/** Read-only call to the SparkPost API. `path` is relative to /api/v1/. */
+export async function sparkpostGet(path: string): Promise<SparkpostRead> {
+  const key = bindings().SPARKPOST_API_KEY;
+  if (!key) return { ok: false, status: 0, error: "SPARKPOST_API_KEY not set" };
+  try {
+    const res = await fetch(`${apiBase()}/api/v1/${path}`, { headers: { Authorization: key } });
+    if (!res.ok) {
+      await res.body?.cancel();
+      return { ok: false, status: res.status, error: String(res.status) };
+    }
+    return { ok: true, status: res.status, body: await res.json() };
+  } catch (err) {
+    return { ok: false, status: 0, error: `fetch failed: ${String(err)}` };
+  }
+}
+
 export interface SendMailOptions {
   subject: string;
   text: string;
@@ -60,7 +88,7 @@ export async function sendMail({ subject, text, replyTo, to }: SendMailOptions):
   if (!cfg.SPARKPOST_API_KEY) {
     return { ok: false, error: "SPARKPOST_API_KEY not set" };
   }
-  const base = (cfg.SPARKPOST_API_URL || DEFAULT_API_URL).replace(/\/+$/, "");
+  const base = apiBase();
   try {
     const res = await fetch(`${base}/api/v1/transmissions`, {
       method: "POST",
@@ -74,7 +102,12 @@ export async function sendMail({ subject, text, replyTo, to }: SendMailOptions):
         // tracking injects a pixel while click tracking rewrites every link
         // through a tracking domain — neither is wanted for an internal
         // notification, and link rewriting can trip spam filters.
-        options: { open_tracking: false, click_tracking: false },
+        //
+        // transactional: these are one-to-one operational messages. Without
+        // the flag SparkPost treats them as marketing mail, which is held to
+        // the stricter "non_transactional" half of its suppression list. It is
+        // not a guarantee of delivery: see delivery-monitor.server.ts.
+        options: { transactional: true, open_tracking: false, click_tracking: false },
         content: {
           from: cfg.CONTACT_FROM
             ? parseFrom(cfg.CONTACT_FROM)
