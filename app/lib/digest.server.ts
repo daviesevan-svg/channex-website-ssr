@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { ensureContactSchema } from "@/lib/contact.server";
 import { sendMail, notificationRecipient } from "@/lib/mail.server";
+import { alertWebhookConfigured } from "@/lib/delivery-monitor.server";
 import {
   turnstileConfigState,
   turnstileMissingKey,
@@ -125,6 +126,7 @@ function turnstileBanner(state: TurnstileConfigState): string[] {
 export function buildDigest(
   rows: QuarantinedRow[],
   state: TurnstileConfigState = "enforcing",
+  alertsOn = true,
 ): { subject: string; text: string } {
   const review = rows.filter((r) => needsAHumanLook(r.spam_reasons));
   const bots = rows.filter((r) => !needsAHumanLook(r.spam_reasons));
@@ -140,6 +142,13 @@ export function buildDigest(
 
   const lines: string[] = [];
   lines.push(...turnstileBanner(state));
+  if (!alertsOn) {
+    lines.push(
+      "Delivery alerts are OFF: ALERT_WEBHOOK_URL is not set, so if these emails stop",
+      "arriving nothing will tell you. See the README.",
+      "",
+    );
+  }
   lines.push(
     rows.length === 0
       ? "Contact form: nothing was held back since the last run."
@@ -257,7 +266,7 @@ export async function sendQuarantineDigest(): Promise<DigestResult> {
     return { found: 0, needsReview: 0, sent: false };
   }
 
-  const { subject, text } = buildDigest(rows, state);
+  const { subject, text } = buildDigest(rows, state, alertWebhookConfigured());
   const mail = await sendMail({ subject: `[Channex site] ${subject}`, text });
 
   if (!mail.ok) {

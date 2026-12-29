@@ -3,6 +3,7 @@ import { blogPostMarkdownResponse } from "../app/lib/blog-md.server";
 import { withSecurityHeaders } from "../app/lib/security-headers";
 import { withEdgeCache } from "../app/lib/edge-cache.server";
 import { sendQuarantineDigest } from "../app/lib/digest.server";
+import { checkEnquiryDelivery } from "../app/lib/delivery-monitor.server";
 
 const requestHandler = createRequestHandler(
   () => import("virtual:react-router/server-build"),
@@ -33,6 +34,13 @@ export default {
     ctx.waitUntil(
       sendQuarantineDigest().catch((err) => {
         console.error("digest: unhandled failure", err);
+      }),
+    );
+    // Separate from the digest so neither can stop the other: this one checks
+    // that enquiry mail really arrives, and reports to chat instead of email.
+    ctx.waitUntil(
+      checkEnquiryDelivery().catch((err) => {
+        console.error("delivery-monitor: unhandled failure", err);
       }),
     );
   },
