@@ -4,6 +4,7 @@ import { withSecurityHeaders } from "../app/lib/security-headers";
 import { withEdgeCache } from "../app/lib/edge-cache.server";
 import { sendQuarantineDigest } from "../app/lib/digest.server";
 import { checkEnquiryDelivery } from "../app/lib/delivery-monitor.server";
+import { deleteExpiredEnquiries } from "../app/lib/retention.server";
 
 const requestHandler = createRequestHandler(
   () => import("virtual:react-router/server-build"),
@@ -41,6 +42,11 @@ export default {
     ctx.waitUntil(
       checkEnquiryDelivery().catch((err) => {
         console.error("delivery-monitor: unhandled failure", err);
+      }),
+    );
+    ctx.waitUntil(
+      deleteExpiredEnquiries().catch((err) => {
+        console.error("retention: unhandled failure", err);
       }),
     );
   },
