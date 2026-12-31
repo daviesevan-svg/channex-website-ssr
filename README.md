@@ -88,15 +88,13 @@ SparkPost accepts mail for an address on its own suppression list and then drops
 it, so `emailed = 1` means accepted, **not** delivered. Once a day (07:00 UTC,
 with the quarantine digest) `app/lib/delivery-monitor.server.ts` checks that the
 inbox isn't suppressed and that the last day's enquiries were delivered. Problems
-go to a chat webhook, not email, so the alert can't be lost the same way.
+are emailed to a second address (`ALERT_TO`, default `evan@channex.io`), because a
+suppression only blocks one address. If that second address is the blocked one, the
+alert goes to `CONTACT_TO` instead. A healthy day sends nothing.
 
-Setup, both in the Cloudflare dashboard or SparkPost:
-
-1. Create an incoming webhook in Google Chat or Slack and add its URL as an
-   encrypted **Secret** named `ALERT_WEBHOOK_URL`. The URL is a credential: don't
-   commit it. Until it's set, problems are only logged and the digest says so.
-2. Give the SparkPost API key read access to suppression lists and message
-   events. Without it the check reports that it couldn't look.
+The SparkPost API key needs read access to suppression lists and message events,
+which the current one has. Without it the alert says that it couldn't look. If
+SparkPost itself is down no alert can be sent, and the problem is only logged.
 
 ### Reading stored enquiries
 
