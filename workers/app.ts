@@ -38,7 +38,7 @@ export default {
       }),
     );
     // Separate from the digest so neither can stop the other: this one checks
-    // that enquiry mail really arrives, and reports to a different inbox.
+    // that enquiry mail really arrives, and emails an alert if not.
     ctx.waitUntil(
       checkEnquiryDelivery().catch((err) => {
         console.error("delivery-monitor: unhandled failure", err);

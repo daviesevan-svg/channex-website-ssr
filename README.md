@@ -88,9 +88,9 @@ SparkPost accepts mail for an address on its own suppression list and then drops
 it, so `emailed = 1` means accepted, **not** delivered. Once a day (07:00 UTC,
 with the quarantine digest) `app/lib/delivery-monitor.server.ts` checks that the
 inbox isn't suppressed and that the last day's enquiries were delivered. Problems
-are emailed to a second address (`ALERT_TO`, default `evan@channex.io`), because a
-suppression only blocks one address. If that second address is the blocked one, the
-alert goes to `CONTACT_TO` instead. A healthy day sends nothing.
+are emailed to `CONTACT_TO`. If that inbox is suppressed or received nothing at all,
+the alert goes to `ALERT_FALLBACK_TO` (default `evan@channex.io`) instead, because a
+suppression only blocks one address. A healthy day sends nothing.
 
 The SparkPost API key needs read access to suppression lists and message events,
 which the current one has. Without it the alert says that it couldn't look. If

@@ -2,8 +2,7 @@ import { env } from "cloudflare:workers";
 import { ensureContactSchema } from "@/lib/contact.server";
 import { notificationRecipient, sendMail, sparkpostGet } from "@/lib/mail.server";
 
-// Daily check that enquiry emails are actually ARRIVING, reported to a different
-// inbox from the one being checked. Runs from the same cron as the quarantine digest.
+// Daily check that enquiry emails are actually ARRIVING. Runs from the same cron as the quarantine digest.
 //
 // Why this exists. In December 2026 the sales inbox was on SparkPost's
 // suppression list for almost three weeks and roughly 300 enquiries never
@@ -12,9 +11,10 @@ import { notificationRecipient, sendMail, sparkpostGet } from "@/lib/mail.server
 // being mailed to the same suppressed address.
 //
 // So two rules here. "Accepted by SparkPost" is never taken as "delivered":
-// the check asks SparkPost for delivery events. And the alert goes to a second
-// address: suppression is per address, so a block on the sales inbox doesn't
-// stop it. If the second address is the blocked one, the sales inbox is told.
+// the check asks SparkPost for delivery events. And the alert goes to the
+// sales inbox only while that inbox works. When it is blocked or receiving
+// nothing, the alert goes to a second address: suppression is per address, so
+// the block doesn't stop it.
 //
 // What this can't report is SparkPost failing outright, since the alert is sent
 // through it too. That case is only logged.
@@ -27,13 +27,13 @@ const SETTLE_MS = 2 * HOUR;
 
 interface MonitorEnv {
   DB?: D1Database;
-  /** Where delivery alerts go. Must not be the inbox being checked. */
-  ALERT_TO?: string;
+  /** Gets the alert when the sales inbox can't. Must be a different address. */
+  ALERT_FALLBACK_TO?: string;
 }
 
 const bindings = () => env as unknown as MonitorEnv;
 
-const DEFAULT_ALERT_TO = "evan@channex.io";
+const DEFAULT_ALERT_FALLBACK_TO = "evan@channex.io";
 
 export interface DeliveryFacts {
   recipient: string;
@@ -45,10 +45,6 @@ export interface DeliveryFacts {
   delivered: number | null;
   /** Suppression sources, empty when not listed; null if we couldn't ask. */
   suppressedBy: string[] | null;
-  /** Where alerts normally go. */
-  alertTo: string;
-  /** The same for the alert address. */
-  alertSuppressedBy: string[] | null;
   /** Why a lookup failed. */
   errors: string[];
 }
@@ -59,12 +55,6 @@ export function findProblems(f: DeliveryFacts): string[] {
   if (f.suppressedBy && f.suppressedBy.length > 0) {
     problems.push(
       `${f.recipient} is on SparkPost's suppression list (${f.suppressedBy.join(", ")}). ` +
-        "Remove it in SparkPost under Recipients > Suppressions.",
-    );
-  }
-  if (f.alertSuppressedBy && f.alertSuppressedBy.length > 0) {
-    problems.push(
-      `Alerts can't reach ${f.alertTo}: it is on SparkPost's suppression list (${f.alertSuppressedBy.join(", ")}). ` +
         "Remove it in SparkPost under Recipients > Suppressions.",
     );
   }
@@ -124,7 +114,6 @@ async function sendAlert(to: string, text: string): Promise<boolean> {
 
 export async function checkEnquiryDelivery(now = Date.now()): Promise<{ problems: string[]; alerted: boolean }> {
   const recipient = notificationRecipient();
-  const alertTo = bindings().ALERT_TO || DEFAULT_ALERT_TO;
   const from = now - WINDOW_MS;
   const errors: string[] = [];
   let accepted = 0;
@@ -154,15 +143,9 @@ export async function checkEnquiryDelivery(now = Date.now()): Promise<{ problems
     }
   }
 
-  const [suppression, alertSuppression, delivery] = await Promise.all([
-    readSuppression(recipient),
-    readSuppression(alertTo),
-    readDelivered(recipient, from),
-  ]);
-  // A Set because both suppression lookups usually fail for the same reason.
-  for (const error of new Set([suppression.error, alertSuppression.error, delivery.error])) {
-    if (error) errors.push(error);
-  }
+  const [suppression, delivery] = await Promise.all([readSuppression(recipient), readDelivered(recipient, from)]);
+  if (suppression.error) errors.push(suppression.error);
+  if (delivery.error) errors.push(delivery.error);
 
   const problems = findProblems({
     recipient,
@@ -170,8 +153,6 @@ export async function checkEnquiryDelivery(now = Date.now()): Promise<{ problems
     refused,
     delivered: delivery.count,
     suppressedBy: suppression.sources,
-    alertTo,
-    alertSuppressedBy: alertSuppression.sources,
     errors,
   });
   if (problems.length === 0) {
@@ -179,8 +160,9 @@ export async function checkEnquiryDelivery(now = Date.now()): Promise<{ problems
     return { problems, alerted: false };
   }
 
+  const inboxDown = Boolean(suppression.sources?.length) || (accepted > 0 && delivery.count === 0);
   const alerted = await sendAlert(
-    alertSuppression.sources?.length ? recipient : alertTo,
+    inboxDown ? bindings().ALERT_FALLBACK_TO || DEFAULT_ALERT_FALLBACK_TO : recipient,
     [
       "The daily check of the Channex website's contact form found a problem:",
       "",
