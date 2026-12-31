@@ -108,6 +108,13 @@ npx wrangler d1 execute channex-website --remote \
 `emailed = 0` means the row was captured but the email didn't go out — worth
 following up manually. `emailed = 1` means SparkPost accepted it (see above).
 
+### How long enquiries are kept
+
+The same daily cron deletes old rows for good (`app/lib/retention.server.ts`):
+submissions quarantined for what they said after 90 days, everything else after
+two years. Ones held only for a missing captcha token, the rate limit or a repeat
+count as "everything else", because some of them are real enquiries.
+
 ### Local development
 
 Put local values in `.dev.vars` (gitignored). Note `.dev.vars` is read by
