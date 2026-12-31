@@ -3058,6 +3058,16 @@ export const integrations: Integration[] = [
     ]
   },
   {
+    "id": "frontdesko",
+    "name": "Frontdesko",
+    "aliases": ["Front Desko"],
+    "icon": "/lovable-uploads/pms-catalog-frontdesko.webp",
+    "categories": [
+      "PMS",
+      "Asia"
+    ]
+  },
+  {
     "id": "joodlab",
     "name": "Joodlab / Joodbooking",
     "aliases": [
