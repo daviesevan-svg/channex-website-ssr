@@ -1,9 +1,8 @@
 import { env } from "cloudflare:workers";
 import { ensureContactSchema } from "@/lib/contact.server";
-import { notificationRecipient, sparkpostGet } from "@/lib/mail.server";
+import { notificationRecipient, sendMail, sparkpostGet } from "@/lib/mail.server";
 
-// Daily check that enquiry emails are actually ARRIVING, reported somewhere
-// other than email. Runs from the same cron as the quarantine digest.
+// Daily check that enquiry emails are actually ARRIVING. Runs from the same cron as the quarantine digest.
 //
 // Why this exists. In December 2026 the sales inbox was on SparkPost's
 // suppression list for almost three weeks and roughly 300 enquiries never
@@ -12,8 +11,13 @@ import { notificationRecipient, sparkpostGet } from "@/lib/mail.server";
 // being mailed to the same suppressed address.
 //
 // So two rules here. "Accepted by SparkPost" is never taken as "delivered":
-// the check asks SparkPost for delivery events. And the alert goes to a chat
-// webhook, never through SparkPost.
+// the check asks SparkPost for delivery events. And the alert goes to the
+// sales inbox only while that inbox works. When it is blocked or receiving
+// nothing, the alert goes to a second address: suppression is per address, so
+// the block doesn't stop it.
+//
+// What this can't report is SparkPost failing outright, since the alert is sent
+// through it too. That case is only logged.
 
 const HOUR = 3_600_000;
 /** A little over a day, so consecutive daily runs overlap rather than leave a gap. */
@@ -23,13 +27,13 @@ const SETTLE_MS = 2 * HOUR;
 
 interface MonitorEnv {
   DB?: D1Database;
-  /** Incoming webhook taking {"text": "..."}: Slack and Google Chat both do. */
-  ALERT_WEBHOOK_URL?: string;
+  /** Gets the alert when the sales inbox can't. Must be a different address. */
+  ALERT_FALLBACK_TO?: string;
 }
 
 const bindings = () => env as unknown as MonitorEnv;
 
-export const alertWebhookConfigured = () => Boolean(bindings().ALERT_WEBHOOK_URL);
+const DEFAULT_ALERT_FALLBACK_TO = "evan@channex.io";
 
 export interface DeliveryFacts {
   recipient: string;
@@ -45,8 +49,7 @@ export interface DeliveryFacts {
   errors: string[];
 }
 
-/** Turns the facts into lines a person can act on. Empty means healthy. No
- *  enquirer details: this text leaves for a third-party chat service. */
+/** Turns the facts into lines a person can act on. Empty means healthy. */
 export function findProblems(f: DeliveryFacts): string[] {
   const problems: string[] = [];
   if (f.suppressedBy && f.suppressedBy.length > 0) {
@@ -99,25 +102,14 @@ async function readDelivered(recipient: string, from: number): Promise<{ count: 
   return { count: total };
 }
 
-async function postAlert(text: string): Promise<boolean> {
-  const url = bindings().ALERT_WEBHOOK_URL;
-  if (!url) {
-    console.error(`delivery-monitor: ALERT_WEBHOOK_URL not set, nobody was told:\n${text}`);
-    return false;
-  }
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json; charset=UTF-8" },
-      body: JSON.stringify({ text }),
-    });
-    if (res.ok) return true;
-    console.error(`delivery-monitor: webhook answered ${res.status}, nobody was told:\n${text}`);
-  } catch (err) {
-    // The URL is itself the credential, so log only the kind of failure.
-    console.error(`delivery-monitor: webhook unreachable (${(err as Error)?.name}), nobody was told:\n${text}`);
-  }
-  return false;
+async function sendAlert(to: string, text: string): Promise<boolean> {
+  const mail = await sendMail({
+    to,
+    subject: "[Channex site] ACTION NEEDED: contact-form emails may not be arriving",
+    text,
+  });
+  if (!mail.ok) console.error(`delivery-monitor: alert failed (${mail.error}), nobody was told:\n${text}`);
+  return mail.ok;
 }
 
 export async function checkEnquiryDelivery(now = Date.now()): Promise<{ problems: string[]; alerted: boolean }> {
@@ -168,10 +160,14 @@ export async function checkEnquiryDelivery(now = Date.now()): Promise<{ problems
     return { problems, alerted: false };
   }
 
-  const alerted = await postAlert(
+  const inboxDown = Boolean(suppression.sources?.length) || (accepted > 0 && delivery.count === 0);
+  const alerted = await sendAlert(
+    inboxDown ? bindings().ALERT_FALLBACK_TO || DEFAULT_ALERT_FALLBACK_TO : recipient,
     [
-      "Channex website: contact-form emails may not be arriving",
+      "The daily check of the Channex website's contact form found a problem:",
+      "",
       ...problems.map((p) => `- ${p}`),
+      "",
       "Every enquiry is still saved in the contact_enquiry table of the channex-website D1 database.",
     ].join("\n"),
   );
