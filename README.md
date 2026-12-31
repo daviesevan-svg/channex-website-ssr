@@ -111,7 +111,9 @@ following up manually. `emailed = 1` means SparkPost accepted it (see above).
 ### How long enquiries are kept
 
 The same daily cron deletes old rows for good (`app/lib/retention.server.ts`):
-quarantined spam after 90 days, everything else after two years.
+submissions quarantined for what they said after 90 days, everything else after
+two years. Ones held only for a missing captcha token, the rate limit or a repeat
+count as "everything else", because some of them are real enquiries.
 
 ### Local development
 

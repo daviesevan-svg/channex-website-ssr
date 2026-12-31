@@ -24,7 +24,7 @@ import {
 
 /** Signals that say nothing about the content, so a row carrying only these
  *  deserves a human glance. Everything else is a content judgement. */
-const INFRASTRUCTURE_SIGNALS = new Set(["turnstile-failed", "rate-limited", "duplicate"]);
+export const INFRASTRUCTURE_SIGNALS = new Set(["turnstile-failed", "rate-limited", "duplicate"]);
 
 const STATE_KEY = "quarantine_digest_last_id";
 

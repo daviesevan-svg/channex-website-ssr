@@ -1,5 +1,6 @@
 import { env } from "cloudflare:workers";
 import { ensureContactSchema } from "@/lib/contact.server";
+import { INFRASTRUCTURE_SIGNALS } from "@/lib/digest.server";
 import { SPAM_THRESHOLD } from "@/lib/spam.server";
 
 // Deletes contact-form submissions once we no longer need them. Runs from the
@@ -10,12 +11,13 @@ import { SPAM_THRESHOLD } from "@/lib/spam.server";
 
 const DAY_MS = 86_400_000;
 
-/** Quarantined submissions. The daily digest lists the ones that might be real,
- *  so there has been plenty of time to rescue one by then. */
+/** Submissions quarantined for what they said. */
 export const SPAM_RETENTION_DAYS = 90;
 
-/** Everything else, including rows from before spam scoring existed, whose
- *  spam_score is NULL. */
+/** Everything else. That includes submissions held only for a missing captcha
+ *  token, the rate limit or a repeat: of the 93 such rows older than 90 days on
+ *  2026-12-31, about 15 were real enquiries. It also includes rows from before
+ *  spam scoring existed, whose spam_score is NULL. */
 export const ENQUIRY_RETENTION_DAYS = 730;
 
 interface RetentionEnv {
@@ -30,10 +32,19 @@ export async function deleteExpiredEnquiries(now = Date.now()): Promise<{ spam: 
   }
   await ensureContactSchema(db);
 
+  // spam_reasons looks like "turnstile-failed+4, duplicate+3". Blank out the
+  // signals that say nothing about the content; if a name is still left, the
+  // content was judged too.
+  const signals = [...INFRASTRUCTURE_SIGNALS];
+  const contentSignals = signals.reduce((sql) => `replace(${sql}, ?, '')`, "spam_reasons");
+
   const [spam, enquiries] = await db.batch([
     db
-      .prepare(`DELETE FROM contact_enquiry WHERE spam_score >= ? AND ts < ?`)
-      .bind(SPAM_THRESHOLD, now - SPAM_RETENTION_DAYS * DAY_MS),
+      .prepare(
+        `DELETE FROM contact_enquiry
+          WHERE spam_score >= ? AND ts < ? AND ${contentSignals} GLOB '*[a-z]*'`,
+      )
+      .bind(SPAM_THRESHOLD, now - SPAM_RETENTION_DAYS * DAY_MS, ...signals),
     db
       .prepare(`DELETE FROM contact_enquiry WHERE ts < ?`)
       .bind(now - ENQUIRY_RETENTION_DAYS * DAY_MS),
