@@ -33,9 +33,7 @@ export interface SpamVerdict {
 export const SPAM_THRESHOLD = 4;
 
 // Fields are optional because this guards an endpoint and must never throw on
-// a partial payload. It's also what zod infers here: the app compiles with
-// strictNullChecks off, which makes every key of a z.object() output optional,
-// so requiring them would not typecheck against the parsed form data anyway.
+// a partial payload.
 export interface SpamInput {
   firstName?: string;
   lastName?: string;
