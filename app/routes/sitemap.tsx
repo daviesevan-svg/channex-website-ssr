@@ -45,7 +45,7 @@ export async function loader() {
     ...STATIC_PAGES.map((p) => entry(p.path, p)),
     ...blogPosts.map((post) =>
       entry(`/blog/${post.slug}`, {
-        lastmod: new Date(post.publishDate).toISOString().slice(0, 10),
+        lastmod: new Date(post.updatedDate ?? post.publishDate).toISOString().slice(0, 10),
         changefreq: "monthly",
         priority: "0.6",
       }),

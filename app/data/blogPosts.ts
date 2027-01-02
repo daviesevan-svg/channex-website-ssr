@@ -1,4 +1,35 @@
 import type { BlogPost, BlogCategory } from "@/types/blog";
+import { OTA_CHANNEL_COUNT } from "@/data/counts";
+import { AI_BUILD_DESCRIPTION, CHANNEL_API_URL, INTEGRATION_GUIDE_PATH } from "@/data/integration-copy";
+import {
+  DUPLICATE_CHANNEL_FEE,
+  HOTEL_BASE_RATE,
+  HOTEL_TIERS,
+  PLATFORM_FEE,
+  STRIPE_TOKENISATION_FEE,
+  VR_BASE_RATE,
+  VR_TIERS,
+  type VolumeTier,
+} from "@/data/pricing";
+
+// Helpers for the STAAH SU comparison post. The blog template leaves article
+// bodies unstyled, so this post carries its own typography.
+const comparisonBodyClass =
+  "text-base leading-relaxed sm:text-lg [&_p]:my-4 [&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:border-t [&_h2]:border-foreground [&_h2]:pt-6 [&_h2]:text-3xl [&_h2]:font-semibold sm:[&_h2]:text-4xl [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-semibold sm:[&_h3]:text-2xl [&_ul]:my-4 [&_li]:my-2 [&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4";
+
+const usd = (n: number) => (Number.isInteger(n) ? `${n}` : n.toFixed(2));
+
+const tierList = (tiers: VolumeTier[], unit: string) => {
+  const parts = tiers.map((t, i) => `$${usd(t.rate)} from ${t.thresh.toLocaleString("en-US")}${i === 0 ? ` ${unit}` : ""}`);
+  return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts.join("");
+};
+
+const comparisonRows: [string, string, string][] = [
+  ["Channels", "2,000+ advertised, including OTAs, wholesalers, GDS and metasearch", `${OTA_CHANNEL_COUNT} booking channels`],
+  ["Pricing", "Per property or unit. Rates on request", `$${PLATFORM_FEE}/month plus $${HOTEL_BASE_RATE} per hotel or $${usd(VR_BASE_RATE)} per vacation rental unit. Published rates`],
+  ["Built for", "PMS, CRS and vacation rental platforms", "PMS and booking engine companies, and in-house hotel software"],
+  ["Getting started", "Sandbox access after a kick-off call with their support team", "Free sandbox you sign up for yourself"],
+];
 
 
 export const blogCategories: BlogCategory[] = [
@@ -1419,190 +1450,170 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: "staah-su-vs-channex-alternative",
-    title: "STAAH SU vs Channex: Channel Manager Comparison for PMS Providers (2026)",
-    seoTitle: "STAAH SU vs Channex: Comparison for PMS Providers",
+    title: "STAAH SU vs Channex: Channel Manager Comparison for PMS Providers (2027)",
+    seoTitle: "STAAH SU vs Channex (2027): Comparison for PMS Providers",
     slug: "staah-su-vs-channex-alternative",
-    excerpt: "Detailed comparison of STAAH SU and Channex channel managers. Compare pricing, API integration, OTA connections, and features to find the best fit for your PMS.",
+    excerpt: `How STAAH SU and Channex compare for PMS providers: channels, pricing, contract terms, API integration and white-label. Channex connects to ${OTA_CHANNEL_COUNT} booking channels and publishes its prices.`,
     content: `
-      <p>Look, STAAH SU has been around longer than us. They've got more OTA connections—especially the smaller regional ones.</p>
-      
-      <p>When we mention this to PMS companies, most of them say the same thing: "That's fine. We really only care about the big OTAs anyway."</p>
-      
-      <p>Fair enough. So let's compare what actually matters.</p>
+      <div class="${comparisonBodyClass}">
+      <p class="text-sm text-muted-foreground"><em>Details about Su come from its public website and API docs.</em></p>
 
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+      <p>Look, STAAH has been around longer than us. They started in 2008, we started in 2020. Su, their channel manager for PMS companies, also advertises a lot more channels than we have.</p>
 
-      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Quick Comparison</h2>
-      <div style="overflow-x: auto; margin: 2rem 0;">
-        <table style="width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0; background: white; border-radius: 8px;">
-          <thead>
-            <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
-              <th style="padding: 1rem; text-align: left; font-weight: 600; color: #1e293b;">Feature</th>
-              <th style="padding: 1rem; text-align: center; font-weight: 600; color: #1e293b;">STAAH SU</th>
-              <th style="padding: 1rem; text-align: center; font-weight: 600; color: #1e293b;">Channex</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-bottom: 1px solid #e2e8f0;">
-              <td style="padding: 1rem; font-weight: 500;">OTA Connections</td>
-              <td style="padding: 1rem; text-align: center;">100+ (regional focus)</td>
-              <td style="padding: 1rem; text-align: center;">50+ (major OTAs)</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-              <td style="padding: 1rem; font-weight: 500;">Pricing Model</td>
-              <td style="padding: 1rem; text-align: center;">Per room/hotel size</td>
-              <td style="padding: 1rem; text-align: center; color: #059669; font-weight: 600;">Low per-property fee</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #e2e8f0;">
-              <td style="padding: 1rem; font-weight: 500;">Target Audience</td>
-              <td style="padding: 1rem; text-align: center;">Hotels + PMS</td>
-              <td style="padding: 1rem; text-align: center; color: #059669; font-weight: 600;">PMS providers only</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-              <td style="padding: 1rem; font-weight: 500;">API Type</td>
-              <td style="padding: 1rem; text-align: center;">Legacy SOAP/REST</td>
-              <td style="padding: 1rem; text-align: center; color: #059669; font-weight: 600;">Modern REST + Webhooks</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #e2e8f0;">
-              <td style="padding: 1rem; font-weight: 500;">Integration Time</td>
-              <td style="padding: 1rem; text-align: center;">2-3 months</td>
-              <td style="padding: 1rem; text-align: center; color: #059669; font-weight: 600;">2-4 weeks</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-              <td style="padding: 1rem; font-weight: 500;">White-Label</td>
-              <td style="padding: 1rem; text-align: center;">Limited</td>
-              <td style="padding: 1rem; text-align: center; color: #059669; font-weight: 600;">Full white-label</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p>The number that matters is how many of the channels <em>your</em> customers use are on the list. If we cover those, here's how the two compare.</p>
 
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+      <h2>Quick Comparison</h2>
+      <table data-markdown-table class="my-6 w-full border-collapse text-left text-sm leading-normal sm:text-[0.95rem] [&_td]:align-top [&_th]:align-top [&_tbody_th]:font-semibold max-sm:block max-sm:border-b max-sm:border-foreground max-sm:[&_thead]:sr-only max-sm:[&_tbody]:block max-sm:[&_tbody_tr]:block max-sm:[&_tbody_tr]:border-t max-sm:[&_tbody_tr]:border-foreground max-sm:[&_tbody_tr]:py-3 max-sm:[&_tbody_th]:block max-sm:[&_tbody_th]:pb-1 max-sm:[&_tbody_th]:text-base max-sm:[&_td]:grid max-sm:[&_td]:grid-cols-[5.5rem_1fr] max-sm:[&_td]:gap-3 max-sm:[&_td]:py-1 max-sm:[&_td]:before:font-semibold max-sm:[&_td]:before:text-muted-foreground max-sm:[&_td]:before:content-[attr(data-label)] sm:[&_td]:border-t sm:[&_td]:p-3 sm:[&_th]:p-3 sm:[&_tbody_th]:whitespace-nowrap sm:[&_tbody_th]:border-t sm:border-b sm:[&_thead_th]:bg-ink sm:[&_thead_th]:font-semibold sm:[&_thead_th]:text-white sm:[&_tbody]:bg-card">
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">STAAH SU</th><th scope="col">Channex</th></tr>
+        </thead>
+        <tbody>
+          ${comparisonRows.map(([feature, su, channex]) => `<tr><th scope="row">${feature}</th><td data-label="STAAH SU">${su}</td><td data-label="Channex">${channex}</td></tr>`).join("\n          ")}
+        </tbody>
+      </table>
 
-      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">The stuff people actually ask about</h2>
+      <h2>The stuff people actually ask about</h2>
 
-      <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #334155;">So you don't have 100+ OTAs?</h3>
-      <p>Nope. And that's on purpose. About 90% of bookings come from five channels: Booking.com, Expedia, Airbnb, Agoda, and Trip.com. We focus on keeping those rock-solid and certifying updates quickly. Less clutter, more reliability.</p>
+      <h3>Which channels do you have?</h3>
+      <p>${OTA_CHANNEL_COUNT} booking channels. That includes Booking.com, Expedia, Airbnb, Vrbo, Agoda, Trip.com, Google, Hotelbeds and Hostelworld, plus regional ones like Despegar, Traveloka, MakeMyTrip and Check24. Check the full list on our <a href="/integrations">integrations page</a> against what your customers sell on.</p>
 
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #334155;">How does pricing work?</h3>
-      <p>STAAH SU usually charges based on room count or hotel size. We charge a low flat fee per property. That's it. No tiers, no usage calculations, no calling sales to change your plan.</p>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #334155;">Do you sell directly to hotels?</h3>
-      <p>No. We only work with PMS companies. We don't market to hotels, and we'll never compete with your customers. You control the relationship.</p>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #334155;">How long does integration take?</h3>
-      <p>We use modern REST APIs and webhooks. Most PMS companies go live in a few weeks instead of months. Full docs, test sandbox, no hand-holding required.</p>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #334155;">Is it just channel management?</h3>
-      <p>Mostly, but we've got a couple other things if you need them:</p>
+      <h3>How does pricing work?</h3>
+      <p>We publish ours. You pay a monthly platform fee plus a fee for each property with at least one active channel:</p>
       <ul>
-        <li><strong>Payment Gateway</strong> – PCI-compliant pass-through to Stripe and others</li>
-        <li><strong>RatePanda</strong> (launching H1 2026) – AI-based daily pricing</li>
+        <li><strong>Platform fee:</strong> $${PLATFORM_FEE} a month. It covers API access, the Channel and Mapping API, the dashboard, unlimited users, support and onboarding help.</li>
+        <li><strong>Hotels:</strong> $${HOTEL_BASE_RATE} per property a month.</li>
+        <li><strong>Vacation rentals:</strong> $${usd(VR_BASE_RATE)} per unit a month.</li>
       </ul>
-      <p>Same API, add them whenever.</p>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-
-      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Other questions we get</h2>
-
-      <h3 style="font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #334155;">What about regional OTAs?</h3>
-      <p>We add them based on what partners actually need. If a channel matters to your hotels, let us know and we'll bump it up the list.</p>
-
-      <h3 style="font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #334155;">Is migration a pain?</h3>
-      <p>Usually takes about 2 weeks with our migration toolkit. We'll help you through it.</p>
-
-      <h3 style="font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #334155;">Can we test it first?</h3>
-      <p>Yeah, sandbox is free. Use it as long as you need.</p>
-
-      <h3 style="font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #334155;">What's support like?</h3>
-      <p>Real developers on email and Slack. No ticket queues.</p>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Why some PMS companies pick us</h2>
-
-      <div style="background: #f8fafc; border-left: 4px solid #3b82f6; padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
-        <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #1e293b;">Modern API</h3>
-        <ul style="margin-left: 1.5rem; color: #475569;">
-          <li>REST instead of SOAP</li>
-          <li>Webhooks for real-time updates</li>
-          <li>Actual documentation with examples</li>
-          <li>Slack channel with other devs</li>
-        </ul>
-      </div>
-
-      <div style="background: #f8fafc; border-left: 4px solid #3b82f6; padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
-        <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #1e293b;">Simple pricing</h3>
-        <ul style="margin-left: 1.5rem; color: #475569;">
-          <li>No hidden fees</li>
-          <li>Costs don't balloon as you grow</li>
-          <li>No contracts</li>
-          <li><a href="/pricing" style="color: #3b82f6; text-decoration: underline;">Low per-property pricing</a></li>
-        </ul>
-      </div>
-
-      <div style="background: #f8fafc; border-left: 4px solid #3b82f6; padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
-        <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #1e293b;">Actually white-label</h3>
-        <ul style="margin-left: 1.5rem; color: #475569;">
-          <li>Your brand everywhere</li>
-          <li>No "Powered by" badges</li>
-          <li>Custom domains</li>
-          <li>You own the customer relationship</li>
-        </ul>
-      </div>
-
-      <div style="background: #f8fafc; border-left: 4px solid #3b82f6; padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
-        <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #1e293b;">We're not your competitor</h3>
-        <ul style="margin-left: 1.5rem; color: #475569;">
-          <li>We don't sell to hotels</li>
-          <li>No hotel marketing from us</li>
-          <li>Your market stays yours</li>
-        </ul>
-      </div>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Want to dig deeper?</h2>
-      
-      <p style="font-size: 1.125rem; color: #475569; margin-bottom: 2rem;">We can walk you through migration timeline, costs, and how the API works for your specific setup.</p>
-
-      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin: 2rem 0;">
-        <a href="/contact" style="display: inline-block; background: #3b82f6; color: white; padding: 0.875rem 1.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3); transition: all 0.2s;">Book a 15-min call</a>
-        <a href="https://docs.channex.io/" target="_blank" style="display: inline-block; background: white; color: #3b82f6; padding: 0.875rem 1.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: 2px solid #3b82f6; transition: all 0.2s;">Check the docs</a>
-        <a href="https://staging.channex.io/" target="_blank" style="display: inline-block; background: white; color: #3b82f6; padding: 0.875rem 1.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: 2px solid #3b82f6; transition: all 0.2s;">Try the sandbox</a>
-      </div>
-
-      <p style="color: #64748b; margin-top: 1.5rem;">Or just email: <a href="mailto:support@channex.io" style="color: #3b82f6; text-decoration: underline; font-weight: 600;">support@channex.io</a></p>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; color: #1e293b;">Further reading</h2>
-      <ul style="list-style: none; padding: 0;">
-        <li style="margin-bottom: 0.5rem;">→ <a href="/features" style="color: #3b82f6; text-decoration: underline;">All features</a></li>
-        <li style="margin-bottom: 0.5rem;">→ <a href="https://docs.channex.io/" target="_blank" style="color: #3b82f6; text-decoration: underline;">API docs</a></li>
-        <li style="margin-bottom: 0.5rem;">→ <a href="/pricing" style="color: #3b82f6; text-decoration: underline;">Pricing</a></li>
+      <p>Volume discounts kick in automatically. Hotels drop to ${tierList(HOTEL_TIERS, "hotels")}. Vacation rentals drop to ${tierList(VR_TIERS, "units")}.</p>
+      <p>A few things cost extra:</p>
+      <ul>
+        <li><strong>Messages &amp; Reviews:</strong> an optional add-on at $${HOTEL_BASE_RATE} per hotel or $${usd(VR_BASE_RATE)} per vacation rental unit a month.</li>
+        <li><strong>Large properties:</strong> each hotel includes 20 room types and 200 rate plans. Each vacation rental includes 10 rate plans per room type. You only pay overage on what's above those limits.</li>
+        <li><strong>Duplicate connections:</strong> $${DUPLICATE_CHANNEL_FEE} a month for each extra connection from one property to the same OTA.</li>
+        <li><strong>Stripe tokenisation:</strong> $${usd(STRIPE_TOKENISATION_FEE)} per transaction, only if you use it.</li>
       </ul>
+      <p>There's no setup fee, no minimum number of properties and no commission on bookings. Prices exclude VAT. The <a href="/pricing">pricing page</a> has the full details and a calculator to estimate your monthly bill before usage fees.</p>
+      <p>One honest caveat: the platform fee is flat, so if you're connecting a single hotel, buying a channel manager directly will cost you less.</p>
+      <p>Su describes its pricing as a flat fee per property or per unit, with a minimum and maximum monthly fee per hotel. You get the actual numbers by talking to their team.</p>
+
+      <h3>Is there a contract?</h3>
+      <p>Yes. Our standard <a href="/policy#terms">Customer Agreement</a> runs for one year and renews automatically for another year at a time, unless your order says otherwise. You're not locked in, though. You can cancel any time with 30 days' written notice.</p>
+      <p>We bill monthly, in advance. If you're a new customer and it's not working out, cancel within 30 days of your first payment and we'll refund your first monthly invoice.</p>
+
+      <h3>How does white-label work?</h3>
+      <p>It's API-first. You build your own channel management screens inside your PMS with our <a href="${CHANNEL_API_URL}">Channel API</a>, including channel setup and mapping. Your users work in your interface and never need to see a Channex screen. They still authorize the connection on the OTA's side.</p>
+      <p>Rather not build mapping yourself? You can <a href="https://docs.channex.io/api-v.1-documentation/channel-iframe">embed our mapping screen</a> in your PMS.</p>
+
+      <h3>Do you sell directly to hotels?</h3>
+      <p>No. We sell to the people who build the software: PMS and booking engine companies, and hotel groups building their own system. Our agreement says we won't use your data to contact or market to your clients or their guests, even after you leave. You keep the customer relationship.</p>
+
+      <h3>How long does integration take?</h3>
+      <p>We have a REST API with JSON and webhooks. ${AI_BUILD_DESCRIPTION}</p>
+      <p>So I won't promise you a go-live date. It depends on your PMS, how much you build and how quickly your properties authorize their OTA accounts. Certification ends with a live screen-sharing review, where you show the flows working in your own PMS. Our <a href="${INTEGRATION_GUIDE_PATH}">integration guide</a> walks through it.</p>
+
+      <h3>Is it just channel management?</h3>
+      <p>Mostly, yes. We're not a PMS and we don't make a revenue management tool. There are a couple of add-ons if you need them:</p>
+      <ul>
+        <li><strong>Messages &amp; Reviews</strong> – guest <a href="https://docs.channex.io/api-v.1-documentation/messages-collection">messages</a> and <a href="https://docs.channex.io/api-v.1-documentation/reviews-collection">reviews</a> from Booking.com, Expedia and Airbnb through one API.</li>
+        <li><strong>Stripe tokenisation</strong> – we pass a booking's card details to your <a href="https://docs.channex.io/api-v.1-documentation/stripe-tokenization-app">Stripe account</a>, and give your system a token.</li>
+      </ul>
+      <p>You switch them on per property through the API.</p>
+
+      <h3>What can't you do?</h3>
+      <p>We can't create listings on OTAs or update content like photos and amenities yet. That's planned for Booking.com and Airbnb only in 2027, and it's a target, not a guaranteed date. A PMS also generally can't change dates or cancel an OTA reservation through us. And not every channel supports every feature, so check the docs for the ones you need.</p>
+
+      <h2>Other questions we get</h2>
+
+      <h3>What about regional OTAs?</h3>
+      <p>We're happy to add them. The OTA has to agree to connect with us and give us their API docs. They can also connect to us themselves through our <a href="https://docs.channex.io/for-ota/open-channel-api">Open Channel API</a>. If a channel matters to your customers, tell us.</p>
+
+      <h3>Is migration a pain?</h3>
+      <p>It takes some planning, and I won't put a number of weeks on it. You build and certify the integration first. Then each property switches its OTA connections over to Channex, which means getting the account owner involved. Before you open inventory, reconcile future reservations with your PMS. On Booking.com you can pull those in, and other channels have their own process. Our team can help you plan it.</p>
+
+      <h3>Can we test it first?</h3>
+      <p>Yeah, the <a href="https://staging.channex.io/">sandbox</a> is free. Sign up yourself, no sales call and no card. We have test accounts for Booking.com and Airbnb so you can test bookings, changes and cancellations.</p>
+
+      <h3>What's support like?</h3>
+      <p>Tech support by chat and email is included. We reply during UK and European working hours. You can message any time, but replies may take longer outside those hours. You handle first-line support for your customers and we back you up. There's also a public <a href="https://status.channex.io/">status page</a>.</p>
+
+      <h2>Why some PMS companies pick us</h2>
+      </div>
+
+      <div class="mt-6 grid border-l border-t border-foreground sm:grid-cols-2 [&>div]:border-b [&>div]:border-r [&>div]:border-foreground [&>div]:bg-card [&>div]:p-5 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_li]:mb-2 [&_li]:leading-snug [&_ul]:text-[0.95rem]">
+        <div>
+          <h3>An API you can just start on</h3>
+          <ul>
+            <li>REST, JSON and webhooks</li>
+            <li>Public docs and an <a class="text-link" href="https://openapi.channex.io/public/openapi.json">OpenAPI spec</a></li>
+            <li>Free sandbox you sign up for yourself</li>
+            <li>Logs of what was sent to each channel</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pricing you can read</h3>
+          <ul>
+            <li>Fees and extras on the <a class="text-link" href="/pricing">pricing page</a></li>
+            <li>Automatic volume discounts</li>
+            <li>No setup fee or booking commission</li>
+            <li>Cancel any time on 30 days' written notice</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Your interface</h3>
+          <ul>
+            <li>Build your own screens with the Channel API</li>
+            <li>Mapping API included in the plan</li>
+            <li>No Channex logo or credit required</li>
+          </ul>
+        </div>
+        <div>
+          <h3>We're not your competitor</h3>
+          <ul>
+            <li>We don't sell direct to hotels</li>
+            <li>We won't approach your customers</li>
+            <li>We're not a PMS and don't plan to be</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="${comparisonBodyClass}">
+      <h2>Want to dig deeper?</h2>
+
+      <p>Tell us what you're building and which channels you need. We'll talk through costs and how the API fits your setup. Or skip us and start building.</p>
+      </div>
+
+      <div class="my-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href="/contact" class="btn-primary">Talk to us</a>
+        <a href="https://docs.channex.io/" class="btn-outline">Check the docs</a>
+        <a href="https://staging.channex.io/" class="btn-outline">Try the sandbox</a>
+      </div>
+
+      <div class="${comparisonBodyClass}">
+      <p>Or just email: <a href="mailto:hello@channex.io">hello@channex.io</a></p>
+
+      <h2>Further reading</h2>
+      <ul>
+        <li><a href="/features">All features</a></li>
+        <li><a href="${INTEGRATION_GUIDE_PATH}">Integration guide for developers and AI assistants</a></li>
+        <li><a href="https://docs.channex.io/">API docs</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/policy#terms">Customer Agreement</a></li>
+      </ul>
+      <p class="text-sm text-muted-foreground">Su sources: <a href="https://www.su-api.com/">su-api.com</a>, <a href="https://www.su-api.com/private-label-channel-manager/">product page</a>, <a href="https://go.su-api.com/su-pricing">pricing</a> and <a href="https://suissu.gitbook.io/su-api-documentation">API docs</a>. STAAH's founding year is from <a href="https://www.theaccessgroup.com/en-au/about/news/the-access-group-launches-apac-hospitality-division-with-the-acquisition-of-staah/">The Access Group</a>.</p>
+      </div>
     `,
     author: {
       name: "Evan Davies",
       avatar: "/placeholder.svg",
-      bio: "Tech Entrepreneur. Founder of channex.io, the new secure hotel distribution system."
+      bio: "CEO and co-founder of Channex."
     },
     publishDate: "2026-01-03",
+    updatedDate: "2027-01-02",
     category: blogCategories[0],
     tags: ["STAAH SU", "Alternative", "PMS", "Channel Manager", "API", "Integration", "Comparison"],
     featuredImage: "/lovable-uploads/staah-channex-comparison-v2.webp",
-    readTime: 5,
-    metaDescription: "STAAH SU vs Channex comparison: Compare pricing (per-property vs per-room), API integration (2-4 weeks vs 2-3 months), OTA connections, and white-label features for PMS providers."
+    readTime: 6,
+    metaDescription: `STAAH SU vs Channex for PMS providers in 2027. Compare channels, pricing, contracts, API integration and white-label. Channex connects ${OTA_CHANNEL_COUNT} channels.`
   },
   {
     id: "airbnb-review-tags-channex",

@@ -13,6 +13,9 @@ export interface BlogPost {
     bio: string;
   };
   publishDate: string;
+  /** Date of the latest substantive revision, in the same format as
+   *  publishDate. Omit for posts that haven't been revised. */
+  updatedDate?: string;
   category: BlogCategory;
   tags: string[];
   featuredImage: string;
