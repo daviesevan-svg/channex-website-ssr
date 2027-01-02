@@ -195,7 +195,7 @@ const Features = () => (
           </p>
           <p className="mt-8 max-w-3xl leading-relaxed text-muted-foreground">
             {DATA_HANDLING_DESCRIPTION} We process booking and guest data on your instructions, in line with UK GDPR.{" "}
-            <a href="/policy#security" className="text-link">Read the security policy</a>
+            <Link to="/trust" className="text-link">See how we handle data and security</Link>
           </p>
         </div>
       </section>

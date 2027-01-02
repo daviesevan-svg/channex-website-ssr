@@ -1,0 +1,70 @@
+/* Legal documents (/terms, /privacy, /security, /acceptable-use). */
+
+.legal-text {
+  color: hsl(var(--muted-foreground));
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+.legal-text > * + *,
+.legal-text > div > * + * { margin-top: 1.25rem; }
+.legal-text > * + section,
+.legal-text > div > * + section { margin-top: 3rem; }
+.legal-text section { position: relative; }
+.legal-text section > span[id] { position: absolute; top: 0; }
+.legal-text [id] { scroll-margin-top: 1rem; }
+
+.legal-text h2 {
+  margin-bottom: 1rem;
+  color: hsl(var(--foreground));
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.legal-text h3 {
+  margin-bottom: 0.5rem;
+  color: hsl(var(--foreground));
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.legal-text strong { color: hsl(var(--foreground)); font-weight: 600; }
+.legal-text a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.legal-text a:hover { text-decoration-thickness: 2px; }
+.legal-text li::marker { color: hsl(var(--primary)); }
+
+@media print {
+  html:has(.legal-page), body:has(.legal-page) { background: #fff; }
+  .legal-page main > section:first-child { padding-block: 0; }
+  .legal-page { min-height: 0; background: #fff; color: #000; }
+  .legal-page > header,
+  .legal-page > footer,
+  .legal-page .no-print,
+  body:has(.legal-page) .intercom-lightweight-app,
+  body:has(.legal-page) #intercom-container,
+  body:has(.legal-page) iframe[name^="intercom"] { display: none !important; }
+
+  .legal-page main,
+  .legal-page main * { max-width: none; }
+  .legal-page main { padding: 0; font-size: 10.5pt; }
+  .legal-page main * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: #999 !important;
+  }
+  .legal-page h1 { font-size: 22pt; line-height: 1.15; }
+  .legal-layout { display: block; margin-top: 1.5em; }
+  .legal-text { line-height: 1.45; }
+  .legal-text > * + section,
+  .legal-text > div > * + section { margin-top: 1.5em; }
+  .legal-text h2 { font-size: 14pt; margin-bottom: 0.5em; }
+  .legal-text h3 { font-size: 12pt; }
+  .legal-page h1, .legal-page h2, .legal-page h3 { break-after: avoid; }
+  .legal-page p, .legal-page li { orphans: 3; widows: 3; }
+  .legal-page li, .legal-page tr, .legal-page aside { break-inside: avoid; }
+}
