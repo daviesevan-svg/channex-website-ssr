@@ -67,38 +67,40 @@ export default function IntegrationGuide() {
                 </div>
               </section>
 
-              {guideSections.map(({ id, alias, title, intro, points, code, check, links }) => (
-                <section key={id} id={id} className="relative scroll-mt-8 border-t-2 border-foreground pt-6">
+              {guideSections.map(({ id, alias, title, highlight, intro, points, code, check, links }) => (
+                <section key={id} id={id} className={`relative scroll-mt-8 ${highlight ? "border-2 border-foreground bg-card" : "border-t-2 border-foreground pt-6"}`}>
                   {alias && <span id={alias} className="absolute top-0 scroll-mt-8" />}
-                  <h2 className="text-3xl font-semibold">{title}</h2>
-                  <p className="mt-3 text-lg leading-relaxed text-muted-foreground"><Inline text={intro} /></p>
-                  <ul className="mt-6 space-y-4">
-                    {points.map((point) => (
-                      <li key={point.title} className="relative pl-6 leading-relaxed text-muted-foreground">
-                        <span aria-hidden="true" className="absolute left-0 top-2.5 h-2 w-2 bg-primary" />
-                        <strong className="font-semibold text-foreground">{point.title}</strong> <Inline text={point.text} />
-                      </li>
-                    ))}
-                  </ul>
-                  {code && (
-                    <div className="mt-6 overflow-hidden rounded-lg bg-ink text-white">
-                      <div className="flex items-center justify-between border-b border-white/15 px-5 py-3">
-                        <span className="text-sm text-white/80">{code.label}</span>
-                        <CopyButton text={code.text} />
+                  <h2 className={`text-3xl font-semibold ${highlight ? "bg-signal px-5 py-4 text-ink sm:px-8 sm:py-5" : ""}`}>{title}</h2>
+                  <div className={highlight ? "px-5 pb-6 pt-2 sm:px-8 sm:pb-8" : undefined}>
+                    <p className="mt-3 text-lg leading-relaxed text-muted-foreground"><Inline text={intro} /></p>
+                    <ul className="mt-6 space-y-4">
+                      {points.map((point) => (
+                        <li key={point.title} className="relative pl-6 leading-relaxed text-muted-foreground">
+                          <span aria-hidden="true" className={`absolute left-0 top-2.5 h-2 w-2 ${highlight ? "bg-destructive" : "bg-primary"}`} />
+                          <strong className="font-semibold text-foreground">{point.title}</strong> <Inline text={point.text} />
+                        </li>
+                      ))}
+                    </ul>
+                    {code && (
+                      <div className="mt-6 overflow-hidden rounded-lg bg-ink text-white">
+                        <div className="flex items-center justify-between border-b border-white/15 px-5 py-3">
+                          <span className="text-sm text-white/80">{code.label}</span>
+                          <CopyButton text={code.text} />
+                        </div>
+                        <pre className="overflow-x-auto p-5 font-mono text-sm leading-6" tabIndex={0} aria-label={code.label}><code>{code.text}</code></pre>
                       </div>
-                      <pre className="overflow-x-auto p-5 font-mono text-sm leading-6" tabIndex={0} aria-label={code.label}><code>{code.text}</code></pre>
-                    </div>
-                  )}
-                  {check && (
-                    <p className="mt-6 border-l-4 border-signal bg-card px-5 py-4 leading-relaxed">
-                      <strong className="font-semibold">Check it works:</strong> <Inline text={check} />
-                    </p>
-                  )}
-                  <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                    {links.map(({ label, href }) => (
-                      <li key={href}><a href={href} className="text-link">{label}</a></li>
-                    ))}
-                  </ul>
+                    )}
+                    {check && (
+                      <p className="mt-6 border-l-4 border-signal bg-card px-5 py-4 leading-relaxed">
+                        <strong className="font-semibold">Check it works:</strong> <Inline text={check} />
+                      </p>
+                    )}
+                    <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                      {links.map(({ label, href }) => (
+                        <li key={href}><a href={href} className="text-link">{label}</a></li>
+                      ))}
+                    </ul>
+                  </div>
                 </section>
               ))}
 
