@@ -3,6 +3,7 @@ import { z } from "zod";
 import { classifySpam, type SpamVerdict } from "@/lib/spam.server";
 import { sendMail, type MailResult } from "@/lib/mail.server";
 import type { TurnstileOutcome } from "@/lib/turnstile.server";
+import { ENQUIRY_TYPES, PROPERTY_RANGES, findEnquiryType, findPropertyRange } from "@/data/contact";
 
 // Contact-form handling. Two independent things happen per submission:
 //
@@ -28,12 +29,51 @@ export const contactSchema = z.object({
   email: z.string().trim().email("Enter a valid email address").max(200),
   company: z.string().trim().min(1, "Company name is required").max(160),
   message: z.string().trim().min(10, "Please add a little more detail").max(5000),
+  // Qualifying answers. Both are optional here because pages cached or left
+  // open before these fields existed post without them. A value that is sent
+  // must be one of the listed options, so an empty `enquiryType` is rejected.
+  enquiryType: z
+    .enum(ENQUIRY_TYPES.map((type) => type.value), { error: "Choose the option that describes you best" })
+    .optional(),
+  propertyRange: z
+    .enum(PROPERTY_RANGES.map((range) => range.value), { error: "Choose a range from the list" })
+    .optional(),
   // Honeypot: a real person never fills this (it's visually hidden and
   // aria-hidden). Bots that fill every input get silently accepted and dropped.
   botField: z.string().max(0).optional().or(z.literal("")),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
+
+/** The qualifying answers as [label, answer] pairs. A property range sent with
+ *  a type that isn't asked for one is dropped. */
+function qualifyingAnswers(input: ContactInput): [string, string][] {
+  const type = findEnquiryType(input.enquiryType);
+  if (!type) return [];
+  const range = type.asksProperties ? findPropertyRange(input.propertyRange) : undefined;
+  return range ? [["Type", type.label], ["Properties", range.label]] : [["Type", type.label]];
+}
+
+// The answers are stored on one line above the message, so the table needs no
+// new columns and anyone reading `message` sees them. Only storage adds this
+// line: the classifier and the duplicate check work on the message as typed,
+// because several rules depend on its length and its opening words.
+const ANSWERS_OPEN = "[Enquiry details] ";
+const ANSWERS_END = "\n\n";
+
+function storedMessage(input: ContactInput): string {
+  const answers = qualifyingAnswers(input);
+  if (answers.length === 0) return input.message;
+  const line = answers.map(([label, answer]) => `${label}: ${answer}`).join("; ");
+  return `${ANSWERS_OPEN}${line}${ANSWERS_END}${input.message}`;
+}
+
+/** Splits a stored message back into the answers line and what was typed. */
+export function splitStoredMessage(stored: string): { answers: string | null; message: string } {
+  const end = stored.startsWith(ANSWERS_OPEN) ? stored.indexOf(ANSWERS_END) : -1;
+  if (end === -1) return { answers: null, message: stored };
+  return { answers: stored.slice(ANSWERS_OPEN.length, end), message: stored.slice(end + ANSWERS_END.length) };
+}
 
 /** Worker bindings this module reads. Mail configuration lives in
  *  mail.server.ts; DB is optional — without it, enquiries are emailed but not
@@ -147,12 +187,29 @@ async function history(
 ): Promise<HistoryFlags> {
   const now = Date.now();
   try {
+    // Compares the typed message, with or without the answers line above it,
+    // so changing an answer doesn't hide a repeat.
     const dup = await db
       .prepare(
         `SELECT 1 FROM contact_enquiry
-          WHERE email = ? AND message = ? AND ts > ? LIMIT 1`,
+          WHERE email = ? AND ts > ?
+            AND (message = ?
+              OR (substr(message, 1, ?) = ?
+                AND instr(message, ?) > 0
+                AND substr(message, instr(message, ?) + ?) = ?))
+          LIMIT 1`,
       )
-      .bind(input.email, input.message, now - 7 * 86_400_000)
+      .bind(
+        input.email,
+        now - 7 * 86_400_000,
+        input.message,
+        ANSWERS_OPEN.length,
+        ANSWERS_OPEN,
+        ANSWERS_END,
+        ANSWERS_END,
+        ANSWERS_END.length,
+        input.message,
+      )
       .first();
 
     let rateLimited = false;
@@ -199,7 +256,7 @@ async function store(
         input.lastName,
         input.email,
         input.company,
-        input.message,
+        storedMessage(input),
         meta.source,
         meta.country,
         meta.userAgent?.slice(0, 300) ?? null,
@@ -218,12 +275,17 @@ async function store(
 }
 
 function plainBody(input: ContactInput, meta: SubmitMeta): string {
+  const fields: [string, string][] = [
+    ["Name", `${input.firstName} ${input.lastName}`],
+    ["Company", input.company],
+    ["Email", input.email],
+    ...qualifyingAnswers(input),
+    ...(meta.country ? [["Country", meta.country] as [string, string]] : []),
+    ["Page", meta.source],
+  ];
+  const width = Math.max(...fields.map(([label]) => label.length)) + 2;
   return [
-    `Name:    ${input.firstName} ${input.lastName}`,
-    `Company: ${input.company}`,
-    `Email:   ${input.email}`,
-    meta.country ? `Country: ${meta.country}` : null,
-    `Page:    ${meta.source}`,
+    ...fields.map(([label, value]) => `${`${label}:`.padEnd(width)}${value}`),
     "",
     "Message:",
     input.message,
@@ -259,6 +321,7 @@ export async function submitEnquiry(input: ContactInput, meta: SubmitMeta): Prom
     ? await history(env.DB, input, ipHash)
     : { duplicate: false, rateLimited: false };
 
+  // `input.message` must stay exactly what the visitor typed. See storedMessage.
   const verdict = classifySpam(input, {
     origin: meta.origin,
     host: meta.host,

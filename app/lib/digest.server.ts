@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { ensureContactSchema } from "@/lib/contact.server";
+import { ensureContactSchema, splitStoredMessage } from "@/lib/contact.server";
 import { sendMail, notificationRecipient } from "@/lib/mail.server";
 import {
   turnstileConfigState,
@@ -86,10 +86,13 @@ export function needsAHumanLook(reasons: string | null): boolean {
 const when = (ts: number) => new Date(ts).toISOString().replace("T", " ").slice(0, 16);
 
 function describe(row: QuarantinedRow): string {
-  const message = row.message.replace(/\s+/g, " ").trim();
+  // The answers get their own line so they don't use up the excerpt.
+  const stored = splitStoredMessage(row.message);
+  const message = stored.message.replace(/\s+/g, " ").trim();
   return [
     `  ${row.first_name} ${row.last_name} — ${row.company}`,
     `  ${row.email}${row.country ? `  (${row.country})` : ""}   ${when(row.ts)}`,
+    ...(stored.answers ? [`  ${stored.answers}`] : []),
     `  held because: ${row.spam_reasons ?? "unknown"}`,
     `  "${message.length > 220 ? `${message.slice(0, 220)}…` : message}"`,
   ].join("\n");

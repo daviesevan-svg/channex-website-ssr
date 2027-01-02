@@ -22,6 +22,9 @@ export async function action({ request }: Route.ActionArgs) {
     email: form.get("email") ?? "",
     company: form.get("company") ?? "",
     message: form.get("message") ?? "",
+    // Left undefined when absent, so older cached pages still go through.
+    enquiryType: form.get("enquiryType") ?? undefined,
+    propertyRange: form.get("propertyRange") || undefined,
     botField: form.get("botField") ?? "",
   });
 
@@ -36,7 +39,7 @@ export async function action({ request }: Route.ActionArgs) {
       if (key && !errors[key]) errors[key] = issue.message;
     }
     const values = Object.fromEntries(
-      ["firstName", "lastName", "email", "company", "message"].map((k) => [k, String(form.get(k) ?? "")]),
+      ["firstName", "lastName", "email", "company", "message", "enquiryType", "propertyRange"].map((k) => [k, String(form.get(k) ?? "")]),
     );
     return { ok: false as const, errors, values };
   }
