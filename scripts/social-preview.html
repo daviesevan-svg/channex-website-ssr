@@ -15,7 +15,6 @@
       .row > :first-child { justify-content: flex-start; border-left: 0; gap: 10px; padding-left: 18px; white-space: nowrap; }
       .rule { border-bottom: 1.5px solid hsl(var(--border)); }
       .pipe > * { border-left-color: rgb(255 255 255 / 0.12); }
-      .closed { background-image: repeating-linear-gradient(135deg, hsl(var(--foreground) / 0.16) 0 2px, transparent 2px 10px); }
     </style>
   </head>
   <body>
@@ -42,9 +41,10 @@
 
     <script>
       // A cut-down copy of the homepage board (app/components/RateBoard.tsx).
-      // The rates are illustrative, as they are there.
+      // The rates are illustrative, as they are there. Every channel repeats
+      // the PMS rate for that night, so the board reads as fully in sync.
       const nights = [
-        { day: "Thu", rate: 140, closed: true },
+        { day: "Thu", rate: 140 },
         { day: "Fri", rate: 180, active: true },
         { day: "Sat", rate: 195 },
       ];
@@ -67,9 +67,7 @@
           row(`h-[86px] ${i < channels.length - 1 ? "rule" : ""}`, `<span class="font-medium">${channel}</span>`, (n) =>
             n.active
               ? `<div class="bg-accent font-semibold text-accent-foreground">$${n.rate}</div>`
-              : n.closed
-                ? `<div class="closed text-[20px] font-medium text-muted-foreground">Closed</div>`
-                : `<div class="text-muted-foreground">$${n.rate}</div>`)),
+              : `<div class="text-muted-foreground">$${n.rate}</div>`)),
       ].join("");
     </script>
   </body>
