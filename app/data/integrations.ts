@@ -81,7 +81,7 @@ export const integrations: Integration[] = [
   {
     "id": "1",
     "name": "Booking Factory",
-    "icon": "/lovable-uploads/pms-catalog-booking-factory.webp",
+    "icon": "/images/integrations/pms-catalog-booking-factory.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -94,7 +94,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Abode"
     ],
-    "icon": "/lovable-uploads/pms-catalog-abodebooking.webp",
+    "icon": "/images/integrations/pms-catalog-abodebooking.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -116,7 +116,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Front Desk Master"
     ],
-    "icon": "/lovable-uploads/pms-catalog-frontdeskmaster.webp",
+    "icon": "/images/integrations/pms-catalog-frontdeskmaster.webp",
     "categories": [
       "PMS",
       "Budget",
@@ -138,7 +138,7 @@ export const integrations: Integration[] = [
     slug: "hotelnetwork",
     name: "Hotelnetwork",
     description: "Connect your PMS with HotelNetwork to expand your reach through its distribution channels. Ideal for properties seeking greater visibility and diverse booking sources.",
-    icon: "/lovable-uploads/6aba2cfe-3309-4b59-ba28-b19cda8e32e4.png",
+    icon: "/images/integrations/ota-hotelnetwork.jpg",
     categories: ["Distribution", "OTA"]
   },
   {
@@ -146,7 +146,7 @@ export const integrations: Integration[] = [
     slug: "pricetravel",
     name: "PriceTravel",
     description: "Reach travelers across Latin America. Ideal for properties targeting regional tourists and travel agencies.",
-    icon: "/lovable-uploads/pricetravel-logo.webp",
+    icon: "/images/integrations/pricetravel-logo.webp",
     categories: ["Regional", "OTA", "Latin America"],
     website: "https://www.pricetravel.com/",
   },
@@ -155,7 +155,7 @@ export const integrations: Integration[] = [
     slug: "getaroom",
     name: "Getaroom",
     description: "Streamline bookings and expand your reach to global travelers. Ideal for properties seeking increased visibility through diverse distribution channels.",
-    icon: "/lovable-uploads/a008ef7d-2bb3-4f59-a31d-95660d6140e5.png",
+    icon: "/images/integrations/ota-getaroom.jpg",
     categories: ["Global", "OTA", "Distribution"],
     website: "https://www.getaroom.com/",
   },
@@ -181,7 +181,7 @@ export const integrations: Integration[] = [
     id: "12",
     name: "Hostelworld",
     description: "For Hostels & Budget Stays. Ideal for properties seeking global travellers and social, budget-conscious guests.",
-    icon: "/lovable-uploads/hostelworld-logo.png",
+    icon: "/images/integrations/hostelworld-logo.png",
     categories: ["Global", "Budget", "OTA"],
     slug: "hostelworld",
     longDescription: "Hostelworld is the world's leading hostel booking platform, connecting over 13 million young travelers annually with unique accommodation experiences. Specializing in budget-friendly, social accommodations, Hostelworld is the go-to platform for backpackers, gap year travelers, and adventure seekers. Our integration helps properties tap into this vibrant, social travel community.",
@@ -259,7 +259,7 @@ export const integrations: Integration[] = [
     id: "13",
     name: "Airbnb",
     description: "Sync your PMS with Airbnb to manage bookings, rates, and availability effortlessly. Perfect for short-term rentals and unique stays.",
-    icon: "/lovable-uploads/airbnb-logo.webp",
+    icon: "/images/integrations/airbnb-logo.webp",
     categories: ["Global", "Vacation Rentals", "OTA"],
     slug: "airbnb",
     longDescription: "Airbnb is the world's leading marketplace for unique stays and experiences. Our seamless integration allows property managers to effortlessly synchronize their listings, manage bookings, and optimize pricing across this global platform that connects millions of hosts with travelers seeking authentic accommodations.",
@@ -332,7 +332,7 @@ export const integrations: Integration[] = [
     slug: "hotelbeds",
     name: "Hotelbeds",
     description: "Link your PMS with Hotelbeds to access a global B2B travel network. Perfect for properties seeking partnerships with travel agents and tour operators.",
-    icon: "/lovable-uploads/hotelbeds-logo.webp",
+    icon: "/images/integrations/hotelbeds-logo.webp",
     categories: ["B2B", "Global", "Distribution", "OTA"],
     website: "https://www.hotelbeds.com/",
   },
@@ -420,7 +420,7 @@ export const integrations: Integration[] = [
     slug: "despegar",
     name: "Despegar",
     description: "Latin America's leading travel platform. Ideal for properties targeting travellers across the region.",
-    icon: "/lovable-uploads/5497aac5-58cb-4673-9dc0-3513cb38f1a0.png",
+    icon: "/images/integrations/ota-despegar.png",
     categories: ["Latin America", "Regional", "OTA"]
   },
   {
@@ -428,7 +428,7 @@ export const integrations: Integration[] = [
     slug: "traveloka",
     name: "Traveloka",
     description: "Reach travellers across Southeast Asia. Ideal for properties targeting this fast-growing regional market.",
-    icon: "/lovable-uploads/traveloka-logo.webp",
+    icon: "/images/integrations/traveloka-logo.webp",
     categories: ["Asia", "Regional", "OTA"],
     website: "https://www.traveloka.com/",
   },
@@ -512,7 +512,7 @@ export const integrations: Integration[] = [
     slug: "google-hotels-and-vacation-rentals",
     name: "Google Hotels & Vacation Rentals",
     description: "Showcase your property directly in search results. Ideal for hotels and vacation rentals seeking increased visibility and direct bookings.",
-    icon: "/lovable-uploads/google-hotels-logo.png",
+    icon: "/images/integrations/google-hotels-logo.png",
     categories: ["Vacation Rentals", "Distribution", "OTA"]
   },
   {
@@ -520,7 +520,7 @@ export const integrations: Integration[] = [
     slug: "tiket",
     name: "Tiket",
     description: "Reach travellers across Indonesia and beyond. Perfect for properties targeting Southeast Asian markets.",
-    icon: "/lovable-uploads/tiket-logo.webp",
+    icon: "/images/integrations/tiket-logo.webp",
     categories: ["Asia", "Regional", "OTA"]
   },
   {
@@ -528,7 +528,7 @@ export const integrations: Integration[] = [
     slug: "mg-bedbank",
     name: "MG Bedbank",
     description: "Access Southeast Asia's leading B2B travel distribution network. Ideal for properties seeking connections with travel agents and wholesalers.",
-    icon: "/lovable-uploads/mg-bedbank-logo.png",
+    icon: "/images/integrations/mg-bedbank-logo.png",
     categories: ["B2B", "Asia", "Distribution", "OTA"]
   },
   {
@@ -536,7 +536,7 @@ export const integrations: Integration[] = [
     slug: "hrs",
     name: "HRS",
     description: "Streamline bookings for business travelers and corporate clients. Ideal for properties targeting the corporate travel market.",
-    icon: "/lovable-uploads/hrs-logo.webp",
+    icon: "/images/integrations/hrs-logo.webp",
     categories: ["Corporate", "Global", "B2B", "OTA"],
     website: "https://www.hrs.com/",
   },
@@ -545,7 +545,7 @@ export const integrations: Integration[] = [
     slug: "hipcamp",
     name: "Hipcamp",
     description: "Ideal for campsites, glamping, and unique nature-focused properties.",
-    icon: "/lovable-uploads/hipcamp-logo.webp",
+    icon: "/images/integrations/hipcamp-logo.webp",
     categories: ["Outdoor", "Vacation Rentals", "OTA"],
     website: "https://www.hipcamp.com/",
   },
@@ -554,7 +554,7 @@ export const integrations: Integration[] = [
     slug: "edreams",
     name: "eDreams",
     description: "Connect with one of Europe's leading OTAs. Perfect for properties targeting European and global leisure travelers.",
-    icon: "/lovable-uploads/edreams-logo.webp",
+    icon: "/images/integrations/edreams-logo.webp",
     categories: ["OTA", "Europe", "Global"],
     website: "https://www.edreams.com/"
   },
@@ -571,7 +571,7 @@ export const integrations: Integration[] = [
     slug: "hopper",
     name: "Hopper",
     description: "Connect with Hopper to reach a mobile-first audience seeking personalised travel deals. Ideal for properties targeting tech-savvy, price-conscious travellers.",
-    icon: "/lovable-uploads/7b05812a-9203-4c34-b995-9a7fcbd64216.png",
+    icon: "/images/integrations/ota-hopper.jpg",
     categories: ["OTA", "Global"],
     website: "https://www.hopper.com/",
   },
@@ -621,7 +621,7 @@ export const integrations: Integration[] = [
     slug: "hostelhop",
     name: "Hostelhop",
     description: "For budget-conscious and social travelers. Ideal for hostels and shared accommodations seeking increased visibility.",
-    icon: "/lovable-uploads/64209784-51e7-4dcd-9fdf-29491a43908f.png",
+    icon: "/images/integrations/ota-hostelhop.jpg",
     categories: ["Budget", "Global", "OTA"]
   },
   {
@@ -629,7 +629,7 @@ export const integrations: Integration[] = [
     slug: "makemytrip",
     name: "MakeMyTrip",
     description: "India's leading travel platform. Perfect for properties targeting travellers across India and beyond.",
-    icon: "/lovable-uploads/7ad7313e-823b-4d7b-81ef-2c6ff7dde322.png",
+    icon: "/images/integrations/ota-makemytrip.jpg",
     categories: ["Asia", "Regional", "OTA"]
   },
   {
@@ -637,7 +637,7 @@ export const integrations: Integration[] = [
     slug: "roibos",
     name: "Roibos",
     description: "A robust B2B travel platform. Ideal for properties seeking connections with tour operators, travel agents, and wholesalers worldwide.",
-    icon: "/lovable-uploads/da970051-848f-499c-a8cc-2c650fae0caf.webp",
+    icon: "/images/integrations/ota-roibos.webp",
     categories: ["B2B", "Global", "Distribution", "OTA"],
     website: "https://roibos.com/",
   },
@@ -646,7 +646,7 @@ export const integrations: Integration[] = [
     slug: "hyperguest",
     name: "Hyperguest",
     description: "Access a direct, commission-free B2B distribution network. Ideal for properties seeking to optimize margins and connect with travel agents globally.",
-    icon: "/lovable-uploads/da51353c-aaa9-4fa4-ba27-c0c34f952887.webp",
+    icon: "/images/integrations/ota-hyperguest.webp",
     categories: ["B2B", "Global", "Distribution", "OTA"],
     website: "https://www.hyperguest.com/",
   },
@@ -682,7 +682,7 @@ export const integrations: Integration[] = [
     slug: "mitchell-corp",
     name: "Mitchell Corp",
     description: "Ideal for properties targeting domestic and international travelers exploring New Zealand.",
-    icon: "/lovable-uploads/mitchell-logo.jpeg",
+    icon: "/images/integrations/mitchell-logo.jpeg",
     categories: ["Regional", "Australia", "OTA"]
   },
   {
@@ -769,7 +769,7 @@ export const integrations: Integration[] = [
     slug: "moverii",
     name: "Moverii",
     description: "Ideal for properties seeking a user-friendly solution to streamline operations and enhance guest experiences.",
-    icon: "/lovable-uploads/moverii-logo.png",
+    icon: "/images/integrations/moverii-logo.png",
     categories: ["OTA", "Activities"],
     website: "https://moverii.de/",
   },
@@ -973,7 +973,7 @@ export const integrations: Integration[] = [
   {
     "id": "53",
     "name": "Aiosell",
-    "icon": "/lovable-uploads/pms-catalog-aiosell.webp",
+    "icon": "/images/integrations/pms-catalog-aiosell.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -982,7 +982,7 @@ export const integrations: Integration[] = [
   {
     "id": "54",
     "name": "ReservationKey",
-    "icon": "/lovable-uploads/pms-catalog-reservationkey.webp",
+    "icon": "/images/integrations/pms-catalog-reservationkey.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -1009,7 +1009,7 @@ export const integrations: Integration[] = [
   {
     "id": "58",
     "name": "BananaDesk",
-    "icon": "/lovable-uploads/pms-catalog-bananadesk.webp",
+    "icon": "/images/integrations/pms-catalog-bananadesk.webp",
     "categories": [
       "PMS",
       "Budget",
@@ -1036,7 +1036,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Zavia ERP"
     ],
-    "icon": "/lovable-uploads/pms-catalog-zavia-erp.webp",
+    "icon": "/images/integrations/pms-catalog-zavia-erp.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -1045,7 +1045,7 @@ export const integrations: Integration[] = [
   {
     "id": "62",
     "name": "Ayrton",
-    "icon": "/lovable-uploads/pms-catalog-ayrton.webp",
+    "icon": "/images/integrations/pms-catalog-ayrton.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -1057,7 +1057,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Johku"
     ],
-    "icon": "/lovable-uploads/pms-catalog-johku-majoitus.webp",
+    "icon": "/images/integrations/pms-catalog-johku-majoitus.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1066,7 +1066,7 @@ export const integrations: Integration[] = [
   {
     "id": "64",
     "name": "Eksenia",
-    "icon": "/lovable-uploads/pms-catalog-eksenia.webp",
+    "icon": "/images/integrations/pms-catalog-eksenia.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1075,7 +1075,7 @@ export const integrations: Integration[] = [
   {
     "id": "65",
     "name": "Nokumo",
-    "icon": "/lovable-uploads/pms-catalog-nokumo.webp",
+    "icon": "/images/integrations/pms-catalog-nokumo.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1101,7 +1101,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Comando"
     ],
-    "icon": "/lovable-uploads/pms-catalog-comando-software.webp",
+    "icon": "/images/integrations/pms-catalog-comando-software.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -1110,7 +1110,7 @@ export const integrations: Integration[] = [
   {
     "id": "69",
     "name": "The Lobby Boy",
-    "icon": "/lovable-uploads/pms-the-lobby-boy.svg",
+    "icon": "/images/integrations/pms-the-lobby-boy.svg",
     "categories": [
       "PMS"
     ]
@@ -1121,7 +1121,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Booktech"
     ],
-    "icon": "/lovable-uploads/pms-catalog-booktech-cloud-booking.webp",
+    "icon": "/images/integrations/pms-catalog-booktech-cloud-booking.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1130,7 +1130,7 @@ export const integrations: Integration[] = [
   {
     "id": "71",
     "name": "Desbravador",
-    "icon": "/lovable-uploads/pms-catalog-desbravador.webp",
+    "icon": "/images/integrations/pms-catalog-desbravador.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -1142,7 +1142,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "PAN Hospitality"
     ],
-    "icon": "/lovable-uploads/pms-catalog-pan-hospitality-panstrat.webp",
+    "icon": "/images/integrations/pms-catalog-pan-hospitality-panstrat.webp",
     "categories": [
       "PMS",
       "Africa"
@@ -1151,7 +1151,7 @@ export const integrations: Integration[] = [
   {
     "id": "73",
     "name": "Bookipro",
-    "icon": "/lovable-uploads/pms-catalog-bookipro.webp",
+    "icon": "/images/integrations/pms-catalog-bookipro.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1163,7 +1163,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "OTASync"
     ],
-    "icon": "/lovable-uploads/pms-catalog-hotelsync.webp",
+    "icon": "/images/integrations/pms-catalog-hotelsync.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1175,7 +1175,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Pxsol"
     ],
-    "icon": "/lovable-uploads/pms-catalog-pxsol.webp",
+    "icon": "/images/integrations/pms-catalog-pxsol.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -1213,7 +1213,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Easy Rez"
     ],
-    "icon": "/lovable-uploads/pms-catalog-easy-rez.webp",
+    "icon": "/images/integrations/pms-catalog-easy-rez.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -1222,7 +1222,7 @@ export const integrations: Integration[] = [
   {
     "id": "80",
     "name": "Finner",
-    "icon": "/lovable-uploads/pms-catalog-finner.webp",
+    "icon": "/images/integrations/pms-catalog-finner.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1260,7 +1260,7 @@ export const integrations: Integration[] = [
   {
     "id": "85",
     "name": "Hotelsminder",
-    "icon": "/lovable-uploads/pms-catalog-hotelsminder.webp",
+    "icon": "/images/integrations/pms-catalog-hotelsminder.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1269,7 +1269,7 @@ export const integrations: Integration[] = [
   {
     "id": "86",
     "name": "HotelMU",
-    "icon": "/lovable-uploads/pms-catalog-hotelmu.webp",
+    "icon": "/images/integrations/pms-catalog-hotelmu.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1295,7 +1295,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Digitelia"
     ],
-    "icon": "/lovable-uploads/pms-catalog-digitelia-pms.webp",
+    "icon": "/images/integrations/pms-catalog-digitelia-pms.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1304,7 +1304,7 @@ export const integrations: Integration[] = [
   {
     "id": "90",
     "name": "HotelPoint",
-    "icon": "/lovable-uploads/pms-catalog-hotelpoint.webp",
+    "icon": "/images/integrations/pms-catalog-hotelpoint.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1324,7 +1324,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "ResBook"
     ],
-    "icon": "/lovable-uploads/pms-catalog-cobberres-accommodation.webp",
+    "icon": "/images/integrations/pms-catalog-cobberres-accommodation.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -1359,7 +1359,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Bouk by Ed Hotels"
     ],
-    "icon": "/lovable-uploads/pms-catalog-bouk-ed-hotels.webp",
+    "icon": "/images/integrations/pms-catalog-bouk-ed-hotels.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1392,7 +1392,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "StarHotelier"
     ],
-    "icon": "/lovable-uploads/pms-catalog-orion-pms.webp",
+    "icon": "/images/integrations/pms-catalog-orion-pms.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1409,7 +1409,7 @@ export const integrations: Integration[] = [
   {
     "id": "102",
     "name": "GuestPro",
-    "icon": "/lovable-uploads/pms-catalog-guestpro.webp",
+    "icon": "/images/integrations/pms-catalog-guestpro.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1429,7 +1429,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Callista"
     ],
-    "icon": "/lovable-uploads/pms-catalog-aurelian.webp",
+    "icon": "/images/integrations/pms-catalog-aurelian.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -1450,7 +1450,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Blue Jay PMS"
     ],
-    "icon": "/lovable-uploads/pms-catalog-blue-jay-pos.webp",
+    "icon": "/images/integrations/pms-catalog-blue-jay-pos.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1467,7 +1467,7 @@ export const integrations: Integration[] = [
   {
     "id": "108",
     "name": "GuestPoint",
-    "icon": "/lovable-uploads/pms-catalog-guestpoint.webp",
+    "icon": "/images/integrations/pms-catalog-guestpoint.webp",
     "categories": [
       "PMS",
       "Australia"
@@ -1476,7 +1476,7 @@ export const integrations: Integration[] = [
   {
     "id": "109",
     "name": "Retreat Guru",
-    "icon": "/lovable-uploads/pms-catalog-retreat-guru.webp",
+    "icon": "/images/integrations/pms-catalog-retreat-guru.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -1488,7 +1488,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Aaryatm"
     ],
-    "icon": "/lovable-uploads/pms-catalog-aarya-technology-management.webp",
+    "icon": "/images/integrations/pms-catalog-aarya-technology-management.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1497,7 +1497,7 @@ export const integrations: Integration[] = [
   {
     "id": "111",
     "name": "Mashvisor",
-    "icon": "/lovable-uploads/pms-catalog-mashvisor.webp",
+    "icon": "/images/integrations/pms-catalog-mashvisor.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -1509,7 +1509,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Webia"
     ],
-    "icon": "/lovable-uploads/pms-catalog-webiabooking.webp",
+    "icon": "/images/integrations/pms-catalog-webiabooking.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1529,7 +1529,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "HotelMeister"
     ],
-    "icon": "/lovable-uploads/pms-catalog-hotelmeister.webp",
+    "icon": "/images/integrations/pms-catalog-hotelmeister.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1548,7 +1548,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Servoit Solutions"
     ],
-    "icon": "/lovable-uploads/pms-catalog-servo-it-solutions-xenia-pms.webp",
+    "icon": "/images/integrations/pms-catalog-servo-it-solutions-xenia-pms.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1564,7 +1564,7 @@ export const integrations: Integration[] = [
   {
     "id": "118",
     "name": "Atlantis Asia",
-    "icon": "/lovable-uploads/pms-catalog-atlantis-asia.webp",
+    "icon": "/images/integrations/pms-catalog-atlantis-asia.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1573,7 +1573,7 @@ export const integrations: Integration[] = [
   {
     "id": "119",
     "name": "Zaaer",
-    "icon": "/lovable-uploads/pms-catalog-zaaer.webp",
+    "icon": "/images/integrations/pms-catalog-zaaer.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -1597,7 +1597,7 @@ export const integrations: Integration[] = [
   {
     "id": "122",
     "name": "StarRez",
-    "icon": "/lovable-uploads/pms-catalog-starrez.webp",
+    "icon": "/images/integrations/pms-catalog-starrez.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1626,7 +1626,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Fitshotel"
     ],
-    "icon": "/lovable-uploads/pms-catalog-fitshotel.webp",
+    "icon": "/images/integrations/pms-catalog-fitshotel.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1638,7 +1638,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Hiswen"
     ],
-    "icon": "/lovable-uploads/pms-catalog-swen-pms.webp",
+    "icon": "/images/integrations/pms-catalog-swen-pms.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1647,7 +1647,7 @@ export const integrations: Integration[] = [
   {
     "id": "127",
     "name": "Bidrento",
-    "icon": "/lovable-uploads/pms-catalog-bidrento.webp",
+    "icon": "/images/integrations/pms-catalog-bidrento.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -1660,7 +1660,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "GetaBedSuite"
     ],
-    "icon": "/lovable-uploads/pms-catalog-getabed.webp",
+    "icon": "/images/integrations/pms-catalog-getabed.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -1686,7 +1686,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "EZCloud"
     ],
-    "icon": "/lovable-uploads/pms-catalog-ezcloud.webp",
+    "icon": "/images/integrations/pms-catalog-ezcloud.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1698,7 +1698,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "RevivoTech"
     ],
-    "icon": "/lovable-uploads/pms-catalog-revivo-hotel-x.webp",
+    "icon": "/images/integrations/pms-catalog-revivo-hotel-x.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1725,7 +1725,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "CakraSoft"
     ],
-    "icon": "/lovable-uploads/pms-catalog-cakrasoft.webp",
+    "icon": "/images/integrations/pms-catalog-cakrasoft.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1751,7 +1751,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Sophia Solution"
     ],
-    "icon": "/lovable-uploads/pms-catalog-sophia-pms.webp",
+    "icon": "/images/integrations/pms-catalog-sophia-pms.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1770,7 +1770,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "BeBetter Hotels"
     ],
-    "icon": "/lovable-uploads/pms-catalog-be-better-hotels.webp",
+    "icon": "/images/integrations/pms-catalog-be-better-hotels.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -1782,7 +1782,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "RezStream"
     ],
-    "icon": "/lovable-uploads/pms-catalog-rezstream.webp",
+    "icon": "/images/integrations/pms-catalog-rezstream.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -1801,7 +1801,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Dibooq"
     ],
-    "icon": "/lovable-uploads/pms-catalog-dibooq.webp",
+    "icon": "/images/integrations/pms-catalog-dibooq.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -1834,7 +1834,7 @@ export const integrations: Integration[] = [
   {
     "id": "148",
     "name": "GoHost",
-    "icon": "/lovable-uploads/pms-catalog-gohost.webp",
+    "icon": "/images/integrations/pms-catalog-gohost.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1846,7 +1846,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Beingidly"
     ],
-    "icon": "/lovable-uploads/pms-catalog-beingidly-alls-pms.webp",
+    "icon": "/images/integrations/pms-catalog-beingidly-alls-pms.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1858,7 +1858,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Wasimil"
     ],
-    "icon": "/lovable-uploads/pms-catalog-wasimil-pms.webp",
+    "icon": "/images/integrations/pms-catalog-wasimil-pms.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1867,7 +1867,7 @@ export const integrations: Integration[] = [
   {
     "id": "151",
     "name": "StellarStay",
-    "icon": "/lovable-uploads/4eb781f9-6627-406e-8ea6-0942d3c2f485.png",
+    "icon": "/images/integrations/pms-stellarstay.png",
     "categories": [
       "PMS"
     ]
@@ -1893,7 +1893,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Zotel.ai"
     ],
-    "icon": "/lovable-uploads/pms-catalog-zotel.webp",
+    "icon": "/images/integrations/pms-catalog-zotel.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1916,7 +1916,7 @@ export const integrations: Integration[] = [
   {
     "id": "158",
     "name": "Rentware",
-    "icon": "/lovable-uploads/rentware-logo.webp",
+    "icon": "/images/integrations/rentware-logo.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -1926,7 +1926,7 @@ export const integrations: Integration[] = [
   {
     "id": "159",
     "name": "TodoAlojamiento",
-    "icon": "/lovable-uploads/pms-catalog-todoalojamiento.webp",
+    "icon": "/images/integrations/pms-catalog-todoalojamiento.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -1960,7 +1960,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "TrivSmart"
     ],
-    "icon": "/lovable-uploads/pms-catalog-smart-tech-solutions-ora-pms.webp",
+    "icon": "/images/integrations/pms-catalog-smart-tech-solutions-ora-pms.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -1980,7 +1980,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Appartman.hu"
     ],
-    "icon": "/lovable-uploads/pms-catalog-appartman-hu.webp",
+    "icon": "/images/integrations/pms-catalog-appartman-hu.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -2008,7 +2008,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "SIHoteles"
     ],
-    "icon": "/lovable-uploads/pms-catalog-si-hoteles.webp",
+    "icon": "/images/integrations/pms-catalog-si-hoteles.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -2041,7 +2041,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "MyTourist Cloud"
     ],
-    "icon": "/lovable-uploads/pms-catalog-mytourist.webp",
+    "icon": "/images/integrations/pms-catalog-mytourist.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -2065,7 +2065,7 @@ export const integrations: Integration[] = [
   {
     "id": "175",
     "name": "Guestpedia",
-    "icon": "/lovable-uploads/pms-catalog-guestpedia.webp",
+    "icon": "/images/integrations/pms-catalog-guestpedia.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -2077,7 +2077,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Mr. Alfred"
     ],
-    "icon": "/lovable-uploads/pms-catalog-mr-alfred.webp",
+    "icon": "/images/integrations/pms-catalog-mr-alfred.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -2102,7 +2102,7 @@ export const integrations: Integration[] = [
   {
     "id": "179",
     "name": "Hoone",
-    "icon": "/lovable-uploads/pms-catalog-hoone.webp",
+    "icon": "/images/integrations/pms-catalog-hoone.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -2183,7 +2183,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Hugo-hotelsoftware"
     ],
-    "icon": "/lovable-uploads/pms-catalog-hugo.webp",
+    "icon": "/images/integrations/pms-catalog-hugo.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -2192,7 +2192,7 @@ export const integrations: Integration[] = [
   {
     "id": "195",
     "name": "Pricelabs",
-    "icon": "/lovable-uploads/pricelabs-logo.png",
+    "icon": "/images/integrations/pricelabs-logo.png",
     "categories": [
       "RMS"
     ]
@@ -2203,7 +2203,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Adcsystems"
     ],
-    "icon": "/lovable-uploads/pms-catalog-adc-host.webp",
+    "icon": "/images/integrations/pms-catalog-adc-host.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -2212,7 +2212,7 @@ export const integrations: Integration[] = [
   {
     "id": "197",
     "name": "Stayhub",
-    "icon": "/lovable-uploads/pms-catalog-stayhub.webp",
+    "icon": "/images/integrations/pms-catalog-stayhub.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -2231,7 +2231,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Credencesoft"
     ],
-    "icon": "/lovable-uploads/pms-catalog-credencesoft-bookonepms.webp",
+    "icon": "/images/integrations/pms-catalog-credencesoft-bookonepms.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -2243,7 +2243,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Hotelar"
     ],
-    "icon": "/lovable-uploads/pms-catalog-hotelar-pms.webp",
+    "icon": "/images/integrations/pms-catalog-hotelar-pms.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -2252,7 +2252,7 @@ export const integrations: Integration[] = [
   {
     "id": "201",
     "name": "Priceone",
-    "icon": "/lovable-uploads/pms-catalog-priceone.webp",
+    "icon": "/images/integrations/pms-catalog-priceone.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -2261,7 +2261,7 @@ export const integrations: Integration[] = [
   {
     "id": "202",
     "name": "Homeyhuts",
-    "icon": "/lovable-uploads/pms-catalog-homeyhuts.webp",
+    "icon": "/images/integrations/pms-catalog-homeyhuts.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -2270,7 +2270,7 @@ export const integrations: Integration[] = [
   {
     "id": "203",
     "name": "Quartoverde",
-    "icon": "/lovable-uploads/pms-catalog-quartoverde.webp",
+    "icon": "/images/integrations/pms-catalog-quartoverde.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -2279,7 +2279,7 @@ export const integrations: Integration[] = [
   {
     "id": "204",
     "name": "Reeka",
-    "icon": "/lovable-uploads/pms-catalog-reeka.webp",
+    "icon": "/images/integrations/pms-catalog-reeka.webp",
     "categories": [
       "PMS",
       "Africa"
@@ -2296,7 +2296,7 @@ export const integrations: Integration[] = [
   {
     "id": "206",
     "name": "Zafari",
-    "icon": "/lovable-uploads/pms-catalog-zafari.webp",
+    "icon": "/images/integrations/pms-catalog-zafari.webp",
     "categories": [
       "PMS",
       "Africa"
@@ -2308,7 +2308,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Djituhs"
     ],
-    "icon": "/lovable-uploads/pms-catalog-djitu-hospitality-solution.webp",
+    "icon": "/images/integrations/pms-catalog-djitu-hospitality-solution.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -2327,7 +2327,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Snapguest"
     ],
-    "icon": "/lovable-uploads/pms-catalog-snapguest-pro.webp",
+    "icon": "/images/integrations/pms-catalog-snapguest-pro.webp",
     "categories": [
       "PMS"
     ]
@@ -2335,7 +2335,7 @@ export const integrations: Integration[] = [
   {
     "id": "210",
     "name": "Staylist",
-    "icon": "/lovable-uploads/pms-staylist.svg",
+    "icon": "/images/integrations/pms-staylist.svg",
     "categories": [
       "PMS",
       "Outdoor"
@@ -2345,7 +2345,7 @@ export const integrations: Integration[] = [
   {
     "id": "211",
     "name": "HotelFriend",
-    "icon": "/lovable-uploads/pms-catalog-hotelfriend.webp",
+    "icon": "/images/integrations/pms-catalog-hotelfriend.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -2356,7 +2356,7 @@ export const integrations: Integration[] = [
     slug: "pitchup",
     name: "Pitchup",
     description: "Pitchup.com is a leading online booking platform specializing in outdoor accommodations such as campsites, glamping sites, and caravan parks.",
-    icon: "/lovable-uploads/82d1b7f7-d608-45d1-8f33-80c1ca408e78.png",
+    icon: "/images/integrations/ota-pitchup.png",
     categories: ["OTA", "Outdoor"]
   },
     {
@@ -2364,7 +2364,7 @@ export const integrations: Integration[] = [
     slug: "tablet-michelin",
     name: "Tablet Michelin",
     description: "Connect with Tablet Hotels to showcase your property on a curated platform for boutique and luxury stays. Ideal for properties offering unique experiences and aiming to attract high-end travelers.",
-    icon: "/lovable-uploads/tablet-michelin-logo.png",
+    icon: "/images/integrations/tablet-michelin-logo.png",
     categories: ["Luxury", "Global", "OTA"]
   },
   {
@@ -2372,7 +2372,7 @@ export const integrations: Integration[] = [
     slug: "didatravel",
     name: "Didatravel",
     description: "China's leading B2B travel platform. Ideal for properties targeting travel agents, tour operators, and wholesalers globally.",
-    icon: "/lovable-uploads/524270f8-c22d-41b4-8acd-a5f302d9b08d.png",
+    icon: "/images/integrations/ota-didatravel.png",
     categories: ["B2B", "Asia", "Distribution", "OTA"],
     website: "https://www.didatravel.com/",
   },
@@ -2389,7 +2389,7 @@ export const integrations: Integration[] = [
     slug: "mr-and-mrs-smith",
     name: "Mr & Mrs Smith",
     description: "A curated platform for luxury and boutique stays. Ideal for properties offering unique, high-end experiences.",
-    icon: "/lovable-uploads/mrandmrssmith-logo.webp",
+    icon: "/images/integrations/mrandmrssmith-logo.webp",
     categories: ["Luxury", "Global", "OTA"],
     website: "https://www.mrandmrssmith.com/",
   },
@@ -2398,7 +2398,7 @@ export const integrations: Integration[] = [
     slug: "hotel-tonight",
     name: "Hotel Tonight",
     description: "Attract last-minute travelers seeking great deals. Ideal for properties targeting spontaneous, mobile-first bookings.",
-    icon: "/lovable-uploads/hoteltonight-logo.png",
+    icon: "/images/integrations/hoteltonight-logo.png",
     categories: ["OTA", "Global"]
   },
      {
@@ -2406,7 +2406,7 @@ export const integrations: Integration[] = [
     slug: "bookeasy",
     name: "Bookeasy",
     description: "Australia's leading tourism destination management platform. Ideal for properties targeting local and regional travelers.",
-    icon: "/lovable-uploads/592fc0e3-4382-414f-a873-fe6397751604.png",
+    icon: "/images/integrations/ota-bookeasy.png",
     categories: ["Australia", "Distribution", "OTA"],
     website: "https://www.bookeasy.com/",
   },
@@ -2447,7 +2447,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "MiniHotelman"
     ],
-    "icon": "/lovable-uploads/pms-catalog-mini-hotel-man.webp",
+    "icon": "/images/integrations/pms-catalog-mini-hotel-man.webp",
     "categories": [
       "PMS",
       "Regional",
@@ -2458,7 +2458,7 @@ export const integrations: Integration[] = [
   {
     "id": "223",
     "name": "Booknpay",
-    "icon": "/lovable-uploads/78a66bab-8fd7-464c-a255-301401af8dde.webp",
+    "icon": "/images/integrations/ibe-booknpay.webp",
     "categories": [
       "IBE",
       "Asia"
@@ -2469,7 +2469,7 @@ export const integrations: Integration[] = [
     id: "224",
     name: "Ministry of Villas",
     description: "A luxury villa booking platform specializing in exceptional private villas across Asia-Pacific destinations. Offers personalized service and inspires travelers to experience the privacy and luxury of villa stays over traditional hotels.",
-    icon: "/lovable-uploads/ministryofvillas-logo.webp",
+    icon: "/images/integrations/ministryofvillas-logo.webp",
     categories: ["OTA", "Vacation Rentals", "Asia"],
     slug: "ministry-of-villas",
     longDescription: "Ministry of Villas is the quintessential service for travelers seeking luxury villa accommodations across premier destinations including Bali, Thailand, Japan, Philippines, and more. We inspire travelers who would normally book a hotel to experience staying in a private villa, adding a new dimension to their holiday. Our platform makes searching for a villa a pleasure and the booking process painless, connecting guests with exceptional properties while providing villa owners with a premium distribution channel.",
@@ -2535,7 +2535,7 @@ export const integrations: Integration[] = [
   {
     "id": "lodgegate",
     "name": "LodgeGate",
-    "icon": "/lovable-uploads/pms-catalog-lodgegate.webp",
+    "icon": "/images/integrations/pms-catalog-lodgegate.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -2571,7 +2571,7 @@ export const integrations: Integration[] = [
     name: "HotelREZ",
     description: "A global hotel representation company increasing revenue with GDS, RFPs, Direct Booking tools and unlocking global demand and marketing power.",
     longDescription: "Interface your PMS to our SynXIS CRS for GDS, IDS, OTAs connectivity and Direct Hotel Booking Solutions with demand partnerships, global reach, marketing, account management, support and best in class systems – more business at an attractive cost of sale. Unlock chain-level reach without sacrificing independence. HotelREZ, seamlessly integrated with your Channex PMS, connects you to the most powerful commercial network for independent hotels worldwide. Gain Global Preferred Status and access chain-level deals across GDS (750k agencies), OTAs, corporate RFPs, consortia, TMCs, and direct channels. HotelREZ drives higher-margin business and sustainable growth for independent and small hotel groups. As a Global Partner of Hospitality Solutions (formerly Sabre Hospitality), we use SynXis as our CRS \"pipe\", but the real value goes far beyond connectivity. We help you win more profitable business, not simply additional room nights.",
-    icon: "/lovable-uploads/hotelrez-logo.webp",
+    icon: "/images/integrations/hotelrez-logo.webp",
     categories: ["OTA", "Distribution", "Global"],
     website: "https://hotelrez.com/",
     features: [
@@ -2592,7 +2592,7 @@ export const integrations: Integration[] = [
   {
     "id": "wespeak",
     "name": "WeSpeak",
-    "icon": "/lovable-uploads/pms-wespeak.webp",
+    "icon": "/images/integrations/pms-wespeak.webp",
     "categories": [
       "IBE"
     ]
@@ -2600,7 +2600,7 @@ export const integrations: Integration[] = [
   {
     "id": "levart",
     "name": "Levart",
-    "icon": "/lovable-uploads/pms-levart.svg",
+    "icon": "/images/integrations/pms-levart.svg",
     "categories": [
       "IBE"
     ]
@@ -2623,7 +2623,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "HighTide"
     ],
-    "icon": "/lovable-uploads/pms-catalog-hightide.webp",
+    "icon": "/images/integrations/pms-catalog-hightide.webp",
     "categories": [
       "PMS"
     ]
@@ -2632,7 +2632,7 @@ export const integrations: Integration[] = [
     id: "klook",
     name: "Klook",
     description: "Leading travel activities and services booking platform in Asia-Pacific, connecting millions of travelers with unique experiences, tours, and accommodations.",
-    icon: "/lovable-uploads/klook-logo.webp",
+    icon: "/images/integrations/klook-logo.webp",
     categories: ["OTA", "Global", "Asia", "Activities"],
     slug: "klook",
     longDescription: "Klook is Asia-Pacific's leading travel activities and services booking platform, offering travelers instant booking and confirmation for tours, attractions, transportation, and accommodations. With over 400,000 activities across 1,000+ destinations worldwide, Klook has become the go-to platform for travelers seeking unique experiences. Our integration enables properties to tap into Klook's massive user base of experience-seeking travelers, particularly strong in Asian markets.",
@@ -2704,7 +2704,7 @@ export const integrations: Integration[] = [
     id: "check24",
     name: "Check24",
     description: "Germany's leading comparison and booking platform for travel, hotels, and accommodations, connecting millions of German-speaking travelers with properties worldwide.",
-    icon: "/lovable-uploads/check24-logo.webp",
+    icon: "/images/integrations/check24-logo.webp",
     categories: ["OTA", "Europe", "Germany"],
     slug: "check24",
     longDescription: "Check24 is Germany's largest online comparison portal and one of Europe's leading travel booking platforms. With over 15 million customers and a dominant presence in German-speaking markets (Germany, Austria, Switzerland), Check24 provides hotels and accommodations with direct access to high-value European travelers. Known for its comprehensive comparison features and trusted brand reputation, Check24 is essential for properties targeting the lucrative German travel market.",
@@ -2777,7 +2777,7 @@ export const integrations: Integration[] = [
     "id": "norli",
     "name": "Norli",
     "aliases": ["Norli Stay"],
-    "icon": "/lovable-uploads/pms-catalog-norli.webp",
+    "icon": "/images/integrations/pms-catalog-norli.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -2798,7 +2798,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "VHP ( Part of Sindata)"
     ],
-    "icon": "/lovable-uploads/pms-catalog-vhp-sindata.webp",
+    "icon": "/images/integrations/pms-catalog-vhp-sindata.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -2834,7 +2834,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Pumapro"
     ],
-    "icon": "/lovable-uploads/pms-catalog-pumapro-pms.webp",
+    "icon": "/images/integrations/pms-catalog-pumapro-pms.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -2870,7 +2870,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Tranquiloh"
     ],
-    "icon": "/lovable-uploads/pms-catalog-tranquilo-h.webp",
+    "icon": "/images/integrations/pms-catalog-tranquilo-h.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -2903,7 +2903,7 @@ export const integrations: Integration[] = [
   {
     "id": "develab",
     "name": "Develab",
-    "icon": "/lovable-uploads/pms-catalog-develab.webp",
+    "icon": "/images/integrations/pms-catalog-develab.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -2944,7 +2944,7 @@ export const integrations: Integration[] = [
   {
     "id": "taskbeast",
     "name": "Taskbeast",
-    "icon": "/lovable-uploads/pms-catalog-taskbeast.webp",
+    "icon": "/images/integrations/pms-catalog-taskbeast.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -2963,7 +2963,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Viatoratech"
     ],
-    "icon": "/lovable-uploads/pms-catalog-viatora-tech.webp",
+    "icon": "/images/integrations/pms-catalog-viatora-tech.webp",
     "categories": [
       "PMS",
       "Africa"
@@ -2983,7 +2983,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Digistay"
     ],
-    "icon": "/lovable-uploads/pms-catalog-digistay.webp",
+    "icon": "/images/integrations/pms-catalog-digistay.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -3011,7 +3011,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "abouthotelier"
     ],
-    "icon": "/lovable-uploads/pms-catalog-roomrack-by-abouthotelier.webp",
+    "icon": "/images/integrations/pms-catalog-roomrack-by-abouthotelier.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3023,7 +3023,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Heyandes"
     ],
-    "icon": "/lovable-uploads/pms-catalog-heyandes.webp",
+    "icon": "/images/integrations/pms-catalog-heyandes.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -3035,7 +3035,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Zuzu Hospitality"
     ],
-    "icon": "/lovable-uploads/zuzu-logo.webp",
+    "icon": "/images/integrations/zuzu-logo.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -3061,7 +3061,7 @@ export const integrations: Integration[] = [
     "id": "frontdesko",
     "name": "Frontdesko",
     "aliases": ["Front Desko"],
-    "icon": "/lovable-uploads/pms-catalog-frontdesko.webp",
+    "icon": "/images/integrations/pms-catalog-frontdesko.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -3073,7 +3073,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Joodlab"
     ],
-    "icon": "/lovable-uploads/pms-catalog-joodlab-joodbooking.webp",
+    "icon": "/images/integrations/pms-catalog-joodlab-joodbooking.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -3085,7 +3085,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Lsisoftware"
     ],
-    "icon": "/lovable-uploads/pms-catalog-lsi-software-positive-hotel.webp",
+    "icon": "/images/integrations/pms-catalog-lsi-software-positive-hotel.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3094,7 +3094,7 @@ export const integrations: Integration[] = [
   {
     "id": "arealy",
     "name": "Arealy",
-    "icon": "/lovable-uploads/pms-catalog-arealy.webp",
+    "icon": "/images/integrations/pms-catalog-arealy.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3106,7 +3106,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Tuzgle"
     ],
-    "icon": "/lovable-uploads/pms-catalog-tuzgle-it-tuhotel.webp",
+    "icon": "/images/integrations/pms-catalog-tuzgle-it-tuhotel.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -3115,7 +3115,7 @@ export const integrations: Integration[] = [
   {
     "id": "amiqa",
     "name": "Amiqa",
-    "icon": "/lovable-uploads/pms-catalog-amiqa.webp",
+    "icon": "/images/integrations/pms-catalog-amiqa.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3140,7 +3140,7 @@ export const integrations: Integration[] = [
     "id": "hemmabo",
     "name": "HemmaBo",
     "aliases": ["Hemma Bo"],
-    "icon": "/lovable-uploads/pms-catalog-hemmabo.webp",
+    "icon": "/images/integrations/pms-catalog-hemmabo.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -3151,7 +3151,7 @@ export const integrations: Integration[] = [
     "id": "riadadmin",
     "name": "Riad Admin",
     "aliases": ["RiadAdmin", "Riad Invest"],
-    "icon": "/lovable-uploads/pms-catalog-riadadmin.webp",
+    "icon": "/images/integrations/pms-catalog-riadadmin.webp",
     "categories": [
       "PMS",
       "Africa"
@@ -3161,7 +3161,7 @@ export const integrations: Integration[] = [
     "id": "vidimo",
     "name": "Vidimo",
     "aliases": ["Vidimo PMS"],
-    "icon": "/lovable-uploads/pms-catalog-vidimo.svg",
+    "icon": "/images/integrations/pms-catalog-vidimo.svg",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -3175,7 +3175,7 @@ export const integrations: Integration[] = [
       "myXcaliber",
       "Xcaliber Co., Ltd."
     ],
-    "icon": "/lovable-uploads/ibe-catalog-xcaliber.svg",
+    "icon": "/images/integrations/ibe-catalog-xcaliber.svg",
     "categories": [
       "IBE",
       "Asia"
@@ -3203,7 +3203,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "CICO Technologies LLC"
     ],
-    "icon": "/lovable-uploads/pms-catalog-cico.webp",
+    "icon": "/images/integrations/pms-catalog-cico.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -3239,7 +3239,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Digital Solusindo"
     ],
-    "icon": "/lovable-uploads/pms-catalog-digital-solusindo-dsi-sistem.webp",
+    "icon": "/images/integrations/pms-catalog-digital-solusindo-dsi-sistem.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -3267,7 +3267,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "visitorapp.co"
     ],
-    "icon": "/lovable-uploads/pms-catalog-visitor.webp",
+    "icon": "/images/integrations/pms-catalog-visitor.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3295,7 +3295,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "biloki"
     ],
-    "icon": "/lovable-uploads/pms-catalog-biloki.webp",
+    "icon": "/images/integrations/pms-catalog-biloki.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3315,7 +3315,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "lodgix"
     ],
-    "icon": "/lovable-uploads/pms-catalog-lodgix.webp",
+    "icon": "/images/integrations/pms-catalog-lodgix.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -3336,7 +3336,7 @@ export const integrations: Integration[] = [
       "Setapp PMS",
       "setapp.az"
     ],
-    "icon": "/lovable-uploads/pms-catalog-setapp.webp",
+    "icon": "/images/integrations/pms-catalog-setapp.webp",
     "categories": [
       "PMS",
       "Europe",
@@ -3379,7 +3379,7 @@ export const integrations: Integration[] = [
   {
     "id": "taskyinn",
     "name": "Taskyinn",
-    "icon": "/lovable-uploads/pms-catalog-taskyinn.webp",
+    "icon": "/images/integrations/pms-catalog-taskyinn.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -3396,7 +3396,7 @@ export const integrations: Integration[] = [
   {
     "id": "stayntouch",
     "name": "Stayntouch",
-    "icon": "/lovable-uploads/stayntouch-logo.jpeg",
+    "icon": "/images/integrations/stayntouch-logo.jpeg",
     "categories": [
       "PMS",
       "Americas"
@@ -3421,7 +3421,7 @@ export const integrations: Integration[] = [
   {
     "id": "hotels-task",
     "name": "Hotels Task",
-    "icon": "/lovable-uploads/pms-catalog-hotels-task.webp",
+    "icon": "/images/integrations/pms-catalog-hotels-task.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -3459,7 +3459,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Symple Host"
     ],
-    "icon": "/lovable-uploads/pms-catalog-symplehost.webp",
+    "icon": "/images/integrations/pms-catalog-symplehost.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -3468,7 +3468,7 @@ export const integrations: Integration[] = [
   {
     "id": "rushd",
     "name": "Rushd",
-    "icon": "/lovable-uploads/pms-catalog-rushd.webp",
+    "icon": "/images/integrations/pms-catalog-rushd.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -3493,7 +3493,7 @@ export const integrations: Integration[] = [
   {
     "id": "kassavo",
     "name": "Kassavo",
-    "icon": "/lovable-uploads/pms-kassavo.png",
+    "icon": "/images/integrations/pms-kassavo.png",
     "categories": [
       "PMS",
       "Vacation Rentals"
@@ -3502,7 +3502,7 @@ export const integrations: Integration[] = [
   {
     "id": "hotelbee",
     "name": "HotelBee",
-    "icon": "/lovable-uploads/pms-hotelbee.webp",
+    "icon": "/images/integrations/pms-hotelbee.webp",
     "categories": [
       "PMS",
       "Hotels",
@@ -3512,7 +3512,7 @@ export const integrations: Integration[] = [
   {
     "id": "mrhewbuc",
     "name": "Mr. Hewbuc",
-    "icon": "/lovable-uploads/pms-mrhewbuc.png",
+    "icon": "/images/integrations/pms-mrhewbuc.png",
     "categories": [
       "PMS"
     ]
@@ -3520,7 +3520,7 @@ export const integrations: Integration[] = [
   {
     "id": "balimmo",
     "name": "Balimmo",
-    "icon": "/lovable-uploads/pms-balimmo.webp",
+    "icon": "/images/integrations/pms-balimmo.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -3530,7 +3530,7 @@ export const integrations: Integration[] = [
   {
     "id": "nowistay",
     "name": "nowistay",
-    "icon": "/lovable-uploads/pms-nowistay.png",
+    "icon": "/images/integrations/pms-nowistay.png",
     "categories": [
       "PMS",
       "Vacation Rentals"
@@ -3539,7 +3539,7 @@ export const integrations: Integration[] = [
   {
     "id": "checkedinn",
     "name": "CheckedInn",
-    "icon": "/lovable-uploads/pms-checkedinn.ico",
+    "icon": "/images/integrations/pms-checkedinn.ico",
     "categories": [
       "PMS",
       "Hotels",
@@ -3549,7 +3549,7 @@ export const integrations: Integration[] = [
   {
     "id": "mcontigo",
     "name": "MContigo",
-    "icon": "/lovable-uploads/pms-mcontigo.png",
+    "icon": "/images/integrations/pms-mcontigo.png",
     "categories": [
       "PMS"
     ]
@@ -3557,7 +3557,7 @@ export const integrations: Integration[] = [
   {
     "id": "guthuegle",
     "name": "Gut Hügle",
-    "icon": "/lovable-uploads/pms-kassavo.png",
+    "icon": "/images/integrations/pms-kassavo.png",
     "categories": [
       "PMS",
       "Europe"
@@ -3567,7 +3567,7 @@ export const integrations: Integration[] = [
     id: "bedandbreakfastitaly",
     name: "Bed-and-Breakfast.it",
     description: "Italy's leading B&B booking portal connecting travellers with thousands of bed and breakfasts, guesthouses, and small accommodations across Italy. One of the most visited Italian travel platforms for independent accommodation.",
-    icon: "/lovable-uploads/ota-bedandbreakfast-it.webp",
+    icon: "/images/integrations/ota-bedandbreakfast-it.webp",
     categories: ["OTA", "Europe"],
     slug: "bedandbreakfastitaly",
     website: "https://www.bed-and-breakfast.it/"
@@ -3576,7 +3576,7 @@ export const integrations: Integration[] = [
     id: "world2meet",
     name: "World2Meet (W2M)",
     description: "One of Europe's leading travel companies and tour operators, part of the Iberostar Group. W2M connects hotels and accommodation providers with a vast network of European travellers through its B2B and B2C distribution channels, specialising in sun and beach, city breaks, and holiday packages.",
-    icon: "/lovable-uploads/ota-world2meet.jpeg",
+    icon: "/images/integrations/ota-world2meet.jpeg",
     categories: ["OTA", "Europe", "B2B"],
     slug: "world2meet",
     website: "https://www.w2m.travel/"
@@ -3584,7 +3584,7 @@ export const integrations: Integration[] = [
   {
     "id": "uibsplatform",
     "name": "UIBS | hospitality",
-    "icon": "/lovable-uploads/pms-uibs-hospitality.svg",
+    "icon": "/images/integrations/pms-uibs-hospitality.svg",
     "categories": [
       "PMS",
       "IBE",
@@ -3595,7 +3595,7 @@ export const integrations: Integration[] = [
   {
     "id": "gatein",
     "name": "GateIn",
-    "icon": "/lovable-uploads/pms-gatein.webp",
+    "icon": "/images/integrations/pms-gatein.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -3607,7 +3607,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Transitor (Comers)"
     ],
-    "icon": "/lovable-uploads/pms-transitor.webp",
+    "icon": "/images/integrations/pms-transitor.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3616,7 +3616,7 @@ export const integrations: Integration[] = [
   {
     "id": "roamhome",
     "name": "Roamhome",
-    "icon": "/lovable-uploads/pms-roamhome.webp",
+    "icon": "/images/integrations/pms-roamhome.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -3625,7 +3625,7 @@ export const integrations: Integration[] = [
   {
     "id": "hostomat",
     "name": "Hostomat",
-    "icon": "/lovable-uploads/pms-hostomat.svg",
+    "icon": "/images/integrations/pms-hostomat.svg",
     "categories": [
       "PMS",
       "Asia"
@@ -3634,7 +3634,7 @@ export const integrations: Integration[] = [
   {
     "id": "mantavillas",
     "name": "Mantavillas",
-    "icon": "/lovable-uploads/pms-mantavillas.webp",
+    "icon": "/images/integrations/pms-mantavillas.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -3643,7 +3643,7 @@ export const integrations: Integration[] = [
   {
     "id": "hostopus",
     "name": "HOSTOPUS",
-    "icon": "/lovable-uploads/pms-hostopus.ico",
+    "icon": "/images/integrations/pms-hostopus.ico",
     "categories": [
       "PMS",
       "Europe",
@@ -3653,7 +3653,7 @@ export const integrations: Integration[] = [
   {
     "id": "eurocompetence",
     "name": "EURO COMPETENCE (Sforhet)",
-    "icon": "/lovable-uploads/pms-eurocompetence.webp",
+    "icon": "/images/integrations/pms-eurocompetence.webp",
     "categories": [
       "PMS",
       "Africa",
@@ -3663,7 +3663,7 @@ export const integrations: Integration[] = [
   {
     "id": "hotelnative",
     "name": "Hotel Native",
-    "icon": "/lovable-uploads/pms-hotelnative.webp",
+    "icon": "/images/integrations/pms-hotelnative.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -3672,7 +3672,7 @@ export const integrations: Integration[] = [
   {
     "id": "emonsite",
     "name": "E-monsite",
-    "icon": "/lovable-uploads/pms-emonsite.webp",
+    "icon": "/images/integrations/pms-emonsite.webp",
     "categories": [
       "PMS",
       "IBE",
@@ -3682,7 +3682,7 @@ export const integrations: Integration[] = [
   {
     "id": "hotelpalais",
     "name": "Hotel Palais d'Orient",
-    "icon": "/lovable-uploads/pms-hotelpalais.webp",
+    "icon": "/images/integrations/pms-hotelpalais.webp",
     "categories": [
       "PMS",
       "Africa"
@@ -3691,7 +3691,7 @@ export const integrations: Integration[] = [
   {
     "id": "4roomsworldwide",
     "name": "4Rooms Worldwide",
-    "icon": "/lovable-uploads/pms-4roomsworldwide.webp",
+    "icon": "/images/integrations/pms-4roomsworldwide.webp",
     "categories": [
       "PMS",
       "IBE",
@@ -3702,7 +3702,7 @@ export const integrations: Integration[] = [
   {
     "id": "alsolutions",
     "name": "AL Solutions",
-    "icon": "/lovable-uploads/pms-alsolutionsdiarzilliluca.webp",
+    "icon": "/images/integrations/pms-alsolutionsdiarzilliluca.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3711,7 +3711,7 @@ export const integrations: Integration[] = [
   {
     "id": "apar1ments",
     "name": "Apar1Ments Living",
-    "icon": "/lovable-uploads/pms-apar1mentsliving.webp",
+    "icon": "/images/integrations/pms-apar1mentsliving.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3723,7 +3723,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Apartx"
     ],
-    "icon": "/lovable-uploads/pms-apartx.webp",
+    "icon": "/images/integrations/pms-apartx.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -3735,7 +3735,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Sisreservas"
     ],
-    "icon": "/lovable-uploads/pms-sisreservas.webp",
+    "icon": "/images/integrations/pms-sisreservas.webp",
     "categories": [
       "PMS",
       "IBE",
@@ -3745,7 +3745,7 @@ export const integrations: Integration[] = [
   {
     "id": "bluesquareai",
     "name": "BlueSquareAI",
-    "icon": "/lovable-uploads/pms-bluesquareai.webp",
+    "icon": "/images/integrations/pms-bluesquareai.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3754,7 +3754,7 @@ export const integrations: Integration[] = [
   {
     "id": "bookingfwi",
     "name": "Booking FWI",
-    "icon": "/lovable-uploads/pms-bookingfwi.webp",
+    "icon": "/images/integrations/pms-bookingfwi.webp",
     "categories": [
       "PMS",
       "IBE",
@@ -3764,7 +3764,7 @@ export const integrations: Integration[] = [
   {
     "id": "hotelgest",
     "name": "HotelGest",
-    "icon": "/lovable-uploads/pms-hotelgest.webp",
+    "icon": "/images/integrations/pms-hotelgest.webp",
     "categories": [
       "PMS",
       "Europe",
@@ -3774,7 +3774,7 @@ export const integrations: Integration[] = [
   {
     "id": "cozzyid",
     "name": "Cozzy.id",
-    "icon": "/lovable-uploads/pms-cozzyid.jpg",
+    "icon": "/images/integrations/pms-cozzyid.jpg",
     "categories": [
       "PMS",
       "Asia"
@@ -3783,7 +3783,7 @@ export const integrations: Integration[] = [
   {
     "id": "cruwzo",
     "name": "Cruwzo",
-    "icon": "/lovable-uploads/pms-emonsite.webp",
+    "icon": "/images/integrations/pms-emonsite.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3792,7 +3792,7 @@ export const integrations: Integration[] = [
   {
     "id": "deverso",
     "name": "Deverso Srl",
-    "icon": "/lovable-uploads/pms-emonsite.webp",
+    "icon": "/images/integrations/pms-emonsite.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3804,7 +3804,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Elev8"
     ],
-    "icon": "/lovable-uploads/pms-elev8.ico",
+    "icon": "/images/integrations/pms-elev8.ico",
     "categories": [
       "PMS",
       "Europe"
@@ -3813,7 +3813,7 @@ export const integrations: Integration[] = [
   {
     "id": "thefinner",
     "name": "The Finner",
-    "icon": "/lovable-uploads/pms-roamhome.webp",
+    "icon": "/images/integrations/pms-roamhome.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -3822,7 +3822,7 @@ export const integrations: Integration[] = [
   {
     "id": "hostiq",
     "name": "Hostiq",
-    "icon": "/lovable-uploads/pms-hostiq.svg",
+    "icon": "/images/integrations/pms-hostiq.svg",
     "categories": [
       "PMS",
       "Europe"
@@ -3834,7 +3834,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Hotelitech"
     ],
-    "icon": "/lovable-uploads/pms-hotelitech.png",
+    "icon": "/images/integrations/pms-hotelitech.png",
     "categories": [
       "PMS",
       "Latin America"
@@ -3843,7 +3843,7 @@ export const integrations: Integration[] = [
   {
     "id": "innetltda",
     "name": "INNET LTDA",
-    "icon": "/lovable-uploads/pms-innetltda.webp",
+    "icon": "/images/integrations/pms-innetltda.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -3852,7 +3852,7 @@ export const integrations: Integration[] = [
   {
     "id": "instantbb",
     "name": "INSTANT B&B",
-    "icon": "/lovable-uploads/pms-instantbb.webp",
+    "icon": "/images/integrations/pms-instantbb.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3861,7 +3861,7 @@ export const integrations: Integration[] = [
   {
     "id": "jetquid",
     "name": "Jet Quid",
-    "icon": "/lovable-uploads/pms-jetquid.webp",
+    "icon": "/images/integrations/pms-jetquid.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -3870,7 +3870,7 @@ export const integrations: Integration[] = [
   {
     "id": "easyconcierge",
     "name": "Easy Concierge",
-    "icon": "/lovable-uploads/pms-easyconcierge.webp",
+    "icon": "/images/integrations/pms-easyconcierge.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3879,7 +3879,7 @@ export const integrations: Integration[] = [
   {
     "id": "mediatarget",
     "name": "Media Target",
-    "icon": "/lovable-uploads/pms-emonsite.webp",
+    "icon": "/images/integrations/pms-emonsite.webp",
     "categories": [
       "PMS",
       "IBE",
@@ -3889,7 +3889,7 @@ export const integrations: Integration[] = [
   {
     "id": "msool",
     "name": "Msool",
-    "icon": "/lovable-uploads/pms-gatein.webp",
+    "icon": "/images/integrations/pms-gatein.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -3898,7 +3898,7 @@ export const integrations: Integration[] = [
   {
     "id": "mykratisi",
     "name": "MyKratisi",
-    "icon": "/lovable-uploads/pms-mykratisi.webp",
+    "icon": "/images/integrations/pms-mykratisi.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3907,7 +3907,7 @@ export const integrations: Integration[] = [
   {
     "id": "novaestate",
     "name": "Nova Estate (NovaSuite)",
-    "icon": "/lovable-uploads/pms-novaestate.ico",
+    "icon": "/images/integrations/pms-novaestate.ico",
     "categories": [
       "PMS",
       "Asia"
@@ -3916,7 +3916,7 @@ export const integrations: Integration[] = [
   {
     "id": "opentravelone",
     "name": "OpenTravel One",
-    "icon": "/lovable-uploads/pms-opentravelone.png",
+    "icon": "/images/integrations/pms-opentravelone.png",
     "categories": [
       "PMS",
       "Global"
@@ -3925,7 +3925,7 @@ export const integrations: Integration[] = [
   {
     "id": "hobostays",
     "name": "Hobo Stays",
-    "icon": "/lovable-uploads/pms-roamhome.webp",
+    "icon": "/images/integrations/pms-roamhome.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -3934,7 +3934,7 @@ export const integrations: Integration[] = [
   {
     "id": "raixertech",
     "name": "Raixer Tech",
-    "icon": "/lovable-uploads/pms-raixertechsl.png",
+    "icon": "/images/integrations/pms-raixertechsl.png",
     "categories": [
       "PMS",
       "Europe"
@@ -3943,7 +3943,7 @@ export const integrations: Integration[] = [
   {
     "id": "resavenue",
     "name": "ResAvenue",
-    "icon": "/lovable-uploads/pms-roamhome.webp",
+    "icon": "/images/integrations/pms-roamhome.webp",
     "categories": [
       "PMS",
       "IBE",
@@ -3953,7 +3953,7 @@ export const integrations: Integration[] = [
   {
     "id": "revbotid",
     "name": "Revbot.id",
-    "icon": "/lovable-uploads/pms-revbotid.webp",
+    "icon": "/images/integrations/pms-revbotid.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -3962,7 +3962,7 @@ export const integrations: Integration[] = [
   {
     "id": "hotelier101",
     "name": "Hotelier 101",
-    "icon": "/lovable-uploads/pms-hotelier101.png",
+    "icon": "/images/integrations/pms-hotelier101.png",
     "categories": [
       "PMS",
       "Middle East"
@@ -3971,7 +3971,7 @@ export const integrations: Integration[] = [
   {
     "id": "scovietnam",
     "name": "SCO Vietnam",
-    "icon": "/lovable-uploads/pms-scovietnam.webp",
+    "icon": "/images/integrations/pms-scovietnam.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -3983,7 +3983,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Sirrom Solutions"
     ],
-    "icon": "/lovable-uploads/pms-catalog-sirrom-hejguide.webp",
+    "icon": "/images/integrations/pms-catalog-sirrom-hejguide.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -3993,7 +3993,7 @@ export const integrations: Integration[] = [
     "id": "stay-core",
     "name": "StayCore",
     "aliases": ["Stay Core", "STAYGROUP"],
-    "icon": "/lovable-uploads/pms-catalog-stay-core.webp",
+    "icon": "/images/integrations/pms-catalog-stay-core.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -4003,7 +4003,7 @@ export const integrations: Integration[] = [
   {
     "id": "strabiliare",
     "name": "Strabiliare",
-    "icon": "/lovable-uploads/pms-strabiliaresrlsunipersonale.webp",
+    "icon": "/images/integrations/pms-strabiliaresrlsunipersonale.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4012,7 +4012,7 @@ export const integrations: Integration[] = [
   {
     "id": "suitespotproperties",
     "name": "SuiteSpot Properties",
-    "icon": "/lovable-uploads/pms-suitespot.webp",
+    "icon": "/images/integrations/pms-suitespot.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -4021,7 +4021,7 @@ export const integrations: Integration[] = [
   {
     "id": "threenorthclean",
     "name": "Three North Clean",
-    "icon": "/lovable-uploads/pms-threenorthcleaninc.webp",
+    "icon": "/images/integrations/pms-threenorthcleaninc.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -4030,7 +4030,7 @@ export const integrations: Integration[] = [
   {
     "id": "uabiluma",
     "name": "UAB Iluma (J14A)",
-    "icon": "/lovable-uploads/pms-uabiluma.webp",
+    "icon": "/images/integrations/pms-uabiluma.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4042,7 +4042,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Ydea"
     ],
-    "icon": "/lovable-uploads/pms-ydea.webp",
+    "icon": "/images/integrations/pms-ydea.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -4051,7 +4051,7 @@ export const integrations: Integration[] = [
   {
     "id": "maiahost",
     "name": "Maia Host",
-    "icon": "/lovable-uploads/pms-maiahost.svg",
+    "icon": "/images/integrations/pms-maiahost.svg",
     "categories": [
       "PMS",
       "Europe"
@@ -4060,7 +4060,7 @@ export const integrations: Integration[] = [
   {
     "id": "orclaus",
     "name": "Orclaus",
-    "icon": "/lovable-uploads/pms-raixertechsl.png",
+    "icon": "/images/integrations/pms-raixertechsl.png",
     "categories": [
       "PMS",
       "Europe"
@@ -4069,7 +4069,7 @@ export const integrations: Integration[] = [
   {
     "id": "bedrockresidencies",
     "name": "Bedrock Residencies",
-    "icon": "/lovable-uploads/pms-bedrockresidencies.webp",
+    "icon": "/images/integrations/pms-bedrockresidencies.webp",
     "categories": [
       "PMS",
       "Africa"
@@ -4086,7 +4086,7 @@ export const integrations: Integration[] = [
   {
     "id": "hautrip",
     "name": "Hautrip",
-    "icon": "/lovable-uploads/pms-hautrip.png",
+    "icon": "/images/integrations/pms-hautrip.png",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -4095,7 +4095,7 @@ export const integrations: Integration[] = [
   {
     "id": "vayada",
     "name": "Vayada",
-    "icon": "/lovable-uploads/pms-vayada.webp",
+    "icon": "/images/integrations/pms-vayada.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4104,7 +4104,7 @@ export const integrations: Integration[] = [
   {
     "id": "nissiaholidays",
     "name": "Nissiaholidays",
-    "icon": "/lovable-uploads/pms-nissiaholidays.png",
+    "icon": "/images/integrations/pms-nissiaholidays.png",
     "categories": [
       "PMS",
       "Europe"
@@ -4113,7 +4113,7 @@ export const integrations: Integration[] = [
   {
     "id": "hubnb",
     "name": "Hubnb",
-    "icon": "/lovable-uploads/pms-hubnb.webp",
+    "icon": "/images/integrations/pms-hubnb.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -4122,7 +4122,7 @@ export const integrations: Integration[] = [
   {
     "id": "booksuite",
     "name": "Booksuite",
-    "icon": "/lovable-uploads/pms-booksuite.webp",
+    "icon": "/images/integrations/pms-booksuite.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -4131,7 +4131,7 @@ export const integrations: Integration[] = [
   {
     "id": "plubox",
     "name": "PluBox",
-    "icon": "/lovable-uploads/pms-plubox.svg",
+    "icon": "/images/integrations/pms-plubox.svg",
     "categories": [
       "PMS",
       "Europe"
@@ -4140,7 +4140,7 @@ export const integrations: Integration[] = [
   {
     "id": "ecommerceloka",
     "name": "Ecommerceloka",
-    "icon": "/lovable-uploads/pms-ecommerceloka.png",
+    "icon": "/images/integrations/pms-ecommerceloka.png",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -4150,7 +4150,7 @@ export const integrations: Integration[] = [
     id: "ctoutvert",
     name: "Ctoutvert / Secureholiday",
     description: "France-based online booking and distribution platform specializing in outdoor accommodation, camping, and holiday parks. Ctoutvert operates the Secureholiday Platform, providing campsite and holiday park operators with online reservation management, channel distribution, and CRM tools across Europe.",
-    icon: "/lovable-uploads/ota-ctoutvert.webp",
+    icon: "/images/integrations/ota-ctoutvert.webp",
     categories: ["OTA", "Europe", "Outdoor"],
     slug: "ctoutvert",
     website: "https://www.ctoutvert.com/fr"
@@ -4159,7 +4159,7 @@ export const integrations: Integration[] = [
     id: "resonline",
     name: "Resonline",
     description: "Australia-based channel manager and online distribution platform providing hotels, motels, and accommodation providers with a total solution to expand their online reach globally. Resonline enables properties to manage rooms and rates across multiple booking channels with ease.",
-    icon: "/lovable-uploads/ota-resonline.webp",
+    icon: "/images/integrations/ota-resonline.webp",
     categories: ["OTA", "Asia Pacific"],
     slug: "resonline",
     website: "https://www.resonline.com"
@@ -4167,7 +4167,7 @@ export const integrations: Integration[] = [
   {
     "id": "oomsi",
     "name": "Oomsi",
-    "icon": "/lovable-uploads/pms-oomsi.svg",
+    "icon": "/images/integrations/pms-oomsi.svg",
     "categories": [
       "PMS",
       "Vacation Rental",
@@ -4185,7 +4185,7 @@ export const integrations: Integration[] = [
   {
     "id": "luppa",
     "name": "Luppa",
-    "icon": "/lovable-uploads/pms-luppa.webp",
+    "icon": "/images/integrations/pms-luppa.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -4194,7 +4194,7 @@ export const integrations: Integration[] = [
   {
     "id": "azurecorporate",
     "name": "Azure Corporate LLC",
-    "icon": "/lovable-uploads/pms-azurecorporate.webp",
+    "icon": "/images/integrations/pms-azurecorporate.webp",
     "categories": [
       "PMS",
       "Vacation Rental",
@@ -4207,7 +4207,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Desata"
     ],
-    "icon": "/lovable-uploads/pms-catalog-desata-hostai.webp",
+    "icon": "/images/integrations/pms-catalog-desata-hostai.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4216,7 +4216,7 @@ export const integrations: Integration[] = [
   {
     "id": "varaamokki",
     "name": "Varaamokki",
-    "icon": "/lovable-uploads/pms-varaamokki.webp",
+    "icon": "/images/integrations/pms-varaamokki.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4228,7 +4228,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Stellar Tourism Innovations"
     ],
-    "icon": "/lovable-uploads/pms-catalog-xentra.webp",
+    "icon": "/images/integrations/pms-catalog-xentra.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4237,7 +4237,7 @@ export const integrations: Integration[] = [
   {
     "id": "norrkallan",
     "name": "Norrkällan",
-    "icon": "/lovable-uploads/pms-norrkallan.webp",
+    "icon": "/images/integrations/pms-norrkallan.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4254,7 +4254,7 @@ export const integrations: Integration[] = [
   {
     "id": "macpms",
     "name": "MAC PMS",
-    "icon": "/lovable-uploads/pms-macpms.webp",
+    "icon": "/images/integrations/pms-macpms.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -4263,7 +4263,7 @@ export const integrations: Integration[] = [
   {
     "id": "home2share",
     "name": "Home2share",
-    "icon": "/lovable-uploads/pms-home2share.svg",
+    "icon": "/images/integrations/pms-home2share.svg",
     "categories": [
       "PMS",
       "Europe"
@@ -4272,7 +4272,7 @@ export const integrations: Integration[] = [
   {
     "id": "rentdari",
     "name": "Rentdari",
-    "icon": "/lovable-uploads/pms-rentdari.webp",
+    "icon": "/images/integrations/pms-rentdari.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4297,7 +4297,7 @@ export const integrations: Integration[] = [
   {
     "id": "roamkaro",
     "name": "Roamkaro",
-    "icon": "/lovable-uploads/pms-roamkaro.webp",
+    "icon": "/images/integrations/pms-roamkaro.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -4306,7 +4306,7 @@ export const integrations: Integration[] = [
   {
     "id": "roomnix",
     "name": "Roomnix",
-    "icon": "/lovable-uploads/pms-roomnix.png",
+    "icon": "/images/integrations/pms-roomnix.png",
     "categories": [
       "PMS",
       "Europe",
@@ -4316,7 +4316,7 @@ export const integrations: Integration[] = [
   {
     "id": "yallahost",
     "name": "Yallahost",
-    "icon": "/lovable-uploads/pms-yallahost.webp",
+    "icon": "/images/integrations/pms-yallahost.webp",
     "categories": [
       "PMS",
       "Middle East",
@@ -4331,7 +4331,7 @@ export const integrations: Integration[] = [
       "DIXOME",
       "Díxome"
     ],
-    "icon": "/lovable-uploads/pms-catalog-aloxame.webp",
+    "icon": "/images/integrations/pms-catalog-aloxame.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -4341,7 +4341,7 @@ export const integrations: Integration[] = [
   {
     "id": "innexo",
     "name": "innexo",
-    "icon": "/lovable-uploads/pms-innexo.webp",
+    "icon": "/images/integrations/pms-innexo.webp",
     "categories": [
       "PMS",
       "North America"
@@ -4350,7 +4350,7 @@ export const integrations: Integration[] = [
   {
     "id": "simplyresa",
     "name": "Simply-resa",
-    "icon": "/lovable-uploads/pms-simplyresa.webp",
+    "icon": "/images/integrations/pms-simplyresa.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4375,7 +4375,7 @@ export const integrations: Integration[] = [
   {
     "id": "checkeasy",
     "name": "Check Easy",
-    "icon": "/lovable-uploads/pms-checkeasy.webp",
+    "icon": "/images/integrations/pms-checkeasy.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4392,7 +4392,7 @@ export const integrations: Integration[] = [
   {
     "id": "mystay",
     "name": "mystay",
-    "icon": "/lovable-uploads/pms-mystay.webp",
+    "icon": "/images/integrations/pms-mystay.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4401,7 +4401,7 @@ export const integrations: Integration[] = [
   {
     "id": "appsclicks",
     "name": "Appsclicks",
-    "icon": "/lovable-uploads/pms-appsclicks.webp",
+    "icon": "/images/integrations/pms-appsclicks.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -4410,7 +4410,7 @@ export const integrations: Integration[] = [
   {
     "id": "comfortly",
     "name": "Comfortly",
-    "icon": "/lovable-uploads/pms-comfortly.png",
+    "icon": "/images/integrations/pms-comfortly.png",
     "categories": [
       "PMS",
       "North America"
@@ -4435,7 +4435,7 @@ export const integrations: Integration[] = [
   {
     "id": "hostport",
     "name": "Host Port",
-    "icon": "/lovable-uploads/pms-hostport.svg",
+    "icon": "/images/integrations/pms-hostport.svg",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -4452,7 +4452,7 @@ export const integrations: Integration[] = [
   {
     "id": "flexglobal",
     "name": "Flex",
-    "icon": "/lovable-uploads/pms-flexglobal.webp",
+    "icon": "/images/integrations/pms-flexglobal.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4477,7 +4477,7 @@ export const integrations: Integration[] = [
   {
     "id": "hostspilot",
     "name": "Hosts Pilot",
-    "icon": "/lovable-uploads/pms-hostspilot.png",
+    "icon": "/images/integrations/pms-hostspilot.png",
     "categories": [
       "PMS",
       "Europe"
@@ -4486,7 +4486,7 @@ export const integrations: Integration[] = [
   {
     "id": "stayarc",
     "name": "Stayarc",
-    "icon": "/lovable-uploads/pms-stayarc-fav.png",
+    "icon": "/images/integrations/pms-stayarc-fav.png",
     "categories": [
       "PMS",
       "Europe"
@@ -4495,7 +4495,7 @@ export const integrations: Integration[] = [
   {
     "id": "kan2go",
     "name": "Kan2Go",
-    "icon": "/lovable-uploads/pms-kan2go.svg",
+    "icon": "/images/integrations/pms-kan2go.svg",
     "categories": [
       "PMS",
       "Europe"
@@ -4508,7 +4508,7 @@ export const integrations: Integration[] = [
       "Kanha LLC",
       "Garg Reservations"
     ],
-    "icon": "/lovable-uploads/pms-catalog-kanha.svg",
+    "icon": "/images/integrations/pms-catalog-kanha.svg",
     "categories": [
       "PMS",
       "North America"
@@ -4517,7 +4517,7 @@ export const integrations: Integration[] = [
   {
     "id": "tenerifebsl",
     "name": "Tenerife Belgique SL",
-    "icon": "/lovable-uploads/pms-tenerifebsl.webp",
+    "icon": "/images/integrations/pms-tenerifebsl.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4526,7 +4526,7 @@ export const integrations: Integration[] = [
   {
     "id": "morphicai",
     "name": "Morphicai",
-    "icon": "/lovable-uploads/pms-morphicai.webp",
+    "icon": "/images/integrations/pms-morphicai.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4535,7 +4535,7 @@ export const integrations: Integration[] = [
   {
     "id": "adivor",
     "name": "Adivor",
-    "icon": "/lovable-uploads/pms-adivor.webp",
+    "icon": "/images/integrations/pms-adivor.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -4544,7 +4544,7 @@ export const integrations: Integration[] = [
   {
     "id": "insistmx",
     "name": "insist",
-    "icon": "/lovable-uploads/pms-insistmx.webp",
+    "icon": "/images/integrations/pms-insistmx.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -4562,7 +4562,7 @@ export const integrations: Integration[] = [
     id: "localota",
     name: "LocalOTA",
     description: "LocalOTA is an online travel agency connecting travellers with unique local accommodations, experiences, and destinations, helping property owners reach guests seeking authentic local stays.",
-    icon: "/lovable-uploads/ota-localota.webp",
+    icon: "/images/integrations/ota-localota.webp",
     categories: ["OTA", "North America"],
     slug: "localota",
     website: "https://www.localota.com"
@@ -4676,7 +4676,7 @@ export const integrations: Integration[] = [
   {
     "id": "minedata",
     "name": "MineData (Hostera)",
-    "icon": "/lovable-uploads/pms-minedata.webp",
+    "icon": "/images/integrations/pms-minedata.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4688,7 +4688,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Arpón Enterprise"
     ],
-    "icon": "/lovable-uploads/pms-arpon.webp",
+    "icon": "/images/integrations/pms-arpon.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -4697,7 +4697,7 @@ export const integrations: Integration[] = [
   {
     "id": "pmspilot",
     "name": "PMSPilot",
-    "icon": "/lovable-uploads/pms-pmspilot.webp",
+    "icon": "/images/integrations/pms-pmspilot.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -4709,7 +4709,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Corbineau Digital"
     ],
-    "icon": "/lovable-uploads/pms-catalog-pmsconciergerie.webp",
+    "icon": "/images/integrations/pms-catalog-pmsconciergerie.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -4718,7 +4718,7 @@ export const integrations: Integration[] = [
   {
     "id": "lodgingos",
     "name": "LodgingOs",
-    "icon": "/lovable-uploads/pms-lodgingos.svg",
+    "icon": "/images/integrations/pms-lodgingos.svg",
     "categories": [
       "PMS",
       "North America"
@@ -4727,7 +4727,7 @@ export const integrations: Integration[] = [
   {
     "id": "onepms",
     "name": "OnePMS",
-    "icon": "/lovable-uploads/pms-onepms.webp",
+    "icon": "/images/integrations/pms-onepms.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -4765,7 +4765,7 @@ export const integrations: Integration[] = [
   {
     "id": "santara-ai",
     "name": "Santara AI",
-    "icon": "/lovable-uploads/pms-santara-ai.svg",
+    "icon": "/images/integrations/pms-santara-ai.svg",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -5228,7 +5228,7 @@ export const integrations: Integration[] = [
   {
     "id": "keyspms",
     "name": "KeysPMS",
-    "icon": "/lovable-uploads/pms-keyspms.svg",
+    "icon": "/images/integrations/pms-keyspms.svg",
     "categories": [
       "PMS"
     ]
@@ -5236,7 +5236,7 @@ export const integrations: Integration[] = [
   {
     "id": "syncfaro",
     "name": "Syncfaro",
-    "icon": "/lovable-uploads/pms-syncfaro.webp",
+    "icon": "/images/integrations/pms-syncfaro.webp",
     "categories": [
       "PMS"
     ]
@@ -5244,7 +5244,7 @@ export const integrations: Integration[] = [
   {
     "id": "estada",
     "name": "Estada",
-    "icon": "/lovable-uploads/pms-estada.webp",
+    "icon": "/images/integrations/pms-estada.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5253,7 +5253,7 @@ export const integrations: Integration[] = [
   {
     "id": "1day-pms",
     "name": "1day PMS",
-    "icon": "/lovable-uploads/pms-catalog-1day-pms.webp",
+    "icon": "/images/integrations/pms-catalog-1day-pms.webp",
     "categories": [
       "PMS",
       "Australia"
@@ -5262,7 +5262,7 @@ export const integrations: Integration[] = [
   {
     "id": "accommador",
     "name": "Accommador",
-    "icon": "/lovable-uploads/pms-catalog-accommador.webp",
+    "icon": "/images/integrations/pms-catalog-accommador.webp",
     "categories": [
       "PMS",
       "Australia"
@@ -5271,7 +5271,7 @@ export const integrations: Integration[] = [
   {
     "id": "aetheriaos",
     "name": "Aetheriaos",
-    "icon": "/lovable-uploads/pms-catalog-aetheriaos.webp",
+    "icon": "/images/integrations/pms-catalog-aetheriaos.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -5280,7 +5280,7 @@ export const integrations: Integration[] = [
   {
     "id": "aicilabs",
     "name": "AIciLabs",
-    "icon": "/lovable-uploads/pms-catalog-aicilabs.webp",
+    "icon": "/images/integrations/pms-catalog-aicilabs.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5289,7 +5289,7 @@ export const integrations: Integration[] = [
   {
     "id": "alojando",
     "name": "Alojando",
-    "icon": "/lovable-uploads/pms-catalog-alojando.webp",
+    "icon": "/images/integrations/pms-catalog-alojando.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -5298,7 +5298,7 @@ export const integrations: Integration[] = [
   {
     "id": "anpira",
     "name": "Anpira",
-    "icon": "/lovable-uploads/pms-catalog-anpira.webp",
+    "icon": "/images/integrations/pms-catalog-anpira.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5307,7 +5307,7 @@ export const integrations: Integration[] = [
   {
     "id": "aperfectstay",
     "name": "aPerfectStay",
-    "icon": "/lovable-uploads/pms-catalog-aperfectstay.webp",
+    "icon": "/images/integrations/pms-catalog-aperfectstay.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5316,7 +5316,7 @@ export const integrations: Integration[] = [
   {
     "id": "aspixr",
     "name": "Aspixr",
-    "icon": "/lovable-uploads/pms-catalog-aspixr.webp",
+    "icon": "/images/integrations/pms-catalog-aspixr.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -5325,7 +5325,7 @@ export const integrations: Integration[] = [
   {
     "id": "autonomya",
     "name": "Autonomya",
-    "icon": "/lovable-uploads/pms-catalog-autonomya.webp",
+    "icon": "/images/integrations/pms-catalog-autonomya.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5337,7 +5337,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Baan Host"
     ],
-    "icon": "/lovable-uploads/pms-catalog-baanhost.webp",
+    "icon": "/images/integrations/pms-catalog-baanhost.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -5347,7 +5347,7 @@ export const integrations: Integration[] = [
   {
     "id": "bayabotech-xenia",
     "name": "BayaboTech / Xenia",
-    "icon": "/lovable-uploads/pms-catalog-bayabotech-xenia.webp",
+    "icon": "/images/integrations/pms-catalog-bayabotech-xenia.webp",
     "categories": [
       "PMS",
       "Africa"
@@ -5356,7 +5356,7 @@ export const integrations: Integration[] = [
   {
     "id": "bedlink",
     "name": "Bedlink",
-    "icon": "/lovable-uploads/pms-catalog-bedlink.webp",
+    "icon": "/images/integrations/pms-catalog-bedlink.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5365,7 +5365,7 @@ export const integrations: Integration[] = [
   {
     "id": "bedmerge",
     "name": "Bedmerge",
-    "icon": "/lovable-uploads/pms-catalog-bedmerge.webp",
+    "icon": "/images/integrations/pms-catalog-bedmerge.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5375,7 +5375,7 @@ export const integrations: Integration[] = [
     "id": "bergpms",
     "name": "bergPMS",
     "aliases": ["berg PMS", "Van den Berg Holding"],
-    "icon": "/lovable-uploads/pms-catalog-bergpms.svg",
+    "icon": "/images/integrations/pms-catalog-bergpms.svg",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -5385,7 +5385,7 @@ export const integrations: Integration[] = [
   {
     "id": "bindroom",
     "name": "Bindroom",
-    "icon": "/lovable-uploads/pms-catalog-bindroom.webp",
+    "icon": "/images/integrations/pms-catalog-bindroom.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -5394,7 +5394,7 @@ export const integrations: Integration[] = [
   {
     "id": "blawby",
     "name": "Blawby",
-    "icon": "/lovable-uploads/pms-catalog-blawby.webp",
+    "icon": "/images/integrations/pms-catalog-blawby.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -5407,7 +5407,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Bookmatrix"
     ],
-    "icon": "/lovable-uploads/pms-catalog-bookmatrix.svg",
+    "icon": "/images/integrations/pms-catalog-bookmatrix.svg",
     "categories": [
       "PMS",
       "Europe"
@@ -5416,7 +5416,7 @@ export const integrations: Integration[] = [
   {
     "id": "casotel",
     "name": "Casotel",
-    "icon": "/lovable-uploads/pms-catalog-casotel.webp",
+    "icon": "/images/integrations/pms-catalog-casotel.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -5425,7 +5425,7 @@ export const integrations: Integration[] = [
   {
     "id": "checkinbuddy",
     "name": "CheckinBuddy",
-    "icon": "/lovable-uploads/pms-catalog-checkinbuddy.webp",
+    "icon": "/images/integrations/pms-catalog-checkinbuddy.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -5434,7 +5434,7 @@ export const integrations: Integration[] = [
   {
     "id": "checkinn",
     "name": "Checkinn",
-    "icon": "/lovable-uploads/pms-catalog-checkinn.webp",
+    "icon": "/images/integrations/pms-catalog-checkinn.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -5443,7 +5443,7 @@ export const integrations: Integration[] = [
   {
     "id": "chevalier",
     "name": "Chevalier",
-    "icon": "/lovable-uploads/pms-catalog-chevalier.webp",
+    "icon": "/images/integrations/pms-catalog-chevalier.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5452,7 +5452,7 @@ export const integrations: Integration[] = [
   {
     "id": "chexta",
     "name": "Chexta",
-    "icon": "/lovable-uploads/pms-catalog-chexta.webp",
+    "icon": "/images/integrations/pms-catalog-chexta.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -5461,7 +5461,7 @@ export const integrations: Integration[] = [
   {
     "id": "chiara-software-chilloso",
     "name": "Chiara Software / Chilloso",
-    "icon": "/lovable-uploads/pms-catalog-chiara-software-chilloso.webp",
+    "icon": "/images/integrations/pms-catalog-chiara-software-chilloso.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5470,7 +5470,7 @@ export const integrations: Integration[] = [
   {
     "id": "cobijo",
     "name": "Cobijo",
-    "icon": "/lovable-uploads/pms-catalog-cobijo.webp",
+    "icon": "/images/integrations/pms-catalog-cobijo.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5479,7 +5479,7 @@ export const integrations: Integration[] = [
   {
     "id": "cuvanti",
     "name": "Cuvanti",
-    "icon": "/lovable-uploads/pms-catalog-cuvanti.webp",
+    "icon": "/images/integrations/pms-catalog-cuvanti.webp",
     "categories": [
       "PMS",
       "Vacation Rentals"
@@ -5488,7 +5488,7 @@ export const integrations: Integration[] = [
   {
     "id": "deplino",
     "name": "Deplino",
-    "icon": "/lovable-uploads/pms-catalog-deplino.webp",
+    "icon": "/images/integrations/pms-catalog-deplino.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5502,7 +5502,7 @@ export const integrations: Integration[] = [
       "Dint Plus",
       "Dint+ Inc"
     ],
-    "icon": "/lovable-uploads/pms-catalog-dint.webp",
+    "icon": "/images/integrations/pms-catalog-dint.webp",
     "categories": [
       "PMS"
     ]
@@ -5510,7 +5510,7 @@ export const integrations: Integration[] = [
   {
     "id": "doorling",
     "name": "Doorling",
-    "icon": "/lovable-uploads/pms-catalog-doorling.webp",
+    "icon": "/images/integrations/pms-catalog-doorling.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5519,7 +5519,7 @@ export const integrations: Integration[] = [
   {
     "id": "doorloom",
     "name": "Doorloom",
-    "icon": "/lovable-uploads/pms-catalog-doorloom.webp",
+    "icon": "/images/integrations/pms-catalog-doorloom.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -5528,7 +5528,7 @@ export const integrations: Integration[] = [
   {
     "id": "easybnb",
     "name": "Easybnb",
-    "icon": "/lovable-uploads/pms-catalog-easybnb.webp",
+    "icon": "/images/integrations/pms-catalog-easybnb.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5537,7 +5537,7 @@ export const integrations: Integration[] = [
   {
     "id": "easyrural",
     "name": "Easyrural",
-    "icon": "/lovable-uploads/pms-catalog-easyrural.webp",
+    "icon": "/images/integrations/pms-catalog-easyrural.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5551,7 +5551,7 @@ export const integrations: Integration[] = [
       "NOVA Partners",
       "NOVA Succession"
     ],
-    "icon": "/lovable-uploads/pms-catalog-easyvermieten.svg",
+    "icon": "/images/integrations/pms-catalog-easyvermieten.svg",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -5561,7 +5561,7 @@ export const integrations: Integration[] = [
   {
     "id": "escale",
     "name": "Escale",
-    "icon": "/lovable-uploads/pms-catalog-escale.webp",
+    "icon": "/images/integrations/pms-catalog-escale.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5570,7 +5570,7 @@ export const integrations: Integration[] = [
   {
     "id": "facility-hotel",
     "name": "Facility Hotel",
-    "icon": "/lovable-uploads/pms-catalog-facility-hotel.webp",
+    "icon": "/images/integrations/pms-catalog-facility-hotel.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -5579,7 +5579,7 @@ export const integrations: Integration[] = [
   {
     "id": "fades-management-bedflow",
     "name": "Fades Management / BedFlow",
-    "icon": "/lovable-uploads/pms-catalog-fades-management-bedflow.webp",
+    "icon": "/images/integrations/pms-catalog-fades-management-bedflow.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5588,7 +5588,7 @@ export const integrations: Integration[] = [
   {
     "id": "finestar-hospira",
     "name": "FinestAR / Hospira",
-    "icon": "/lovable-uploads/pms-catalog-finestar-hospira.webp",
+    "icon": "/images/integrations/pms-catalog-finestar-hospira.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5597,7 +5597,7 @@ export const integrations: Integration[] = [
   {
     "id": "flowhub",
     "name": "FlowHub",
-    "icon": "/lovable-uploads/pms-catalog-flowhub.webp",
+    "icon": "/images/integrations/pms-catalog-flowhub.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -5606,7 +5606,7 @@ export const integrations: Integration[] = [
   {
     "id": "foli",
     "name": "Foli",
-    "icon": "/lovable-uploads/pms-catalog-foli.webp",
+    "icon": "/images/integrations/pms-catalog-foli.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5631,7 +5631,7 @@ export const integrations: Integration[] = [
   {
     "id": "gohosty",
     "name": "GoHosty",
-    "icon": "/lovable-uploads/pms-catalog-gohosty.webp",
+    "icon": "/images/integrations/pms-catalog-gohosty.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -5640,7 +5640,7 @@ export const integrations: Integration[] = [
   {
     "id": "guestfix",
     "name": "Guestfix",
-    "icon": "/lovable-uploads/pms-catalog-guestfix.webp",
+    "icon": "/images/integrations/pms-catalog-guestfix.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5649,7 +5649,7 @@ export const integrations: Integration[] = [
   {
     "id": "hamnsystem",
     "name": "Hamnsystem",
-    "icon": "/lovable-uploads/pms-catalog-hamnsystem.webp",
+    "icon": "/images/integrations/pms-catalog-hamnsystem.webp",
     "categories": [
       "PMS",
       "Europe",
@@ -5659,7 +5659,7 @@ export const integrations: Integration[] = [
   {
     "id": "happybooking",
     "name": "HappyBooking",
-    "icon": "/lovable-uploads/pms-catalog-happybooking.webp",
+    "icon": "/images/integrations/pms-catalog-happybooking.webp",
     "categories": [
       "PMS"
     ]
@@ -5671,7 +5671,7 @@ export const integrations: Integration[] = [
       "Heroes",
       "Agence Cinquante5"
     ],
-    "icon": "/lovable-uploads/pms-catalog-heroespms.webp",
+    "icon": "/images/integrations/pms-catalog-heroespms.webp",
     "categories": [
       "PMS",
       "Europe",
@@ -5684,7 +5684,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Hey Tia"
     ],
-    "icon": "/lovable-uploads/pms-catalog-heytia.svg",
+    "icon": "/images/integrations/pms-catalog-heytia.svg",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -5694,7 +5694,7 @@ export const integrations: Integration[] = [
   {
     "id": "hostalio",
     "name": "Hostalio",
-    "icon": "/lovable-uploads/pms-catalog-hostalio.webp",
+    "icon": "/images/integrations/pms-catalog-hostalio.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5706,7 +5706,7 @@ export const integrations: Integration[] = [
     "aliases": [
       "Kiss Industries"
     ],
-    "icon": "/lovable-uploads/pms-catalog-hostemi.svg",
+    "icon": "/images/integrations/pms-catalog-hostemi.svg",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -5716,7 +5716,7 @@ export const integrations: Integration[] = [
   {
     "id": "hosteo",
     "name": "Hosteo",
-    "icon": "/lovable-uploads/pms-catalog-hosteo.svg",
+    "icon": "/images/integrations/pms-catalog-hosteo.svg",
     "categories": [
       "PMS",
       "Africa"
@@ -5725,7 +5725,7 @@ export const integrations: Integration[] = [
   {
     "id": "hostflowlab",
     "name": "Hostflowlab",
-    "icon": "/lovable-uploads/pms-catalog-hostflowlab.webp",
+    "icon": "/images/integrations/pms-catalog-hostflowlab.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -5735,7 +5735,7 @@ export const integrations: Integration[] = [
     "id": "hostieboard",
     "name": "HostieBoard",
     "aliases": ["Hostie"],
-    "icon": "/lovable-uploads/pms-catalog-hostieboard.svg",
+    "icon": "/images/integrations/pms-catalog-hostieboard.svg",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -5745,7 +5745,7 @@ export const integrations: Integration[] = [
   {
     "id": "hostlio-pro",
     "name": "Hostlio Pro",
-    "icon": "/lovable-uploads/pms-catalog-hostlio-pro.webp",
+    "icon": "/images/integrations/pms-catalog-hostlio-pro.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -5770,7 +5770,7 @@ export const integrations: Integration[] = [
   {
     "id": "hotelsystem",
     "name": "Hotelsystem",
-    "icon": "/lovable-uploads/pms-catalog-hotelsystem.webp",
+    "icon": "/images/integrations/pms-catalog-hotelsystem.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5779,7 +5779,7 @@ export const integrations: Integration[] = [
   {
     "id": "hotpilot",
     "name": "Hotpilot",
-    "icon": "/lovable-uploads/pms-catalog-hotpilot.webp",
+    "icon": "/images/integrations/pms-catalog-hotpilot.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5788,7 +5788,7 @@ export const integrations: Integration[] = [
   {
     "id": "igumbi",
     "name": "Igumbi",
-    "icon": "/lovable-uploads/pms-catalog-igumbi.webp",
+    "icon": "/images/integrations/pms-catalog-igumbi.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5797,7 +5797,7 @@ export const integrations: Integration[] = [
   {
     "id": "imperahost",
     "name": "Imperahost",
-    "icon": "/lovable-uploads/pms-catalog-imperahost.webp",
+    "icon": "/images/integrations/pms-catalog-imperahost.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5806,7 +5806,7 @@ export const integrations: Integration[] = [
   {
     "id": "innexia-opm",
     "name": "Innexia OPM",
-    "icon": "/lovable-uploads/pms-catalog-innexia-opm.webp",
+    "icon": "/images/integrations/pms-catalog-innexia-opm.webp",
     "categories": [
       "PMS"
     ]
@@ -5814,7 +5814,7 @@ export const integrations: Integration[] = [
   {
     "id": "innflowbr",
     "name": "Innflowbr",
-    "icon": "/lovable-uploads/pms-catalog-innflowbr.webp",
+    "icon": "/images/integrations/pms-catalog-innflowbr.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -5823,7 +5823,7 @@ export const integrations: Integration[] = [
   {
     "id": "innsyst-presidium-services",
     "name": "InnSyst (Presidium Services)",
-    "icon": "/lovable-uploads/pms-catalog-innsyst-presidium-services.webp",
+    "icon": "/images/integrations/pms-catalog-innsyst-presidium-services.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -5833,7 +5833,7 @@ export const integrations: Integration[] = [
     "id": "keyhotel",
     "name": "KeyHotel PMS",
     "aliases": ["KeyHotel", "Query Soft", "QuerySoft"],
-    "icon": "/lovable-uploads/pms-catalog-keyhotel.webp",
+    "icon": "/images/integrations/pms-catalog-keyhotel.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -5842,7 +5842,7 @@ export const integrations: Integration[] = [
   {
     "id": "keylo",
     "name": "Keylo",
-    "icon": "/lovable-uploads/pms-catalog-keylo.webp",
+    "icon": "/images/integrations/pms-catalog-keylo.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -5852,7 +5852,7 @@ export const integrations: Integration[] = [
   {
     "id": "kimisuite",
     "name": "KIMISUITE",
-    "icon": "/lovable-uploads/pms-catalog-kimisuite.webp",
+    "icon": "/images/integrations/pms-catalog-kimisuite.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5861,7 +5861,7 @@ export const integrations: Integration[] = [
   {
     "id": "kimchee-pms",
     "name": "Kimchee PMS",
-    "icon": "/lovable-uploads/pms-catalog-kimchee-pms.webp",
+    "icon": "/images/integrations/pms-catalog-kimchee-pms.webp",
     "categories": [
       "PMS",
       "Asia Pacific"
@@ -5870,7 +5870,7 @@ export const integrations: Integration[] = [
   {
     "id": "koopsdesk",
     "name": "KoopsDesk",
-    "icon": "/lovable-uploads/pms-catalog-koopsdesk.webp",
+    "icon": "/images/integrations/pms-catalog-koopsdesk.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -5879,7 +5879,7 @@ export const integrations: Integration[] = [
   {
     "id": "kunjey",
     "name": "Kunjey",
-    "icon": "/lovable-uploads/pms-catalog-kunjey.webp",
+    "icon": "/images/integrations/pms-catalog-kunjey.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -5888,7 +5888,7 @@ export const integrations: Integration[] = [
   {
     "id": "lodgepedia",
     "name": "Lodgepedia",
-    "icon": "/lovable-uploads/pms-catalog-lodgepedia.webp",
+    "icon": "/images/integrations/pms-catalog-lodgepedia.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -5897,7 +5897,7 @@ export const integrations: Integration[] = [
   {
     "id": "lyra",
     "name": "Lyra",
-    "icon": "/lovable-uploads/pms-catalog-lyra.webp",
+    "icon": "/images/integrations/pms-catalog-lyra.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5906,7 +5906,7 @@ export const integrations: Integration[] = [
   {
     "id": "magisolution-magotel",
     "name": "MagiSolution / MAGOTEL",
-    "icon": "/lovable-uploads/pms-catalog-magisolution-magotel.webp",
+    "icon": "/images/integrations/pms-catalog-magisolution-magotel.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -5915,7 +5915,7 @@ export const integrations: Integration[] = [
   {
     "id": "mer-yaz-l-m-hoteluter",
     "name": "Mer Yazılım / Hoteluter",
-    "icon": "/lovable-uploads/pms-catalog-mer-yaz-l-m-hoteluter.webp",
+    "icon": "/images/integrations/pms-catalog-mer-yaz-l-m-hoteluter.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -5924,7 +5924,7 @@ export const integrations: Integration[] = [
   {
     "id": "merrsaah",
     "name": "Merrsaah",
-    "icon": "/lovable-uploads/pms-catalog-merrsaah.webp",
+    "icon": "/images/integrations/pms-catalog-merrsaah.webp",
     "categories": [
       "PMS",
       "Africa"
@@ -5933,7 +5933,7 @@ export const integrations: Integration[] = [
   {
     "id": "minical",
     "name": "miniCal",
-    "icon": "/lovable-uploads/pms-catalog-minical.webp",
+    "icon": "/images/integrations/pms-catalog-minical.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -5942,7 +5942,7 @@ export const integrations: Integration[] = [
   {
     "id": "mintc-stay",
     "name": "MintC Stay",
-    "icon": "/lovable-uploads/pms-catalog-mintc-stay.webp",
+    "icon": "/images/integrations/pms-catalog-mintc-stay.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -5951,7 +5951,7 @@ export const integrations: Integration[] = [
   {
     "id": "moobi-hotel",
     "name": "Moobi Hotel",
-    "icon": "/lovable-uploads/pms-catalog-moobi-hotel.webp",
+    "icon": "/images/integrations/pms-catalog-moobi-hotel.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -5960,7 +5960,7 @@ export const integrations: Integration[] = [
   {
     "id": "moya-sync-pms",
     "name": "MOYA SYNC PMS",
-    "icon": "/lovable-uploads/pms-catalog-moya-sync-pms.webp",
+    "icon": "/images/integrations/pms-catalog-moya-sync-pms.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -5969,7 +5969,7 @@ export const integrations: Integration[] = [
   {
     "id": "multistay",
     "name": "MultiStay",
-    "icon": "/lovable-uploads/pms-catalog-multistay.webp",
+    "icon": "/images/integrations/pms-catalog-multistay.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -5978,7 +5978,7 @@ export const integrations: Integration[] = [
   {
     "id": "mybooking",
     "name": "Mybooking",
-    "icon": "/lovable-uploads/pms-catalog-mybooking.webp",
+    "icon": "/images/integrations/pms-catalog-mybooking.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -5987,7 +5987,7 @@ export const integrations: Integration[] = [
   {
     "id": "naya-people",
     "name": "Naya People",
-    "icon": "/lovable-uploads/pms-catalog-naya-people.webp",
+    "icon": "/images/integrations/pms-catalog-naya-people.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -5996,7 +5996,7 @@ export const integrations: Integration[] = [
   {
     "id": "neosuite",
     "name": "Neosuite",
-    "icon": "/lovable-uploads/pms-catalog-neosuite.webp",
+    "icon": "/images/integrations/pms-catalog-neosuite.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -6009,7 +6009,7 @@ export const integrations: Integration[] = [
       "Nestor",
       "Manaphon Logistics"
     ],
-    "icon": "/lovable-uploads/pms-catalog-nestor.svg",
+    "icon": "/images/integrations/pms-catalog-nestor.svg",
     "categories": [
       "PMS",
       "Asia"
@@ -6018,7 +6018,7 @@ export const integrations: Integration[] = [
   {
     "id": "newbyte",
     "name": "Newbyte",
-    "icon": "/lovable-uploads/pms-catalog-newbyte.webp",
+    "icon": "/images/integrations/pms-catalog-newbyte.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -6032,7 +6032,7 @@ export const integrations: Integration[] = [
       "nodegroupe",
       "Daryma Partners"
     ],
-    "icon": "/lovable-uploads/pms-catalog-node.svg",
+    "icon": "/images/integrations/pms-catalog-node.svg",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -6043,7 +6043,7 @@ export const integrations: Integration[] = [
   {
     "id": "nuru",
     "name": "Nuru",
-    "icon": "/lovable-uploads/pms-catalog-nuru.webp",
+    "icon": "/images/integrations/pms-catalog-nuru.webp",
     "categories": [
       "PMS",
       "Australia"
@@ -6052,7 +6052,7 @@ export const integrations: Integration[] = [
   {
     "id": "odabed",
     "name": "Odabed",
-    "icon": "/lovable-uploads/pms-catalog-odabed.webp",
+    "icon": "/images/integrations/pms-catalog-odabed.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -6061,7 +6061,7 @@ export const integrations: Integration[] = [
   {
     "id": "okmystay",
     "name": "OKmystay",
-    "icon": "/lovable-uploads/pms-catalog-okmystay.webp",
+    "icon": "/images/integrations/pms-catalog-okmystay.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -6070,7 +6070,7 @@ export const integrations: Integration[] = [
   {
     "id": "otizi",
     "name": "Otizi",
-    "icon": "/lovable-uploads/pms-catalog-otizi.webp",
+    "icon": "/images/integrations/pms-catalog-otizi.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -6079,7 +6079,7 @@ export const integrations: Integration[] = [
   {
     "id": "packxgen-simplestay-room",
     "name": "PackXGen / SimpleStay Room+",
-    "icon": "/lovable-uploads/pms-catalog-packxgen-simplestay-room.webp",
+    "icon": "/images/integrations/pms-catalog-packxgen-simplestay-room.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -6097,7 +6097,7 @@ export const integrations: Integration[] = [
     "id": "pina",
     "name": "Pina",
     "aliases": ["Pina PMS", "pinapina"],
-    "icon": "/lovable-uploads/pms-catalog-pina.webp",
+    "icon": "/images/integrations/pms-catalog-pina.webp",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -6111,7 +6111,7 @@ export const integrations: Integration[] = [
       "ProPool",
       "Teknikoz"
     ],
-    "icon": "/lovable-uploads/pms-catalog-propool.svg",
+    "icon": "/images/integrations/pms-catalog-propool.svg",
     "categories": [
       "PMS",
       "Vacation Rentals",
@@ -6121,7 +6121,7 @@ export const integrations: Integration[] = [
   {
     "id": "quarto-studio",
     "name": "Quarto Studio",
-    "icon": "/lovable-uploads/pms-catalog-quarto-studio.webp",
+    "icon": "/images/integrations/pms-catalog-quarto-studio.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -6130,7 +6130,7 @@ export const integrations: Integration[] = [
   {
     "id": "quller",
     "name": "Quller",
-    "icon": "/lovable-uploads/pms-catalog-quller.webp",
+    "icon": "/images/integrations/pms-catalog-quller.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -6139,7 +6139,7 @@ export const integrations: Integration[] = [
   {
     "id": "qvision-roomzy-pms",
     "name": "QVision / Roomzy PMS",
-    "icon": "/lovable-uploads/pms-catalog-qvision-roomzy-pms.webp",
+    "icon": "/images/integrations/pms-catalog-qvision-roomzy-pms.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -6148,7 +6148,7 @@ export const integrations: Integration[] = [
   {
     "id": "recama",
     "name": "Recama",
-    "icon": "/lovable-uploads/pms-catalog-recama.webp",
+    "icon": "/images/integrations/pms-catalog-recama.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -6157,7 +6157,7 @@ export const integrations: Integration[] = [
   {
     "id": "rently",
     "name": "Rently",
-    "icon": "/lovable-uploads/pms-catalog-rently.webp",
+    "icon": "/images/integrations/pms-catalog-rently.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -6166,7 +6166,7 @@ export const integrations: Integration[] = [
   {
     "id": "revchill",
     "name": "RevChill",
-    "icon": "/lovable-uploads/pms-catalog-revchill.webp",
+    "icon": "/images/integrations/pms-catalog-revchill.webp",
     "categories": [
       "PMS",
       "IBE",
@@ -6184,7 +6184,7 @@ export const integrations: Integration[] = [
   {
     "id": "rmos",
     "name": "RMOS",
-    "icon": "/lovable-uploads/pms-catalog-rmos.webp",
+    "icon": "/images/integrations/pms-catalog-rmos.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -6193,7 +6193,7 @@ export const integrations: Integration[] = [
   {
     "id": "roomconnect",
     "name": "Roomconnect",
-    "icon": "/lovable-uploads/pms-catalog-roomconnect.webp",
+    "icon": "/images/integrations/pms-catalog-roomconnect.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -6202,7 +6202,7 @@ export const integrations: Integration[] = [
   {
     "id": "roompanda",
     "name": "Roompanda",
-    "icon": "/lovable-uploads/pms-catalog-roompanda.svg",
+    "icon": "/images/integrations/pms-catalog-roompanda.svg",
     "categories": [
       "IBE"
     ]
@@ -6210,7 +6210,7 @@ export const integrations: Integration[] = [
   {
     "id": "roomrise",
     "name": "Roomrise",
-    "icon": "/lovable-uploads/pms-catalog-roomrise.png",
+    "icon": "/images/integrations/pms-catalog-roomrise.png",
     "categories": [
       "PMS",
       "Asia"
@@ -6219,7 +6219,7 @@ export const integrations: Integration[] = [
   {
     "id": "roomspilot",
     "name": "RoomsPilot",
-    "icon": "/lovable-uploads/pms-catalog-roomspilot.webp",
+    "icon": "/images/integrations/pms-catalog-roomspilot.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -6228,7 +6228,7 @@ export const integrations: Integration[] = [
   {
     "id": "rotamundos-r2-os",
     "name": "Rotamundos / R2-OS",
-    "icon": "/lovable-uploads/pms-catalog-rotamundos-r2-os.webp",
+    "icon": "/images/integrations/pms-catalog-rotamundos-r2-os.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -6237,7 +6237,7 @@ export const integrations: Integration[] = [
   {
     "id": "runset-pms",
     "name": "Runset PMS",
-    "icon": "/lovable-uploads/pms-catalog-runset-pms.webp",
+    "icon": "/images/integrations/pms-catalog-runset-pms.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -6246,7 +6246,7 @@ export const integrations: Integration[] = [
   {
     "id": "saam-pms",
     "name": "Saam PMS",
-    "icon": "/lovable-uploads/pms-catalog-saam-pms.webp",
+    "icon": "/images/integrations/pms-catalog-saam-pms.webp",
     "categories": [
       "PMS",
       "Africa"
@@ -6263,7 +6263,7 @@ export const integrations: Integration[] = [
   {
     "id": "skl",
     "name": "SKL",
-    "icon": "/lovable-uploads/pms-catalog-skl.webp",
+    "icon": "/images/integrations/pms-catalog-skl.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -6272,7 +6272,7 @@ export const integrations: Integration[] = [
   {
     "id": "smartsuite",
     "name": "SmartSuite",
-    "icon": "/lovable-uploads/pms-catalog-smartsuite.webp",
+    "icon": "/images/integrations/pms-catalog-smartsuite.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -6285,7 +6285,7 @@ export const integrations: Integration[] = [
       "Soraso",
       "Smart Finder"
     ],
-    "icon": "/lovable-uploads/pms-catalog-soraso.webp",
+    "icon": "/images/integrations/pms-catalog-soraso.webp",
     "categories": [
       "PMS",
       "IBE",
@@ -6295,7 +6295,7 @@ export const integrations: Integration[] = [
   {
     "id": "stayax",
     "name": "Stayax",
-    "icon": "/lovable-uploads/pms-catalog-stayax.webp",
+    "icon": "/images/integrations/pms-catalog-stayax.webp",
     "categories": [
       "PMS",
       "Middle East"
@@ -6304,7 +6304,7 @@ export const integrations: Integration[] = [
   {
     "id": "staycore",
     "name": "Staycore",
-    "icon": "/lovable-uploads/pms-catalog-staycore.webp",
+    "icon": "/images/integrations/pms-catalog-staycore.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -6313,7 +6313,7 @@ export const integrations: Integration[] = [
   {
     "id": "stayreo",
     "name": "Stayreo",
-    "icon": "/lovable-uploads/pms-catalog-stayreo.webp",
+    "icon": "/images/integrations/pms-catalog-stayreo.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -6322,7 +6322,7 @@ export const integrations: Integration[] = [
   {
     "id": "staytric",
     "name": "Staytric",
-    "icon": "/lovable-uploads/pms-catalog-staytric.webp",
+    "icon": "/images/integrations/pms-catalog-staytric.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -6331,7 +6331,7 @@ export const integrations: Integration[] = [
   {
     "id": "tribii",
     "name": "Tribii",
-    "icon": "/lovable-uploads/pms-catalog-tribii.webp",
+    "icon": "/images/integrations/pms-catalog-tribii.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -6340,7 +6340,7 @@ export const integrations: Integration[] = [
   {
     "id": "unihotel360",
     "name": "UniHotel360",
-    "icon": "/lovable-uploads/pms-catalog-unihotel360.webp",
+    "icon": "/images/integrations/pms-catalog-unihotel360.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -6357,7 +6357,7 @@ export const integrations: Integration[] = [
   {
     "id": "vacant",
     "name": "Vacant",
-    "icon": "/lovable-uploads/pms-catalog-vacant.webp",
+    "icon": "/images/integrations/pms-catalog-vacant.webp",
     "categories": [
       "PMS",
       "Americas"
@@ -6366,7 +6366,7 @@ export const integrations: Integration[] = [
   {
     "id": "vectorguest",
     "name": "VectorGuest",
-    "icon": "/lovable-uploads/pms-catalog-vectorguest.webp",
+    "icon": "/images/integrations/pms-catalog-vectorguest.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -6375,7 +6375,7 @@ export const integrations: Integration[] = [
   {
     "id": "vive",
     "name": "Vive",
-    "icon": "/lovable-uploads/pms-catalog-vive.webp",
+    "icon": "/images/integrations/pms-catalog-vive.webp",
     "categories": [
       "PMS",
       "Latin America"
@@ -6384,7 +6384,7 @@ export const integrations: Integration[] = [
   {
     "id": "voyando",
     "name": "Voyando",
-    "icon": "/lovable-uploads/pms-catalog-voyando.webp",
+    "icon": "/images/integrations/pms-catalog-voyando.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -6393,7 +6393,7 @@ export const integrations: Integration[] = [
   {
     "id": "wacheckin",
     "name": "WACheckin",
-    "icon": "/lovable-uploads/pms-catalog-wacheckin.webp",
+    "icon": "/images/integrations/pms-catalog-wacheckin.webp",
     "categories": [
       "PMS",
       "Europe"
@@ -6402,7 +6402,7 @@ export const integrations: Integration[] = [
   {
     "id": "welasync",
     "name": "Welasync",
-    "icon": "/lovable-uploads/pms-catalog-welasync.webp",
+    "icon": "/images/integrations/pms-catalog-welasync.webp",
     "categories": [
       "PMS",
       "Asia"
@@ -6411,7 +6411,7 @@ export const integrations: Integration[] = [
   {
     "id": "wowstay",
     "name": "WowStay",
-    "icon": "/lovable-uploads/pms-catalog-wowstay.webp",
+    "icon": "/images/integrations/pms-catalog-wowstay.webp",
     "categories": [
       "PMS",
       "Asia"

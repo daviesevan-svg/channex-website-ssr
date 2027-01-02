@@ -63,7 +63,7 @@ const Footer = () => {
           <div className="md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-x-6 xl:block">
             <Link to="/" className="inline-flex items-center gap-2.5 justify-self-start">
               <img
-                src="/lovable-uploads/channex-logo-mark.webp"
+                src="/images/brand/channex-logo-mark.webp"
                 alt="Channex logo"
                 width={32}
                 height={32}

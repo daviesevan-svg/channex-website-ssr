@@ -21,7 +21,7 @@
     <main class="flex h-full">
       <section class="flex w-[590px] flex-none flex-col justify-between py-[64px] pl-[64px] pr-[44px]">
         <div class="flex items-center gap-[14px]">
-          <img src="/lovable-uploads/channex-logo-mark.webp" alt="" width="52" height="52" class="rounded-[7px]" />
+          <img src="/images/brand/channex-logo-mark.webp" alt="" width="52" height="52" class="rounded-[7px]" />
           <span class="font-display text-[40px] font-semibold tracking-tight">Channex</span>
         </div>
         <div>
@@ -61,7 +61,7 @@
         row("h-[90px] text-[25px] font-semibold", "Your PMS", (n) =>
           `<div class="${n.active ? "bg-primary text-white" : ""}">$${n.rate}</div>`),
         row("pipe h-[84px] bg-ink font-semibold text-white",
-          `<img src="/lovable-uploads/channex-logo-mark.webp" alt="" width="28" height="28" class="rounded-[4px]" />Channex`, (n) =>
+          `<img src="/images/brand/channex-logo-mark.webp" alt="" width="28" height="28" class="rounded-[4px]" />Channex`, (n) =>
           `<div>${n.active ? arrow : `<span class="h-full w-[2px] bg-white/15"></span>`}</div>`),
         ...channels.map((channel, i) =>
           row(`h-[86px] ${i < channels.length - 1 ? "rule" : ""}`, `<span class="font-medium">${channel}</span>`, (n) =>

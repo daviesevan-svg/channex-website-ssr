@@ -82,7 +82,7 @@ function emitOtaXlsx() {
 // NOTE: integration logos used to be hotlinked from raw.githubusercontent.com
 // and pruned from the build here to save upload size. That made the site depend
 // on an external repo staying public (and GitHub raw isn't a CDN), so the logos
-// are now self-hosted from public/lovable-uploads — 6.7 MB, edge-cached by
+// are now self-hosted from public/images/integrations, edge-cached by
 // Cloudflare. Nothing to prune any more.
 
 export default defineConfig({

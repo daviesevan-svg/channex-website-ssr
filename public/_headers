@@ -15,9 +15,6 @@
 # can't be immutable. A day in the browser, then served stale for a week while
 # the refresh happens in the background — a replaced logo appears within a day
 # without making every repeat visit pay for a revalidation round trip.
-/lovable-uploads/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
 /images/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 

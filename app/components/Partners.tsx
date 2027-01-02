@@ -6,16 +6,16 @@ import { OTA_CHANNEL_COUNT } from "@/data/counts";
 // here would ship all of it to the browser (see app/data/counts.ts).
 const partners = [
   { name: "Booking.com", slug: "booking-com", logo: "/images/integrations/ota-booking-com.webp" },
-  { name: "Airbnb", slug: "airbnb", logo: "/lovable-uploads/airbnb-logo.webp" },
+  { name: "Airbnb", slug: "airbnb", logo: "/images/integrations/airbnb-logo.webp" },
   { name: "Expedia", slug: "expedia", logo: "/images/integrations/ota-expedia.webp" },
   { name: "Agoda", slug: "agoda", logo: "/images/integrations/ota-agoda.webp" },
-  { name: "HRS", slug: "hrs", logo: "/lovable-uploads/hrs-logo.webp" },
-  { name: "Google Hotels", slug: "google-hotels-and-vacation-rentals", logo: "/lovable-uploads/google-hotels-logo.png" },
+  { name: "HRS", slug: "hrs", logo: "/images/integrations/hrs-logo.webp" },
+  { name: "Google Hotels", slug: "google-hotels-and-vacation-rentals", logo: "/images/integrations/google-hotels-logo.png" },
   { name: "Trip.com", slug: "trip-com", logo: "/images/integrations/ota-trip-com.webp" },
-  { name: "Hostelworld", slug: "hostelworld", logo: "/lovable-uploads/hostelworld-logo.png" },
-  { name: "Hotelbeds", slug: "hotelbeds", logo: "/lovable-uploads/hotelbeds-logo.webp" },
-  { name: "Traveloka", slug: "traveloka", logo: "/lovable-uploads/traveloka-logo.webp" },
-  { name: "Hipcamp", slug: "hipcamp", logo: "/lovable-uploads/hipcamp-logo.webp" },
+  { name: "Hostelworld", slug: "hostelworld", logo: "/images/integrations/hostelworld-logo.png" },
+  { name: "Hotelbeds", slug: "hotelbeds", logo: "/images/integrations/hotelbeds-logo.webp" },
+  { name: "Traveloka", slug: "traveloka", logo: "/images/integrations/traveloka-logo.webp" },
+  { name: "Hipcamp", slug: "hipcamp", logo: "/images/integrations/hipcamp-logo.webp" },
 ];
 
 const Partners = () => {
