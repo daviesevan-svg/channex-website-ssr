@@ -53,9 +53,10 @@ const WhiteLabel = () => (
 
     <figure className="min-w-0 lg:col-span-7">
       <div className="hidden grid-cols-[minmax(0,5fr)_minmax(0,7fr)] text-sm font-semibold sm:grid" aria-hidden="true">
-        <p className="border-x-2 border-t-2 border-foreground px-4 py-3">What your users do in your PMS</p>
+        <p className="border-l-2 border-t-2 border-foreground px-4 py-3">What your users do in your PMS</p>
         <p className="bg-ink px-4 py-3 text-white">What your PMS calls in Channex</p>
       </div>
+      <p className="mb-3 text-sm font-semibold sm:hidden">What your users do in your PMS, and the Channex API calls behind each step</p>
       <ol className="border-2 border-foreground sm:border-0">
         {setupSteps.map(({ screen, calls }, i) => (
           <li key={screen} className={`grid sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] ${i === setupSteps.length - 1 ? "sm:[&>p]:border-b-2" : ""}`}>
