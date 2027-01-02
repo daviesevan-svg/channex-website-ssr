@@ -1,7 +1,6 @@
 import type { BlogPost, BlogCategory } from "@/types/blog";
-// Relative imports: vite.config.ts loads this file, where "@/" does not resolve.
-import { OTA_CHANNEL_COUNT } from "./counts";
-import { AI_BUILD_DESCRIPTION, CHANNEL_API_URL, INTEGRATION_GUIDE_PATH } from "./integration-copy";
+import { OTA_CHANNEL_COUNT } from "@/data/counts";
+import { AI_BUILD_DESCRIPTION, CHANNEL_API_URL, INTEGRATION_GUIDE_PATH } from "@/data/integration-copy";
 import {
   DUPLICATE_CHANNEL_FEE,
   HOTEL_BASE_RATE,
@@ -11,7 +10,7 @@ import {
   VR_BASE_RATE,
   VR_TIERS,
   type VolumeTier,
-} from "./pricing";
+} from "@/data/pricing";
 
 // Helpers for the STAAH SU comparison post. The blog template leaves article
 // bodies unstyled, so this post carries its own typography.
@@ -29,8 +28,7 @@ const comparisonRows: [string, string, string][] = [
   ["Channels", "2,000+ advertised, including OTAs, wholesalers, GDS and metasearch", `${OTA_CHANNEL_COUNT} booking channels`],
   ["Pricing", "Per property or unit. Rates on request", `$${PLATFORM_FEE}/month plus $${HOTEL_BASE_RATE} per hotel or $${usd(VR_BASE_RATE)} per vacation rental unit. Published rates`],
   ["Built for", "PMS, CRS and vacation rental platforms", "PMS and booking engine companies, and in-house hotel software"],
-  ["API", "REST, with push or pull for reservations", "REST and JSON, with webhooks or polling for reservations"],
-  ["White-label", "Built into your PMS. Mapping by API or iframe", "Built into your PMS. Mapping by API or iframe"],
+  ["Getting started", "Sandbox access after a kick-off call with their support team", "Free sandbox you sign up for yourself"],
 ];
 
 
@@ -1458,7 +1456,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: `How STAAH SU and Channex compare for PMS providers: channels, pricing, contract terms, API integration and white-label. Channex connects to ${OTA_CHANNEL_COUNT} booking channels and publishes its prices.`,
     content: `
       <div class="${comparisonBodyClass}">
-      <p class="text-sm text-muted-foreground"><em>Updated January 2027. Details about Su come from its public website and API docs.</em></p>
+      <p class="text-sm text-muted-foreground"><em>Details about Su come from its public website and API docs.</em></p>
 
       <p>Look, STAAH has been around longer than us. They started in 2008, we started in 2020. Su, their channel manager for PMS companies, also advertises a lot more channels than we have.</p>
 
@@ -1477,8 +1475,7 @@ export const blogPosts: BlogPost[] = [
       <h2>The stuff people actually ask about</h2>
 
       <h3>Which channels do you have?</h3>
-      <p>${OTA_CHANNEL_COUNT} booking channels. That includes Booking.com, Expedia, Airbnb, Vrbo, Agoda, Trip.com, Google, Hotelbeds and Hostelworld, plus regional ones like Despegar, Traveloka, MakeMyTrip and Check24. The full list is on our <a href="/integrations">integrations page</a>.</p>
-      <p>Su advertises 2,000+ channels, including OTAs, wholesalers, GDS and metasearch. If your customers depend on channels we don't have, Su may well be the better fit. Check both lists against what your customers actually sell on.</p>
+      <p>${OTA_CHANNEL_COUNT} booking channels. That includes Booking.com, Expedia, Airbnb, Vrbo, Agoda, Trip.com, Google, Hotelbeds and Hostelworld, plus regional ones like Despegar, Traveloka, MakeMyTrip and Check24. Check the full list on our <a href="/integrations">integrations page</a> against what your customers sell on.</p>
 
       <h3>How does pricing work?</h3>
       <p>We publish ours. You pay a monthly platform fee plus a fee for each property with at least one active channel:</p>
@@ -1490,12 +1487,12 @@ export const blogPosts: BlogPost[] = [
       <p>Volume discounts kick in automatically. Hotels drop to ${tierList(HOTEL_TIERS, "hotels")}. Vacation rentals drop to ${tierList(VR_TIERS, "units")}.</p>
       <p>A few things cost extra:</p>
       <ul>
-        <li><strong>Chat &amp; Reviews:</strong> an optional add-on at $${HOTEL_BASE_RATE} per hotel or $${usd(VR_BASE_RATE)} per vacation rental unit a month.</li>
+        <li><strong>Messages &amp; Reviews:</strong> an optional add-on at $${HOTEL_BASE_RATE} per hotel or $${usd(VR_BASE_RATE)} per vacation rental unit a month.</li>
         <li><strong>Large properties:</strong> each hotel includes 20 room types and 200 rate plans. Each vacation rental includes 10 rate plans per room type. You only pay overage on what's above those limits.</li>
         <li><strong>Duplicate connections:</strong> $${DUPLICATE_CHANNEL_FEE} a month for each extra connection from one property to the same OTA.</li>
         <li><strong>Stripe tokenisation:</strong> $${usd(STRIPE_TOKENISATION_FEE)} per transaction, only if you use it.</li>
       </ul>
-      <p>There's no setup fee, no minimum number of properties and no commission on bookings. Prices exclude VAT. The <a href="/pricing">pricing page</a> has the full details and the <a href="/pricing-calculator">calculator</a> estimates your monthly bill before usage fees.</p>
+      <p>There's no setup fee, no minimum number of properties and no commission on bookings. Prices exclude VAT. The <a href="/pricing">pricing page</a> has the full details and a calculator to estimate your monthly bill before usage fees.</p>
       <p>One honest caveat: the platform fee is flat, so if you're connecting a single hotel, buying a channel manager directly will cost you less.</p>
       <p>Su describes its pricing as a flat fee per property or per unit, with a minimum and maximum monthly fee per hotel. You get the actual numbers by talking to their team.</p>
 
@@ -1505,23 +1502,22 @@ export const blogPosts: BlogPost[] = [
 
       <h3>How does white-label work?</h3>
       <p>It's API-first. You build your own channel management screens inside your PMS with our <a href="${CHANNEL_API_URL}">Channel API</a>, including channel setup and mapping. Your users work in your interface and never need to see a Channex screen. They still authorize the connection on the OTA's side.</p>
-      <p>Rather not build mapping yourself? You can <a href="https://docs.channex.io/api-v.1-documentation/channel-iframe">embed our mapping screen</a> in your PMS. Su offers the same two routes, mapping APIs or an iframe.</p>
+      <p>Rather not build mapping yourself? You can <a href="https://docs.channex.io/api-v.1-documentation/channel-iframe">embed our mapping screen</a> in your PMS.</p>
 
       <h3>Do you sell directly to hotels?</h3>
       <p>No. We sell to the people who build the software: PMS and booking engine companies, and hotel groups building their own system. Our agreement says we won't use your data to contact or market to your clients or their guests, even after you leave. You keep the customer relationship.</p>
 
       <h3>How long does integration take?</h3>
       <p>We have a REST API with JSON and webhooks. ${AI_BUILD_DESCRIPTION}</p>
-      <p>So I won't promise you a go-live date. It depends on your PMS, how much you build and how quickly your properties authorize their OTA accounts. Certification ends with a live screen-sharing review, where you show the flows working in your own PMS. Our <a href="/connect-first-property">first property guide</a> walks through each step.</p>
-      <p>For comparison, Su's docs say a full integration typically takes 4–6 weeks. That's their figure for the whole job, so don't hold it up against our build time.</p>
+      <p>So I won't promise you a go-live date. It depends on your PMS, how much you build and how quickly your properties authorize their OTA accounts. Certification ends with a live screen-sharing review, where you show the flows working in your own PMS. Our <a href="${INTEGRATION_GUIDE_PATH}">integration guide</a> walks through it.</p>
 
       <h3>Is it just channel management?</h3>
       <p>Mostly, yes. We're not a PMS and we don't make a revenue management tool. There are a couple of add-ons if you need them:</p>
       <ul>
-        <li><strong>Chat &amp; Reviews</strong> – guest <a href="https://docs.channex.io/api-v.1-documentation/messages-collection">messages</a> and <a href="https://docs.channex.io/api-v.1-documentation/reviews-collection">reviews</a> from Booking.com, Expedia and Airbnb through one API. The docs call it Messages &amp; Reviews.</li>
+        <li><strong>Messages &amp; Reviews</strong> – guest <a href="https://docs.channex.io/api-v.1-documentation/messages-collection">messages</a> and <a href="https://docs.channex.io/api-v.1-documentation/reviews-collection">reviews</a> from Booking.com, Expedia and Airbnb through one API.</li>
         <li><strong>Stripe tokenisation</strong> – we pass a booking's card details to your <a href="https://docs.channex.io/api-v.1-documentation/stripe-tokenization-app">Stripe account</a>, and give your system a token.</li>
       </ul>
-      <p>You switch them on per property through the API. Su has a broader bundle, with its own booking engine, GDS and payment tokenisation.</p>
+      <p>You switch them on per property through the API.</p>
 
       <h3>What can't you do?</h3>
       <p>We can't create listings on OTAs or update content like photos and amenities yet. That's planned for Booking.com and Airbnb only in 2027, and it's a target, not a guaranteed date. A PMS also generally can't change dates or cancel an OTA reservation through us. And not every channel supports every feature, so check the docs for the ones you need.</p>
@@ -1593,7 +1589,7 @@ export const blogPosts: BlogPost[] = [
       </div>
 
       <div class="${comparisonBodyClass}">
-      <p>Or just email: <a href="mailto:support@channex.io">support@channex.io</a></p>
+      <p>Or just email: <a href="mailto:hello@channex.io">hello@channex.io</a></p>
 
       <h2>Further reading</h2>
       <ul>
@@ -1603,7 +1599,7 @@ export const blogPosts: BlogPost[] = [
         <li><a href="/pricing">Pricing</a></li>
         <li><a href="/policy#terms">Customer Agreement</a></li>
       </ul>
-      <p class="text-sm text-muted-foreground">Su sources: <a href="https://www.su-api.com/">su-api.com</a>, <a href="https://www.su-api.com/private-label-channel-manager/">product page</a>, <a href="https://www.su-api.com/su-apis/">APIs</a>, <a href="https://go.su-api.com/su-pricing">pricing</a> and <a href="https://suissu.gitbook.io/su-api-documentation">API docs</a>. STAAH's founding year is from <a href="https://www.theaccessgroup.com/en-au/about/news/the-access-group-launches-apac-hospitality-division-with-the-acquisition-of-staah/">The Access Group</a>.</p>
+      <p class="text-sm text-muted-foreground">Su sources: <a href="https://www.su-api.com/">su-api.com</a>, <a href="https://www.su-api.com/private-label-channel-manager/">product page</a>, <a href="https://go.su-api.com/su-pricing">pricing</a> and <a href="https://suissu.gitbook.io/su-api-documentation">API docs</a>. STAAH's founding year is from <a href="https://www.theaccessgroup.com/en-au/about/news/the-access-group-launches-apac-hospitality-division-with-the-acquisition-of-staah/">The Access Group</a>.</p>
       </div>
     `,
     author: {
@@ -1612,6 +1608,7 @@ export const blogPosts: BlogPost[] = [
       bio: "CEO and co-founder of Channex."
     },
     publishDate: "2026-01-03",
+    updatedDate: "2027-01-02",
     category: blogCategories[0],
     tags: ["STAAH SU", "Alternative", "PMS", "Channel Manager", "API", "Integration", "Comparison"],
     featuredImage: "/lovable-uploads/staah-channex-comparison-v2.webp",

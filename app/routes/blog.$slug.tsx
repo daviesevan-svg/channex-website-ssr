@@ -42,6 +42,7 @@ export const meta: Route.MetaFunction = ({ loaderData, location }) =>
           description: loaderData.post.metaDescription || loaderData.post.excerpt,
           author: { "@type": "Person", name: loaderData.post.author.name },
           datePublished: new Date(loaderData.post.publishDate).toISOString(),
+          ...(loaderData.post.updatedDate && { dateModified: new Date(loaderData.post.updatedDate).toISOString() }),
           image: loaderData.post.featuredImage,
           mainEntityOfPage: `https://channex.io/blog/${loaderData.post.slug}`,
           publisher: { "@type": "Organization", name: "Channex" },
@@ -116,7 +117,7 @@ const BlogPost = ({ loaderData }: Route.ComponentProps) => {
                 </p>
                 
                 {/* Author and Meta Info */}
-                <div className="flex items-center gap-6 text-sm text-muted-foreground border-b pb-6">
+                <div className={`flex items-center gap-6 text-sm text-muted-foreground border-b pb-6${post.updatedDate ? " flex-wrap gap-y-3" : ""}`}>
                   <div className="flex items-center gap-3">
                     <img 
                       src={post.author.avatar} 
@@ -129,11 +130,16 @@ const BlogPost = ({ loaderData }: Route.ComponentProps) => {
                     </div>
                   </div>
                   
-                  <div className="flex items-center gap-4">
+                  <div className={`flex items-center gap-4${post.updatedDate ? " flex-wrap gap-y-2" : ""}`}>
                     <div className="flex items-center gap-1">
                       <Calendar className="w-4 h-4" />
                       <time dateTime={post.publishDate}>{formatPublishDate(post.publishDate)}</time>
                     </div>
+                    {post.updatedDate && (
+                      <div>
+                        Updated <time dateTime={post.updatedDate}>{formatPublishDate(post.updatedDate)}</time>
+                      </div>
+                    )}
                     <div className="flex items-center gap-1">
                       <Clock className="w-4 h-4" />
                       <span>{post.readTime} min read</span>

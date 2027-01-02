@@ -31,12 +31,7 @@
     "vite.config.ts",
     "react-router.config.ts",
     "app/data/integrations.ts",
-    "app/data/blogPosts.ts",
-    "app/data/counts.ts",
-    "app/data/integration-copy.ts",
-    "app/data/pricing.ts",
     "app/lib/og-image.ts",
-    "app/types/integration.ts",
-    "app/types/blog.ts"
+    "app/types/integration.ts"
   ]
 }
