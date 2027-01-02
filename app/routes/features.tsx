@@ -166,32 +166,32 @@ const Features = () => {
       <Header />
       
       {/* Hero Section - Enhanced */}
-      <section className="pt-32 pb-24 bg-primary text-white">
+      <section className="pt-32 pb-20 bg-primary text-white">
         
         <div className="container mx-auto px-4 lg:px-6 relative z-10">
-          <div className="text-center space-y-8 max-w-4xl mx-auto">
+          <div className="space-y-8 max-w-5xl">
             <div className="eyebrow !text-white">
               <Lightbulb size={16} />
               Complete Feature Overview
             </div>
             
-            <h1 className="text-5xl lg:text-8xl font-semibold text-white leading-none">
+            <h1 className="text-[2.75rem] sm:text-6xl lg:text-8xl tracking-[-0.03em] font-semibold text-white leading-none">
               The Invisible
-              <span className="text-signal"> Advantage</span>
-              <br />for PMS Providers
+              <span className="text-signal"> Advantage</span>{" "}
+               for PMS Providers
             </h1>
             
-            <p className="text-xl text-white/90 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl text-white/90 max-w-2xl leading-relaxed">
               Everything you need to connect your Property Management System to the world's leading booking platforms — while keeping your brand front and center.
             </p>
 
-            <div className="grid grid-cols-2 gap-6 pt-8 max-w-xl mx-auto">
-              <div className="text-center">
-                <div className="text-5xl font-display font-semibold">&lt;100ms</div>
+            <div className="grid grid-cols-2 gap-6 pt-4 max-w-xl">
+              <div className="border-l border-white/30 pl-5">
+                <div className="text-4xl sm:text-5xl font-display font-semibold">&lt;100ms</div>
                 <div className="text-white/90 text-sm mt-1">API response</div>
               </div>
-              <div className="text-center">
-                <div className="text-5xl font-display font-semibold">{OTA_CHANNEL_COUNT}+</div>
+              <div className="border-l border-white/30 pl-5">
+                <div className="text-4xl sm:text-5xl font-display font-semibold">{OTA_CHANNEL_COUNT}+</div>
                 <div className="text-white/90 text-sm mt-1">OTA Partners</div>
               </div>
             </div>

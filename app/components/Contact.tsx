@@ -4,7 +4,7 @@ import ContactForm from "./ContactForm";
 
 const Contact = () => {
   return (
-    <section id="contact" className="border-t border-border bg-secondary/50 py-20 lg:py-28">
+    <section id="contact" className="border-t border-border bg-secondary/50 py-16 lg:py-28">
       <div className="container mx-auto grid gap-12 px-4 lg:grid-cols-12 lg:gap-10 lg:px-6">
         <div className="lg:col-span-6">
           <h2 className="section-title">Ready to get started?</h2>

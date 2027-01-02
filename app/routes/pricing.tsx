@@ -72,7 +72,7 @@ const Pricing = () => {
     <div className="min-h-screen bg-background">
       <Header />
 
-      <div className="pt-24 pb-20">
+      <div className="pt-28 pb-20">
         <div className="container mx-auto px-4 lg:px-6">
           {/* Header */}
           <div className="text-center space-y-6 mb-16">

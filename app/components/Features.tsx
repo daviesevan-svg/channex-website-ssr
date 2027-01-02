@@ -110,7 +110,7 @@ const WhiteLabelDemo = () => {
 const Flow = ({ label, items, back }: { label: string; items: string[]; back?: boolean }) => {
   const Icon = back ? ArrowLeft : ArrowRight;
   return (
-    <div className={`flex items-center gap-4 ${back ? "flex-row-reverse justify-end md:justify-between" : "justify-between"}`}>
+    <div className={`flex items-center gap-4 ${back ? "flex-row-reverse justify-between md:justify-start" : "justify-between md:justify-start"}`}>
       <div className={back ? "md:text-right" : ""}>
         <p className="text-sm text-muted-foreground">{label}</p>
         <ul className={`mt-2 flex flex-wrap gap-2 ${back ? "md:justify-end" : ""}`}>
@@ -121,7 +121,10 @@ const Flow = ({ label, items, back }: { label: string; items: string[]; back?: b
           ))}
         </ul>
       </div>
-      <Icon size={28} aria-hidden="true" className="flex-none rotate-90 text-primary md:rotate-0" />
+      <div aria-hidden="true" className={`flex flex-none items-center text-primary md:min-w-16 md:flex-1 ${back ? "flex-row-reverse" : ""}`}>
+        <span className="hidden h-0.5 flex-1 bg-current md:block" />
+        <Icon size={28} className={`flex-none rotate-90 md:rotate-0 ${back ? "md:-mr-2" : "md:-ml-2"}`} />
+      </div>
     </div>
   );
 };
@@ -148,7 +151,7 @@ const CopyButton = () => {
 const Features = () => {
   return (
     <>
-      <section id="features" className="border-t border-border bg-secondary/50 py-20 lg:py-28">
+      <section id="features" className="border-t border-border bg-secondary/50 py-16 lg:py-28">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
             <h2 className="section-title lg:col-span-6">Everything you need to connect your PMS</h2>
@@ -219,7 +222,7 @@ const Features = () => {
                 <span className="font-mono text-sm text-white/80">staging.channex.io</span>
                 <CopyButton />
               </div>
-              <pre className="overflow-x-auto p-5 font-mono text-sm leading-7 text-white sm:p-6" tabIndex={0} aria-label="List staging properties using curl">
+              <pre className="overflow-x-auto whitespace-pre-wrap break-all p-5 sm:whitespace-pre sm:break-normal font-mono text-sm leading-7 text-white sm:p-6" tabIndex={0} aria-label="List staging properties using curl">
                 <code>
                   <span className="text-white/60">{"# Set CHANNEX_API_KEY to your staging API key.\n# Run in your terminal or server environment.\n"}</span>
                   <span className="text-signal">curl</span>{" --fail-with-body \\\n  "}

@@ -121,22 +121,22 @@ const About = () => {
       <Header />
       
       {/* Hero Section - Enhanced */}
-      <section className="pt-32 pb-24 bg-primary text-white">
+      <section className="pt-32 pb-20 bg-primary text-white">
         
         <div className="container mx-auto px-4 lg:px-6 relative z-10">
-          <div className="text-center space-y-8 max-w-4xl mx-auto">
+          <div className="space-y-8 max-w-5xl">
             <div className="eyebrow !text-white">
               <Lightbulb size={16} />
               Our Story
             </div>
             
-            <h1 className="text-5xl lg:text-8xl font-semibold text-white leading-none">
+            <h1 className="text-[2.75rem] sm:text-6xl lg:text-8xl tracking-[-0.03em] font-semibold text-white leading-none">
               Connecting the
-              <span className="text-signal"> Hospitality</span>
-              <br />Ecosystem
+              <span className="text-signal"> Hospitality</span>{" "}
+               Ecosystem
             </h1>
             
-            <p className="text-xl text-white/90 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl text-white/90 max-w-2xl leading-relaxed">
               We're on a mission to make OTA connectivity seamless for everyone who builds the software a property runs on — commercial PMS vendors and hotel groups building their own — so properties can focus on what they do best: creating great guest experiences.
             </p>
           </div>

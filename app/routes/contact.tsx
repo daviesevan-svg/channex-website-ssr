@@ -78,15 +78,15 @@ const Contact = ({ actionData }: Route.ComponentProps) => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <section className="pt-24 py-20 bg-background">
+      <section className="pt-28 py-20 bg-background">
         <div className="container mx-auto px-4 lg:px-6">
-          <div className="text-center space-y-6 mb-16">
+          <div className="space-y-6 mb-12 max-w-6xl mx-auto">
             <h1 className="text-5xl lg:text-6xl font-semibold text-foreground">
               Ready to
               <span className="text-primary"> Get Started?</span>
             </h1>
             
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl">
               Join hundreds of PMS providers and in-house teams already using Channex to connect their properties worldwide.
             </p>
           </div>

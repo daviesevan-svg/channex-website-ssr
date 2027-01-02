@@ -91,23 +91,23 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
       <Header />
 
       {/* Hero Section */}
-      <section className="pt-24 pb-12 bg-secondary/50 border-b border-border">
+      <section className="pt-28 pb-12 bg-secondary/50 border-b border-border">
         <div className="container mx-auto px-4 lg:px-6">
-          <div className="text-center space-y-6 max-w-4xl mx-auto">
+          <div className="space-y-6 max-w-4xl">
             <h1 className="text-5xl lg:text-6xl font-semibold text-foreground">
               Connect to
               <span className="text-primary"> {total} Integrations</span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl">
               Expand your reach with our comprehensive network of OTAs, PMS systems, and distribution
               channels. From Booking.com to specialized platforms, we connect you everywhere.
             </p>
-            <div className="flex flex-wrap gap-2 justify-center">
+            <div className="flex flex-wrap gap-2">
               <Badge variant="secondary" className="text-sm">{channels.length} OTA channels</Badge>
               <Badge variant="secondary" className="text-sm">{partners.length} PMS &amp; tech partners</Badge>
               <Badge variant="secondary" className="text-sm">One API</Badge>
             </div>
-            <div className="mt-6 flex justify-center">
+            <div className="mt-6 flex">
               {/* Generated at build time by the emit-ota-xlsx Vite plugin and
                   served as an edge-cached static asset. */}
               <Button size="lg" asChild>

@@ -56,7 +56,7 @@ const Blog = ({ loaderData }: Route.ComponentProps) => {
       {/* Hero Section */}
       <section className="pt-28 pb-12 bg-secondary/50 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
+          <div className="max-w-3xl">
             <h1 className="text-5xl md:text-6xl font-semibold text-foreground mb-6">
               Hospitality Tech Insights
             </h1>

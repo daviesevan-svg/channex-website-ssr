@@ -48,7 +48,7 @@ const Mark = ({ rows }: { rows: string[] }) => (
 
 const Audiences = () => {
   return (
-    <section id="audiences" className="py-20 lg:py-28">
+    <section id="audiences" className="py-16 lg:py-28">
       <div className="container mx-auto px-4 lg:px-6">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
           <h2 className="section-title lg:col-span-6">Who Channex is for</h2>

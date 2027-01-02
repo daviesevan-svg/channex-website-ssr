@@ -9,7 +9,7 @@ const partners = [
   { name: "Airbnb", slug: "airbnb", logo: "/lovable-uploads/airbnb-logo.webp" },
   { name: "Expedia", slug: "expedia", logo: "/lovable-uploads/expedia-logo.webp" },
   { name: "Agoda", slug: "agoda", logo: "/lovable-uploads/agoda-logo.webp", zoom: true },
-  { name: "VRBO", slug: "vrbo", logo: "/lovable-uploads/vrbo-logo.webp", zoom: true },
+  { name: "HRS", slug: "hrs", logo: "/lovable-uploads/hrs-logo.webp" },
   { name: "Google Hotels", slug: "google-hotels-and-vacation-rentals", logo: "/lovable-uploads/google-hotels-logo.png" },
   { name: "Trip.com", slug: "trip-com", logo: "/lovable-uploads/tripcom-logo.webp" },
   { name: "Hostelworld", slug: "hostelworld", logo: "/lovable-uploads/hostelworld-logo.png" },
@@ -20,7 +20,7 @@ const partners = [
 
 const Partners = () => {
   return (
-    <section className="pb-20 lg:pb-28">
+    <section className="pb-16 lg:pb-28">
       <div className="container mx-auto px-4 lg:px-6">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
           <h2 className="section-title lg:col-span-6">One API, {OTA_CHANNEL_COUNT} booking channels</h2>
@@ -36,10 +36,10 @@ const Partners = () => {
               <Link
                 prefetch="intent"
                 to={`/integrations/${slug}`}
-                className="flex h-36 flex-col items-center overflow-hidden justify-between px-4 pb-4 pt-6 transition-colors hover:bg-accent focus-visible:-outline-offset-2"
+                className="flex h-28 sm:h-36 flex-col items-center overflow-hidden justify-between px-4 pb-3 pt-4 sm:pb-4 sm:pt-6 transition-colors hover:bg-accent focus-visible:-outline-offset-2"
               >
-                <span className="flex h-16 w-full items-center justify-center">
-                  <img src={logo} alt="" loading="lazy" decoding="async" className={`max-h-16 max-w-full object-contain mix-blend-multiply sm:max-w-[8.5rem] ${zoom ? "scale-[1.8]" : ""}`} />
+                <span className="flex h-12 w-full sm:h-16 items-center justify-center">
+                  <img src={logo} alt="" loading="lazy" decoding="async" className={`max-h-12 sm:max-h-16 max-w-full object-contain mix-blend-multiply sm:max-w-[8.5rem] ${zoom ? "scale-[1.8]" : ""}`} />
                 </span>
                 <span className="text-sm font-medium text-muted-foreground">{name}</span>
               </Link>
@@ -49,7 +49,7 @@ const Partners = () => {
             <Link
               prefetch="intent"
               to="/integrations"
-              className="flex h-36 flex-col justify-between p-4 text-ink transition-colors hover:bg-ink hover:text-white focus-visible:-outline-offset-2"
+              className="flex h-28 sm:h-36 flex-col justify-between p-4 text-ink transition-colors hover:bg-ink hover:text-white focus-visible:-outline-offset-2"
             >
               <span className="font-display text-5xl font-semibold leading-none tracking-tight">
                 +{OTA_CHANNEL_COUNT - partners.length}

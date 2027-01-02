@@ -19,7 +19,7 @@ export default function ConnectFirstProperty() {
         <div className="container mx-auto max-w-6xl px-4 lg:px-6">
           <header className="max-w-3xl mb-10">
             <p className="text-primary font-semibold mb-4">From PMS to your first live connection</p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-none mb-6">{guideTitle}</h1>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.05] mb-6">{guideTitle}</h1>
             <p className="text-lg text-muted-foreground leading-relaxed">{guideIntro}</p>
             <div className="flex flex-wrap gap-3 mt-6">
               <Button asChild size="lg"><a href="https://staging.channex.io/">Create a free staging account</a></Button>
