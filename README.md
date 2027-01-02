@@ -47,6 +47,12 @@ can't lose a lead:
 The visitor sees success if **either** worked. If both fail, the form says so and
 shows the direct email address rather than a success message that isn't true.
 
+The form also asks who the visitor is and, for software vendors and hotel
+groups, roughly how many properties they have. The options live in
+`app/data/contact.ts`. The answers appear in the email and are stored on a line
+above the message in D1, starting `[Enquiry details]`. Spam scoring and duplicate
+detection ignore that line. Submissions without these fields are still accepted.
+
 ### Required setup
 
 Add **`SPARKPOST_API_KEY`** as an encrypted **Secret** in the Cloudflare
