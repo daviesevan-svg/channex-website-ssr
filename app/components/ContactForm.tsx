@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useFetcher, useRouteLoaderData } from "react-router";
+import { Link, useFetcher, useRouteLoaderData } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, ArrowUpRight, CheckCircle, AlertCircle, ChevronDown } from "lucide-react";
 import { ENQUIRY_TYPES, PROPERTY_RANGES, findEnquiryType, type EnquiryType } from "@/data/contact";
+import { INTEGRATION_GUIDE_PATH } from "@/data/integration-copy";
 
 // Posts to the /contact action (see routes/contact.tsx), so the same form works
 // on the homepage and the contact page. Validation lives on the server —
@@ -105,6 +106,44 @@ const GUIDANCE: Partial<Record<EnquiryType, { title: string; body: ReactNode; li
   },
 };
 
+// What to do while waiting for a reply. Visitors with guidance above get that
+// same link, because staging is meant for teams building an integration.
+const NEXT_STEP: Partial<Record<EnquiryType, string>> = {
+  owner: "In the meantime, you can look for a PMS that already works with Channex.",
+  customer: "In the meantime, the Help Center may have your answer.",
+  ota: "In the meantime, our OTA docs explain how channels connect to Channex.",
+};
+
+const nextStepClass = "h-auto min-h-12 whitespace-normal px-4 py-2 leading-snug";
+
+const NextStep = ({ type }: { type?: EnquiryType }) => {
+  const guidance = type && GUIDANCE[type];
+  return (
+    <div className="!mt-6 space-y-4 border-t border-border pt-6">
+      {type && guidance ? (
+        <>
+          <p className="text-muted-foreground">{NEXT_STEP[type]}</p>
+          <p>{guidance.link}</p>
+        </>
+      ) : (
+        <>
+          <p className="text-muted-foreground">
+            You can start testing while you wait. Staging is free and needs no sales call or card.
+          </p>
+          <div className="mx-auto grid max-w-xs gap-3">
+            <a href="https://staging.channex.io/" target="_blank" rel="noopener noreferrer" className={nextStepClass + " btn-primary"}>
+              Create a free staging account
+            </a>
+            <Link to={INTEGRATION_GUIDE_PATH} className={nextStepClass + " btn-outline"}>
+              Read the integration guide
+            </Link>
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
 interface Props {
   /** Result of a document POST (no JS), passed in by the /contact route. */
   result?: ActionData;
@@ -174,10 +213,18 @@ const ContactForm = ({ result }: Props) => {
     };
   }, [armed, siteKey]);
 
+  // The confirmation is shorter than the form, so bring it back into view.
+  const sentRef = useRef<HTMLDivElement>(null);
+  const sent = fetcher.data?.ok;
+  useEffect(() => {
+    const card = sentRef.current;
+    if (sent && card && card.getBoundingClientRect().top < 80) card.scrollIntoView({ block: "start" });
+  }, [sent]);
+
   if (data?.ok) {
     return (
-      <Card className="border-foreground">
-        <CardContent className="p-8 space-y-4 text-center">
+      <Card ref={sentRef} className="border-foreground">
+        <CardContent className="p-6 sm:p-8 space-y-4 text-center">
           <CheckCircle className="mx-auto h-12 w-12 text-primary" />
           <h3 className="text-2xl font-semibold text-foreground">Thanks — message sent</h3>
           <p className="text-muted-foreground">
@@ -188,6 +235,7 @@ const ContactForm = ({ result }: Props) => {
             </a>
             .
           </p>
+          <NextStep type={selectedType?.value} />
         </CardContent>
       </Card>
     );
