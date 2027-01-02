@@ -43,7 +43,7 @@ never competes with its partners.
 - Properties: ${approx(HOTEL_PROPERTY_COUNT)} hotel properties and ${approx(VR_LISTING_COUNT)} vacation rental / outdoor hospitality listings
 - Channel connections: ${approx(CHANNEL_CONNECTION_COUNT)} live property-to-channel connections
 - OTA connections: ${OTA_CHANNEL_COUNT} OTAs and booking channels (see the integrations directory)
-- Uptime commitment: at least 99.5% uptime, measured monthly (Customer Agreement section 9.2; exclusions apply, see section 9.3). https://channex.io/policy#terms
+- Uptime commitment: at least 99.5% uptime, measured monthly (Customer Agreement section 9.2; exclusions apply, see section 9.3). https://channex.io/terms
 
 ## Core Features
 - White-label through the API — PMS partners build their own channel management interface inside their PMS using the Channex API, including channel setup and mapping, so their users never need to see a Channex screen. An embeddable Channex mapping screen is available as an alternative. Channel API docs: ${CHANNEL_API_URL}

@@ -96,7 +96,7 @@ const principles = [
   {
     title: "Wholesale only",
     text: "We sell to PMS companies and to hotel groups building their own system. We never sell direct to hotels, and our agreement says we won't use your data to approach your customers.",
-    link: { href: "/policy#terms", label: "Read the Customer Agreement" },
+    link: { href: "/terms", label: "Read the Customer Agreement" },
   },
 ];
 
