@@ -1,0 +1,5 @@
+# Redirects for static assets, applied by Cloudflare's asset server.
+
+# The previous default social preview image, a 2021 dashboard screenshot with
+# guest names. Links shared before the redesign still point here.
+/channex-og-image.png /channex-social-preview.png 301

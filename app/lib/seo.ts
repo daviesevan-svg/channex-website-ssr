@@ -1,7 +1,9 @@
 import type { MetaDescriptor } from "react-router";
 
 export const SITE_URL = "https://channex.io";
-const DEFAULT_OG_IMAGE = `${SITE_URL}/channex-og-image.png`;
+// Rendered by scripts/render-social-preview.mjs. Keep the width and height
+// declared below in step with the file.
+const DEFAULT_OG_IMAGE = `${SITE_URL}/channex-social-preview.png`;
 
 interface PageSeo {
   title: string;
@@ -61,7 +63,7 @@ export function pageMeta(
     ...(isDefaultImage
       ? [
           { property: "og:image:width", content: "1200" },
-          { property: "og:image:height", content: "754" },
+          { property: "og:image:height", content: "630" },
         ]
       : []),
     { name: "twitter:card", content: "summary_large_image" },
