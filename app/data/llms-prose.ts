@@ -1,4 +1,4 @@
-import { CHANNEL_API_URL, AI_BUILD_DESCRIPTION, AI_SKILL_URL, SYNC_DESCRIPTION, CONTENT_ROADMAP, limitations, API_RESPONSE_NOTE, SUPPORT_HOURS, SUPPORT_NOTE } from "@/data/integration-copy";
+import { CHANNEL_API_URL, AI_BUILD_DESCRIPTION, INTEGRATION_GUIDE_PATH, SYNC_DESCRIPTION, CONTENT_ROADMAP, limitations, API_RESPONSE_NOTE, SUPPORT_HOURS, SUPPORT_NOTE } from "@/data/integration-copy";
 // Hand-written prose for /llms.txt. The Pricing Model section that used to
 // live between these two chunks is now generated from app/data/pricing.ts by
 // the llms.txt route so it can never drift from the pricing page.
@@ -89,8 +89,9 @@ ${SUPPORT_HOURS}. ${SUPPORT_NOTE}
 
 ## AI-assisted integration
 ${AI_BUILD_DESCRIPTION}
-Channex integration skill for Claude Code: ${AI_SKILL_URL}
-Other coding agents can use https://channex.io/connect-first-property.md and the API documentation.
+Implementation guide for any AI coding assistant: https://channex.io${INTEGRATION_GUIDE_PATH}.md
+Going-live guide: https://channex.io/connect-first-property.md
+API documentation index: https://docs.channex.io/llms.txt
 
 ## Integration Guide
 First-property overview: https://channex.io/connect-first-property

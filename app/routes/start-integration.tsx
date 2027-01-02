@@ -1,5 +1,5 @@
 import IntegrationLimits from "@/components/IntegrationLimits";
-import { AI_BUILD_DESCRIPTION, AI_SKILL_URL } from "@/data/integration-copy";
+import { AI_BUILD_DESCRIPTION, INTEGRATION_GUIDE_PATH } from "@/data/integration-copy";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { pageMeta } from "@/lib/seo";
@@ -42,7 +42,7 @@ const StartIntegration = () => {
           </aside>
 
           <p className="text-muted-foreground leading-relaxed mb-4">{AI_BUILD_DESCRIPTION}</p>
-          <a href={AI_SKILL_URL} className="inline-block mb-4 text-primary underline underline-offset-4">Use the Channex integration skill for Claude Code</a>
+          <Link to={INTEGRATION_GUIDE_PATH} className="inline-block mb-4 text-primary underline underline-offset-4">Read the build guide for developers and AI assistants</Link>
           <IntegrationLimits />
 
           {/* Prerequisites */}

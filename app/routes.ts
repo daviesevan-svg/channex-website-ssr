@@ -20,6 +20,8 @@ export default [
   route("start-integration", "routes/start-integration.tsx"),
   route("connect-first-property", "routes/connect-first-property.tsx"),
   route("connect-first-property.md", "routes/connect-first-property-md.ts"),
+  route("integration-guide", "routes/integration-guide.tsx"),
+  route("integration-guide.md", "routes/integration-guide-md.ts"),
   route("blog", "routes/blog.tsx"),
   route("blog/:slug", "routes/blog.$slug.tsx"),
   route("policy", "routes/policy.tsx"),

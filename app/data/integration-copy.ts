@@ -4,7 +4,7 @@ export const SYNC_DESCRIPTION = "Send availability, rates and restrictions; rece
 export const API_RESPONSE_NOTE = "API response time measures the response from Channex, not delivery to an OTA. Channel processing and delivery times vary.";
 export const SUPPORT_HOURS = "Replies during UK/European working hours";
 export const SUPPORT_NOTE = "You can send a message any time. Replies may take longer outside working hours.";
-export const AI_SKILL_URL = "https://github.com/daviesevan-svg/channex-claude-skill";
+export const INTEGRATION_GUIDE_PATH = "/integration-guide";
 export const limitations = [
   { title: "OTA listing creation", description: "Channex cannot currently create listings on OTAs. Create your listings directly on the OTA, then connect them to Channex." },
   { title: "Listing content", description: "Channex cannot currently update listing content such as images, facilities and amenities on OTAs. Manage that content directly in each OTA's extranet." },

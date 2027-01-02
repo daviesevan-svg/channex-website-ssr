@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Copy } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import CopyButton from "./CopyButton";
 import { Link } from "react-router";
-import { CHANNEL_API_URL, DATA_HANDLING_DESCRIPTION, WHITE_LABEL_DESCRIPTION, AI_BUILD_TITLE, AI_BUILD_DESCRIPTION, AI_SKILL_URL, SYNC_DESCRIPTION } from "@/data/integration-copy";
+import { CHANNEL_API_URL, DATA_HANDLING_DESCRIPTION, WHITE_LABEL_DESCRIPTION, AI_BUILD_TITLE, AI_BUILD_DESCRIPTION, INTEGRATION_GUIDE_PATH, SYNC_DESCRIPTION } from "@/data/integration-copy";
 
 const outbound = ["Availability", "Rates", "Restrictions"];
 const inbound = ["Reservations", "Modifications", "Cancellations"];
@@ -107,25 +107,6 @@ const Flow = ({ label, items, back }: { label: string; items: string[]; back?: b
   );
 };
 
-const CopyButton = () => {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(CURL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard access can be denied; the text stays selectable.
-    }
-  };
-  return (
-    <button type="button" onClick={copy} className="flex items-center gap-1.5 text-sm text-white/80 hover:text-white">
-      {copied ? <Check size={15} /> : <Copy size={15} />}
-      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-    </button>
-  );
-};
-
 const Features = () => {
   return (
     <>
@@ -186,11 +167,11 @@ const Features = () => {
             <div className="mt-12 max-w-xl border-t border-white/20 pt-6">
               <h3 className="text-2xl font-semibold">{AI_BUILD_TITLE}</h3>
               <p className="mt-3 leading-relaxed text-white/80">
-                {AI_BUILD_DESCRIPTION} Use our integration skill for Claude Code alongside the API docs and the staging sandbox.
+                {AI_BUILD_DESCRIPTION} Our build guide works with any AI coding assistant.
               </p>
-              <a href={AI_SKILL_URL} className="mt-4 inline-block font-medium text-signal underline underline-offset-4 hover:text-white">
-                Channex integration skill for Claude Code
-              </a>
+              <Link to={INTEGRATION_GUIDE_PATH} className="mt-4 inline-block font-medium text-signal underline underline-offset-4 hover:text-white">
+                Read the integration build guide
+              </Link>
             </div>
           </div>
 
@@ -198,7 +179,7 @@ const Features = () => {
             <div className="overflow-hidden rounded-lg border border-white/15 bg-black/30">
               <div className="flex items-center justify-between border-b border-white/15 px-5 py-3">
                 <span className="font-mono text-sm text-white/80">staging.channex.io</span>
-                <CopyButton />
+                <CopyButton text={CURL} />
               </div>
               <pre className="overflow-x-auto whitespace-pre-wrap break-all p-5 sm:whitespace-pre sm:break-normal font-mono text-sm leading-7 text-white sm:p-6" tabIndex={0} aria-label="List staging properties using curl">
                 <code>

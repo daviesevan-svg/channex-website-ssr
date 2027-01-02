@@ -1,4 +1,4 @@
-import { AI_BUILD_DESCRIPTION, AI_SKILL_URL, SYNC_DESCRIPTION, CONTENT_ROADMAP, limitations } from "@/data/integration-copy";
+import { AI_BUILD_DESCRIPTION, INTEGRATION_GUIDE_PATH, SYNC_DESCRIPTION, CONTENT_ROADMAP, limitations } from "@/data/integration-copy";
 import { PLATFORM_FEE, HOTEL_BASE_RATE, VR_BASE_RATE } from "@/data/pricing";
 
 // Shared by the server-rendered guide and its Markdown mirror.
@@ -42,13 +42,13 @@ export const guideSections = [
   {
     id: "sandbox", title: "4. Prove the flow in staging", owner: "Your developer or coding agent",
     paragraphs: [
-      "For Claude Code, the Channex integration skill linked below provides implementation guidance. Other AI builders can use this guide, its Markdown version and the API documentation. Review and test generated code against the certification scenarios.",
+      "The build guide linked below covers how to structure the integration and which mistakes to avoid. It works with any AI coding assistant and has a Markdown version. Review and test generated code against the certification scenarios.",
       "Create a free staging account and generate an API key. Begin with the authenticated read below, then follow Start Integration to create your test property, rooms and rates. The staging environment is separate from production.",
       "Send availability separately from rates and restrictions. Batch changes and use a queue that respects the published rate limits. Test new reservations, modifications and cancellations using the documented test accounts or certification alternatives.",
       "For booking delivery, use the Booking Revisions Feed. With webhooks, fetch the specific revision, save it durably in your PMS, then acknowledge that revision. Also poll the feed as a backup every 15–20 minutes. A webhook HTTP response and a booking revision acknowledgement are separate actions.",
       "Make repeated delivery safe: identify bookings and revisions by their IDs so a retry cannot create another reservation or deduct inventory twice. Recalculate availability from the saved reservation state and send the resulting count. Test recovery after an outage as well as the happy path.",
     ],
-    links: [{ label: "Channex integration skill for Claude Code", href: AI_SKILL_URL }, { label: "Start Integration", href: "/start-integration" }, { label: "API reference", href: "https://docs.channex.io/api-v.1-documentation/api-reference" }, { label: "Booking revisions", href: "https://docs.channex.io/api-v.1-documentation/bookings-collection" }, { label: "Rate limits", href: "https://docs.channex.io/api-v.1-documentation/rate-limits" }],
+    links: [{ label: "Build guide for developers and AI assistants", href: INTEGRATION_GUIDE_PATH }, { label: "Start Integration", href: "/start-integration" }, { label: "API reference", href: "https://docs.channex.io/api-v.1-documentation/api-reference" }, { label: "Booking revisions", href: "https://docs.channex.io/api-v.1-documentation/bookings-collection" }, { label: "Rate limits", href: "https://docs.channex.io/api-v.1-documentation/rate-limits" }],
   },
   {
     id: "certification", title: "5. Complete certification", owner: "Your developer and Channex",
