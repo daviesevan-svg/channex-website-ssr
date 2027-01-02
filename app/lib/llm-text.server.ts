@@ -51,6 +51,16 @@ export function htmlToMarkdown(html: string): string {
   md = md.replace(/<li[^>]*>(.*?)<\/li>/gis, (_m, text) => `- ${text.trim()}\n`);
   md = md.replace(/<hr[^>]*\/?>/gi, "\n\n---\n\n");
   md = md.replace(/<br[^>]*\/?>/gi, "\n");
+  // Opt-in: tables marked data-markdown-table keep their columns, so a
+  // side-by-side comparison stays readable. Cells must be inline content.
+  md = md.replace(/<table[^>]*data-markdown-table[^>]*>(.*?)<\/table>/gis, (_m, body: string) => {
+    const rows = [...body.matchAll(/<tr[^>]*>(.*?)<\/tr>/gis)].map((row) =>
+      [...row[1].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/gis)].map((cell) => cell[1].replace(/\s+/g, " ").trim()),
+    );
+    if (rows.length === 0) return "";
+    rows.splice(1, 0, rows[0].map(() => "---"));
+    return `\n\n${rows.map((cells) => `| ${cells.join(" | ")} |`).join("\n")}\n\n`;
+  });
   md = md.replace(/<\/(p|div|ul|ol|table|tr|blockquote)>/gi, "\n\n");
   md = md.replace(/<\/(td|th)>/gi, " ");
   md = md.replace(/<[^>]+>/g, "");

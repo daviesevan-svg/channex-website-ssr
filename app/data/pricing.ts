@@ -1,8 +1,9 @@
-import { AI_BUILD_DESCRIPTION, WHITE_LABEL_DESCRIPTION } from "@/data/integration-copy";
+// Relative imports: vite.config.ts loads this module through blogPosts.ts.
+import { AI_BUILD_DESCRIPTION, WHITE_LABEL_DESCRIPTION } from "./integration-copy";
 // Single source of truth for pricing facts. Rendered by the /pricing page,
 // the /pricing-calculator, the /pricing.md markdown mirror, and /llms.txt —
 // change numbers here and every surface stays in sync.
-import { OTA_CHANNEL_COUNT, PARTNER_COUNT } from "@/data/counts";
+import { OTA_CHANNEL_COUNT, PARTNER_COUNT } from "./counts";
 
 export const PLATFORM_FEE = 130;
 export const HOTEL_BASE_RATE = 7;
