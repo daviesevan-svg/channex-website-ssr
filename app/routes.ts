@@ -28,7 +28,8 @@ export default [
   // Dedicated privacy policy. /policy#privacy stays, but OAuth review fetches
   // the URL without the fragment and must see a privacy policy, not the terms.
   route("privacy", "routes/privacy.tsx"),
-  route("pricing-calculator", "routes/pricing-calculator.tsx"),
+  // The calculator moved onto /pricing; 301 old links to it.
+  route("pricing-calculator", "routes/pricing-calculator-redirect.ts"),
   // Removed page; 301 to /features so old links still land somewhere.
   route("comparison/siteminder", "routes/comparison-siteminder-redirect.ts"),
   // ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE

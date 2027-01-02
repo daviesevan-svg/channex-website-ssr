@@ -1,6 +1,6 @@
-import { AI_BUILD_DESCRIPTION, WHITE_LABEL_DESCRIPTION } from "@/data/integration-copy";
-// Single source of truth for pricing facts. Rendered by the /pricing page,
-// the /pricing-calculator, the /pricing.md markdown mirror, and /llms.txt —
+import { WHITE_LABEL_DESCRIPTION } from "@/data/integration-copy";
+// Single source of truth for pricing facts. Rendered by the /pricing page
+// and its calculator, the /pricing.md markdown mirror, and /llms.txt —
 // change numbers here and every surface stays in sync.
 import { OTA_CHANNEL_COUNT, PARTNER_COUNT } from "@/data/counts";
 
@@ -78,47 +78,47 @@ export function tierRate(count: number, baseRate: number, tiers: VolumeTier[]): 
   return rate;
 }
 
+/** The calculator lives on /pricing. /pricing-calculator 301s here. */
+export const CALCULATOR_ID = "calculator";
+export const CALCULATOR_PATH = `/pricing#${CALCULATOR_ID}`;
+
+/** Optional add-on, named as in the Channex docs. Quoted at the standard
+ *  per-property rate; the volume tiers apply to the channel manager. */
+export const ADDON_NAME = "Messages & Reviews";
+export const ADDON_DESCRIPTION = "Guest messaging and review management.";
+export const ADDON_HOTEL_RATE = HOTEL_BASE_RATE;
+export const ADDON_VR_RATE = VR_BASE_RATE;
+
+/** Monthly cost for a portfolio. Shared by the calculator and the homepage estimator. */
+export function estimateMonthlyCost(hotels: number, units: number, addon = false) {
+  const hotelRate = tierRate(hotels, HOTEL_BASE_RATE, HOTEL_TIERS);
+  const unitRate = tierRate(units, VR_BASE_RATE, VR_TIERS);
+  const hotelCost = hotels * hotelRate;
+  const unitCost = units * unitRate;
+  const addonCost = addon ? hotels * ADDON_HOTEL_RATE + units * ADDON_VR_RATE : 0;
+  const total = Math.round((PLATFORM_FEE + hotelCost + unitCost + addonCost) * 100) / 100;
+  const savings = hotels * (HOTEL_BASE_RATE - hotelRate) + units * (VR_BASE_RATE - unitRate);
+  return { hotelRate, unitRate, hotelCost, unitCost, addonCost, total, savings };
+}
+
 export const plan = {
   name: "WhiteLabel",
-  price: "$130",
-  period: "per Month",
   description:
     "For teams that build hotel software — commercial PMS products, booking engines, and in-house systems.",
-  features: [
-    "Competitive per-property pricing",
-    "API Access",
-    "White-label solution",
-    "Mapping API",
-    "Tech Support",
-  ],
 };
 
-export const featureRows = [
-  { feature: "Hotels Fee (Per Property)", whitelabel: "$7" },
-  { feature: "Vacation Rental Fee (Per unit)", whitelabel: "$0.50" },
-  { feature: "Dashboard", whitelabel: "✓" },
-  { feature: "PMS Integration", whitelabel: "✓" },
-  { feature: "API Access", whitelabel: "✓" },
-  { feature: "Channel Reports", whitelabel: "✓" },
-  { feature: "Support via Chat & Email", whitelabel: "✓" },
-  { feature: "Unlimited Users", whitelabel: "✓" },
-  { feature: "Onboarding & Training", whitelabel: "✓" },
-  { feature: "Messaging & Reviews App (Hotels)", whitelabel: "$7 / property" },
-  { feature: "Messaging & Reviews App (VR)", whitelabel: "$0.50 / unit" },
-  { feature: "Channel and Mapping API", whitelabel: "✓" },
+export const includedFeatures = [
+  "API access and webhooks",
+  "Channel and Mapping API",
+  "White-label through the API",
+  "Channex dashboard and channel reports",
+  "Unlimited users",
+  "Support via chat and email",
+  "Onboarding and training",
+  "Free staging and certification",
 ];
 
-export const channels = [
-  "Booking.com",
-  "Expedia",
-  "Google Hotel Search (Hotels & Vacation Rentals)",
-  "Airbnb",
-  "Hostelworld",
-  "Agoda",
-  "Hotelbeds",
-  "Ctrip",
-  "Other Channels (See integration page for full list)",
-];
+export const CHANNELS_INCLUDED = `All ${OTA_CHANNEL_COUNT} booking channels are available on the plan, with no per-channel fees.`;
 
 /** Who the product suits. Stated on the pricing page and in /pricing.md so
  *  unsuitable enquiries self-select out rather than becoming support load:
@@ -126,7 +126,7 @@ export const channels = [
  *  platform fee makes no sense for a single property. */
 export const goodFit = [
   "You build the software a property runs on — a commercial PMS, booking engine, or your own in-house system",
-  AI_BUILD_DESCRIPTION,
+  "You want to build with AI assistance — AI-assisted developers can build a working integration in hours, though going live also requires testing, Channex certification and OTA account authorization",
   "You're connecting a portfolio, not a single property — the platform fee is flat, so cost per property falls as you grow",
 ];
 
@@ -199,8 +199,8 @@ export const faqs: Faq[] = [
   },
   {
     group: WHAT,
-    question: "Which properties are charged for Messages & Reviews?",
-    answer: "Only properties that have the app installed and at least one active channel. It's the add-on listed as Chat & Reviews on this page. If you install it mid-month, it's billed from the next invoice."
+    question: `Which properties are charged for ${ADDON_NAME}?`,
+    answer: "Only properties that have the app installed and at least one active channel. If you install it mid-month, it's billed from the next invoice."
   },
   {
     group: WHAT,
@@ -265,10 +265,3 @@ export const faqGroups: { title: string; items: Faq[] }[] = [WHEN, WHAT, PAYING,
   title,
   items: faqs.filter((faq) => (faq.group ?? GENERAL) === title),
 }));
-
-/** The group heading to show above the entry at `index`, if it starts a group. */
-export function faqHeading(index: number): string | undefined {
-  const title = faqs[index].group ?? GENERAL;
-  const previous = index > 0 ? faqs[index - 1].group ?? GENERAL : undefined;
-  return title === previous ? undefined : title;
-}

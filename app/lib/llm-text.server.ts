@@ -7,8 +7,13 @@ import {
   HOTEL_TIERS,
   VR_TIERS,
   plan,
-  featureRows,
-  channels,
+  includedFeatures,
+  CHANNELS_INCLUDED,
+  CALCULATOR_PATH,
+  ADDON_NAME,
+  ADDON_DESCRIPTION,
+  ADDON_HOTEL_RATE,
+  ADDON_VR_RATE,
   faqGroups,
   CONTRACT_TERMS,
   OPEN_CHANNEL_FEE,
@@ -80,14 +85,13 @@ export function buildPricingMarkdown(): string {
   return `# Channex Pricing
 
 > White-label channel manager API pricing for PMS providers and tech partners.
-> Human version: ${SITE_URL}/pricing — interactive estimator: ${SITE_URL}/pricing-calculator
+> Human version: ${SITE_URL}/pricing
 
 ## Plan: ${plan.name}
 
 ${plan.description}
 
 - Platform fee: $${PLATFORM_FEE} per month (flat)
-- Includes: ${plan.features.join(", ")}
 
 ## Per-Property Charges (billed monthly, on top of the platform fee)
 
@@ -97,9 +101,10 @@ ${tierLines(HOTEL_TIERS, "hotels")}
 - Vacation Rentals: ${money(VR_BASE_RATE)} per unit. Volume discounts:
 ${tierLines(VR_TIERS, "units")}
 
-### Chat & Reviews (optional add-on)
-- Hotels: ${money(HOTEL_BASE_RATE)} per property per month
-- Vacation Rentals: ${money(VR_BASE_RATE)} per unit per month
+### ${ADDON_NAME} (optional add-on)
+${ADDON_DESCRIPTION}
+- Hotels: ${money(ADDON_HOTEL_RATE)} per property per month
+- Vacation Rentals: ${money(ADDON_VR_RATE)} per unit per month
 
 ### Charged on top (usage and overage)
 - Duplicate channel connection: $${DUPLICATE_CHANNEL_FEE} per month, where one property connects to the same OTA more than once. The first connection to each channel is included.
@@ -121,15 +126,13 @@ ${OVERAGE_FEES.map((o) => `  - ${o.item}: ${o.fee}${o.note ? ` (${o.note})` : ""
 total = $${PLATFORM_FEE} + (hotels × hotel_rate) + (vr_units × vr_rate), where the rates
 step down at the volume thresholds above. Example: 100 hotels = $${PLATFORM_FEE} + 100 × ${money(HOTEL_BASE_RATE)} = ${money(PLATFORM_FEE + 100 * HOTEL_BASE_RATE)}/month.
 
-## Features Included (${plan.name})
+Interactive calculator: ${SITE_URL}${CALCULATOR_PATH}
 
-${featureRows.map((r) => `- ${r.feature}: ${r.whitelabel === "✓" ? "Included" : r.whitelabel}`).join("\n")}
+## What's Included
 
-## Supported Channels
+${includedFeatures.map((f) => `- ${f}`).join("\n")}
 
-${channels.map((c) => `- ${c}`).join("\n")}
-
-Full directory: ${SITE_URL}/integrations.md
+${CHANNELS_INCLUDED} Full directory: ${SITE_URL}/integrations.md
 
 ## Is this the right product for you?
 

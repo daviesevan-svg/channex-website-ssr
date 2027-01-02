@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
-import { HOTEL_BASE_RATE, HOTEL_TIERS, PLATFORM_FEE, VR_BASE_RATE, VR_TIERS, tierRate } from "@/data/pricing";
+import { CALCULATOR_PATH, HOTEL_BASE_RATE, PLATFORM_FEE, VR_BASE_RATE, estimateMonthlyCost } from "@/data/pricing";
 
 const money = (n: number) =>
   "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 
 const prices = [
-  { value: money(PLATFORM_FEE), label: "Monthly platform fee, starting price" },
+  { value: money(PLATFORM_FEE), label: "Flat monthly platform fee" },
   { value: money(HOTEL_BASE_RATE), label: "Plus, per hotel property each month" },
   { value: money(VR_BASE_RATE), label: "Or, per vacation rental unit each month" },
 ];
@@ -36,9 +36,7 @@ const Slider = ({ id, label, value, max, step, onChange }: {
 const PricingPreview = () => {
   const [hotels, setHotels] = useState(50);
   const [units, setUnits] = useState(0);
-  const hotelRate = tierRate(hotels, HOTEL_BASE_RATE, HOTEL_TIERS);
-  const unitRate = tierRate(units, VR_BASE_RATE, VR_TIERS);
-  const total = Math.round((PLATFORM_FEE + hotels * hotelRate + units * unitRate) * 100) / 100;
+  const { hotelRate, unitRate, total } = estimateMonthlyCost(hotels, units);
 
   return (
     <section id="pricing" className="py-16 lg:py-28">
@@ -79,7 +77,7 @@ const PricingPreview = () => {
           </div>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link prefetch="intent" to="/pricing" className="btn-primary">Full pricing <ArrowRight size={18} /></Link>
-            <Link prefetch="intent" to="/pricing-calculator" className="btn-outline">Open calculator</Link>
+            <Link prefetch="intent" to={CALCULATOR_PATH} className="btn-outline">Open calculator</Link>
           </div>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
             Volume discounts included. Optional extras excluded. All prices in USD, excluding VAT.
