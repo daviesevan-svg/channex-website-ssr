@@ -57,12 +57,12 @@ const sourceFiles = () => {
   return out;
 };
 
-/** Every /lovable-uploads or /images path referenced from app/, with its context. */
+/** Every /images path referenced from app/, with its context. */
 function collectRefs() {
   const refs = new Map(); // url -> Set of "file:field"
   for (const file of sourceFiles()) {
     const text = fs.readFileSync(file, "utf8");
-    const re = /(\w+)?\s*[:=]?\s*["'](\/(?:lovable-uploads|images)\/[^"']+)["']|["'](\/(?:lovable-uploads|images)\/[^"']+)["']/g;
+    const re = /(\w+)?\s*[:=]?\s*["'](\/images\/[^"']+)["']|["'](\/images\/[^"']+)["']/g;
     for (const m of text.matchAll(re)) {
       const url = m[2] ?? m[3];
       const field = m[1] ?? "";

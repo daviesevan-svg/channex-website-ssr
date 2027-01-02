@@ -68,7 +68,7 @@ jobs:
           fetch-depth: 0
 
       # Cloudflare Workers Builds builds every branch in this repo, not just
-      # the production one — verified against the merged codex/* branches. The
+      # the production one — verified against earlier merged branches. The
       # repo was consolidated to a single branch on 2026-09-05; a long-lived
       # branch reappearing behind main is the rollback trap re-forming.
       - name: ssr-migration must not come back stale
