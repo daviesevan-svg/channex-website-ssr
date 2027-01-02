@@ -7,7 +7,8 @@ const stats = [
   { value: approx(CHANNEL_CONNECTION_COUNT), label: "Channel connections" },
   { value: approx(HOTEL_PROPERTY_COUNT), label: "Hotel properties" },
   { value: approx(VR_LISTING_COUNT), label: "Vacation rental listings" },
-  { value: "<100ms", label: "API response", note: "OTA delivery varies" },
+  // Customer Agreement section 9.2. Keep this worded as a commitment.
+  { value: "99.5%", label: "Uptime commitment", note: "Measured monthly" },
 ];
 
 const Hero = () => {
@@ -24,7 +25,7 @@ const Hero = () => {
 
         <div className="mt-8 grid gap-6 lg:mt-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <p className="text-lg leading-relaxed text-muted-foreground sm:text-xl lg:col-span-7">
-            Connect your PMS — or your own in-house system — to Booking.com, Airbnb, Expedia and {OTA_CHANNEL_COUNT}+ OTAs with a modern REST API.{" "}
+            Connect your PMS — or your own in-house system — to {OTA_CHANNEL_COUNT} booking channels, including Booking.com, Airbnb and Expedia, with a modern REST API.{" "}
             <span className="text-foreground">No CSV mapping. No XML files.</span>
           </p>
           <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">

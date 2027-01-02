@@ -1,7 +1,6 @@
 export const AI_BUILD_TITLE = "Build in hours with AI";
 export const AI_BUILD_DESCRIPTION = "AI-assisted developers can build a working integration in hours. Going live also requires testing, Channex certification and OTA account authorization.";
 export const SYNC_DESCRIPTION = "Send availability, rates and restrictions; receive reservations, modifications and cancellations.";
-export const API_RESPONSE_NOTE = "API response time measures the response from Channex, not delivery to an OTA. Channel processing and delivery times vary.";
 export const SUPPORT_HOURS = "Replies during UK/European working hours";
 export const SUPPORT_NOTE = "You can send a message any time. Replies may take longer outside working hours.";
 export const INTEGRATION_GUIDE_PATH = "/integration-guide";

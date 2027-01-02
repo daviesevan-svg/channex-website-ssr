@@ -15,7 +15,7 @@ export const meta: Route.MetaFunction = ({ location }) => [
   ...pageMeta(
     {
       title: "Channel Manager API for PMS | Channex",
-      description: `Connect your PMS to ${OTA_CHANNEL_COUNT}+ OTAs via Channex's white-label channel manager API. WhiteLabel plan: $${PLATFORM_FEE}/month plus per-property fees.`,
+      description: `Connect your PMS to ${OTA_CHANNEL_COUNT} booking channels via Channex's white-label channel manager API. WhiteLabel plan: $${PLATFORM_FEE}/month plus per-property fees.`,
       structuredData: {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
