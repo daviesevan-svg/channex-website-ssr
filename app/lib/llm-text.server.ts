@@ -28,7 +28,7 @@ import { integrations } from "@/data/integrations";
 import { hasDetailPage, integrationSlug } from "@/lib/integrations.server";
 import { SITE_URL } from "@/lib/seo";
 import { DPA_PATH, policies, POLICY_INDEX_PATH, TRUST_PATH } from "@/data/legal";
-import { certification, questionnaire, STATUS_URL, trustPrecedence, trustTopics, type TrustPoint } from "@/data/trust";
+import { questionnaire, STATUS_URL, trustPrecedence, trustTopics, type TrustLink } from "@/data/trust";
 
 // Plain-text/markdown mirrors of the site for LLMs and agents. Everything is
 // generated from the same data modules the pages render from, so it cannot
@@ -209,26 +209,24 @@ ${sections}
 }
 
 const absolute = (href: string) => (href.startsWith("/") ? `${SITE_URL}${href}` : href);
-const trustLine = ({ text, sources }: TrustPoint) =>
-  `- ${text} (Source: ${sources.map(({ label, href }) => `[${label}](${absolute(href)})`).join("; ")})`;
+const trustSources = (sources: TrustLink[]) =>
+  `Sources: ${sources.map(({ label, href }) => `[${label}](${absolute(href)})`).join(", ")}`;
 
 function buildTrustMarkdown(): string {
-  const topics = trustTopics.map(({ title, points, table }) => {
-    const rows = (table?.rows ?? []).map(([data, period]) => trustLine({ text: `${data}: ${period}`, sources: [table!.source] }));
-    return `### ${title}\n${[...rows, ...points.map(trustLine)].join("\n")}`;
+  const topics = trustTopics.map(({ title, points, table = [], sources }) => {
+    const lines = [...table.map(([data, period]) => `${data}: ${period}`), ...points].map((line) => `- ${line}`);
+    return `### ${title}\n${lines.join("\n")}\n${trustSources(sources)}`;
   });
   return `## Trust and reliability
 Summary: ${SITE_URL}${TRUST_PATH}
 Service status: ${STATUS_URL}
 ${trustPrecedence}
 
-### Certification
-${trustLine(certification)}
-
 ${topics.join("\n\n")}
 
 ### Security questionnaires
-${trustLine(questionnaire)}
+- ${questionnaire.text}
+${trustSources([questionnaire.source])}
 
 ## Terms and policies
 ${policies.map(({ name, path, summary }) => `- [${name}](${SITE_URL}${path}) — ${summary}`).join("\n")}
