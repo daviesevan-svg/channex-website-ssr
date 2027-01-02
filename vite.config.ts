@@ -5,7 +5,6 @@ import path from "path";
 import fs from "fs";
 import { utils, write } from "xlsx";
 import { integrations } from "./app/data/integrations";
-import { blogPosts } from "./app/data/blogPosts";
 import { ogImageFor } from "./app/lib/og-image";
 
 const OTA_XLSX_PATH = "/channex-ota-integrations.xlsx";
@@ -14,12 +13,17 @@ const OTA_XLSX_PATH = "/channex-ota-integrations.xlsx";
 // each one needs a JPEG sibling for its og:image (see ogImageFor). A missing
 // sibling produces a broken share preview and nothing else — no error, no
 // visible symptom on the site — so fail the build instead.
+//
+// The paths are read from the source text because blogPosts.ts imports data
+// modules through the `@` alias, which doesn't resolve while Vite loads its
+// config. Keep each featuredImage a plain string literal.
 function assertOgImages() {
   return {
     name: "assert-og-images",
     buildStart() {
-      const missing = blogPosts
-        .map((p) => ogImageFor(p.featuredImage))
+      const source = fs.readFileSync(path.resolve(__dirname, "app/data/blogPosts.ts"), "utf8");
+      const missing = [...source.matchAll(/featuredImage:\s*["'`]([^"'`]+)["'`]/g)]
+        .map((m) => ogImageFor(m[1]))
         .filter((url) => !fs.existsSync(path.join("public", url)));
       if (missing.length) {
         throw new Error(
@@ -78,7 +82,7 @@ function emitOtaXlsx() {
 // NOTE: integration logos used to be hotlinked from raw.githubusercontent.com
 // and pruned from the build here to save upload size. That made the site depend
 // on an external repo staying public (and GitHub raw isn't a CDN), so the logos
-// are now self-hosted from public/lovable-uploads — 6.7 MB, edge-cached by
+// are now self-hosted from public/images/integrations, edge-cached by
 // Cloudflare. Nothing to prune any more.
 
 export default defineConfig({

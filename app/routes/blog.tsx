@@ -50,14 +50,14 @@ const Blog = ({ loaderData }: Route.ComponentProps) => {
   };
 
   return (
-    <div className="min-h-screen bg-background font-inter">
+    <div className="min-h-screen bg-background">
       <Header />
       
       {/* Hero Section */}
-      <section className="pt-20 pb-12 bg-gradient-to-br from-primary/5 to-primary/10">
+      <section className="pt-28 pb-12 bg-secondary/50 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+          <div className="max-w-3xl">
+            <h1 className="text-5xl md:text-6xl font-semibold text-foreground mb-6">
               Hospitality Tech Insights
             </h1>
             <p className="text-xl text-muted-foreground">

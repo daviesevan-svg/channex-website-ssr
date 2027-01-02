@@ -34,6 +34,52 @@ npm run build
 
 Outputs `build/client` (static assets) and `build/server` (the Worker bundle).
 
+## Checks
+
+`.github/workflows/ci.yml` runs these on every pull request and on pushes to
+`main`. To run the same sequence locally:
+
+```sh
+npm run check
+```
+
+Or one at a time:
+
+| Command | What it does |
+| --- | --- |
+| `npm run typecheck` | Generates types and runs `tsc` |
+| `npm run lint` | Runs ESLint |
+| `npm test` | Unit tests in `tests/` for the pricing calculation and the spam classifier |
+| `npm run smoke` | Serves `build/` locally and crawls it (run `npm run build` first) |
+
+The smoke test (`scripts/smoke-test.mjs`) visits every URL in the sitemap and
+checks its status, title, description and canonical link, then follows internal
+links and anchors and fetches local images and other assets. It also checks the
+`.md` mirrors, `llms.txt`, `robots.txt`, 404 handling and redirects. It only
+talks to the local server. Pass a URL (`npm run smoke -- http://localhost:4173`)
+to test a server that's already running.
+
+What it expects comes from the sitemap, `app/routes.ts`, the blog and
+integration data and `public/_redirects`, so new pages are covered
+automatically. Edit the script only to:
+
+- pin the target of a redirect in `MAIN_REDIRECTS` (any route file named
+  `*-redirect.ts` is checked for a working redirect without this), or
+- leave a page out of the sitemap on purpose, by adding it to `NOT_IN_SITEMAP`.
+
+Unit tests use Node's built-in runner. Add a `tests/*.test.mjs` file and import
+app modules through `@/` as usual. If you change prices, update the worked
+examples in `tests/pricing.test.mjs`.
+
+External links are checked by hand only, after a build:
+
+```sh
+npm run check:external
+```
+
+The spam defence has its own workflow, `.github/workflows/production-guard.yml`
+(`node scripts/check-spam-defence.mjs`).
+
 ## Contact form
 
 The form on the homepage and `/contact` posts to the `action` in
@@ -46,6 +92,12 @@ can't lose a lead:
 
 The visitor sees success if **either** worked. If both fail, the form says so and
 shows the direct email address rather than a success message that isn't true.
+
+The form also asks who the visitor is and, for software vendors and hotel
+groups, roughly how many properties they have. The options live in
+`app/data/contact.ts`. The answers appear in the email and are stored on a line
+above the message in D1, starting `[Enquiry details]`. Spam scoring and duplicate
+detection ignore that line. Submissions without these fields are still accepted.
 
 ### Required setup
 
@@ -123,6 +175,17 @@ SPARKPOST_API_KEY=...
 # Optional: point at a stub instead of the real API while testing
 # SPARKPOST_API_URL=http://127.0.0.1:8788
 ```
+
+## Images
+
+Images live in `public/images/`, grouped into `brand/`, `team/`, `blog/` and
+`integrations/`. Give new files a descriptive name. Each blog featured image
+(`<name>.webp`) needs a `<name>-og.jpg` sibling for social cards.
+
+`public/_redirects` permanently redirects the previous image URLs to their
+current locations. If you rename or replace one of those images, update its
+redirect too. Cloudflare allows 2,000 static redirects, and they must come
+before any wildcard rule.
 
 ## Deploy
 

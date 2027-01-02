@@ -42,6 +42,7 @@ export const meta: Route.MetaFunction = ({ loaderData, location }) =>
           description: loaderData.post.metaDescription || loaderData.post.excerpt,
           author: { "@type": "Person", name: loaderData.post.author.name },
           datePublished: new Date(loaderData.post.publishDate).toISOString(),
+          ...(loaderData.post.updatedDate && { dateModified: new Date(loaderData.post.updatedDate).toISOString() }),
           image: loaderData.post.featuredImage,
           mainEntityOfPage: `https://channex.io/blog/${loaderData.post.slug}`,
           publisher: { "@type": "Organization", name: "Channex" },
@@ -67,7 +68,7 @@ const BlogPost = ({ loaderData }: Route.ComponentProps) => {
   const shareTitle = post.title;
 
   return (
-    <div className="min-h-screen bg-background font-inter">
+    <div className="min-h-screen bg-background">
       <Header />
 
       {/* Article Header */}
@@ -107,7 +108,7 @@ const BlogPost = ({ loaderData }: Route.ComponentProps) => {
                   {post.category.name}
                 </Badge>
                 
-                <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
+                <h1 className="text-5xl md:text-6xl font-semibold text-foreground mb-6 leading-none">
                   {post.title}
                 </h1>
                 
@@ -116,7 +117,7 @@ const BlogPost = ({ loaderData }: Route.ComponentProps) => {
                 </p>
                 
                 {/* Author and Meta Info */}
-                <div className="flex items-center gap-6 text-sm text-muted-foreground border-b pb-6">
+                <div className={`flex items-center gap-6 text-sm text-muted-foreground border-b pb-6${post.updatedDate ? " flex-wrap gap-y-3" : ""}`}>
                   <div className="flex items-center gap-3">
                     <img 
                       src={post.author.avatar} 
@@ -129,11 +130,16 @@ const BlogPost = ({ loaderData }: Route.ComponentProps) => {
                     </div>
                   </div>
                   
-                  <div className="flex items-center gap-4">
+                  <div className={`flex items-center gap-4${post.updatedDate ? " flex-wrap gap-y-2" : ""}`}>
                     <div className="flex items-center gap-1">
                       <Calendar className="w-4 h-4" />
                       <time dateTime={post.publishDate}>{formatPublishDate(post.publishDate)}</time>
                     </div>
+                    {post.updatedDate && (
+                      <div>
+                        Updated <time dateTime={post.updatedDate}>{formatPublishDate(post.updatedDate)}</time>
+                      </div>
+                    )}
                     <div className="flex items-center gap-1">
                       <Clock className="w-4 h-4" />
                       <span>{post.readTime} min read</span>
@@ -226,7 +232,7 @@ const BlogPost = ({ loaderData }: Route.ComponentProps) => {
       {relatedPosts.length > 0 && (
         <section className="py-16 bg-muted/20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-foreground mb-8">Related Articles</h2>
+            <h2 className="text-3xl font-semibold text-foreground mb-8">Related Articles</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {relatedPosts.map((relatedPost) => (
                 <BlogCard key={relatedPost.id} post={relatedPost} />

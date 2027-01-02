@@ -1,17 +1,17 @@
 const PolicyContact = () => {
   return (
-    <div className="bg-muted/50 rounded-lg p-6 space-y-4 border-t pt-8">
-      <h3 className="text-xl font-semibold text-foreground font-inter">
+    <aside className="border-t-2 border-foreground pt-6">
+      <h2 className="text-2xl font-semibold">
         Questions About Our Policies?
-      </h3>
-      <p className="text-muted-foreground font-inter">
+      </h2>
+      <p className="mt-3 leading-relaxed text-muted-foreground">
         If you have any questions about these terms and policies, please contact us at{" "}
-        <a href="mailto:support@channex.io" className="text-primary hover:text-primary/80">
+        <a href="mailto:support@channex.io" className="text-link">
           support@channex.io
         </a>
         . Formal notices under the Customer Agreement must also be sent to that address.
       </p>
-    </div>
+    </aside>
   );
 };
 

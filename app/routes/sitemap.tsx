@@ -1,3 +1,4 @@
+import { policies, POLICY_INDEX_PATH, TRUST_PATH } from "@/data/legal";
 import { blogPosts } from "@/data/blogPosts";
 import { detailPageIntegrations, integrationSlug } from "@/lib/integrations.server";
 import { SITE_URL } from "@/lib/seo";
@@ -14,11 +15,11 @@ const STATIC_PAGES: Array<{ path: string; priority: string; changefreq: string }
   { path: "/pricing", priority: "0.9", changefreq: "monthly" },
   { path: "/blog", priority: "0.8", changefreq: "weekly" },
   { path: "/start-integration", priority: "0.8", changefreq: "monthly" },
-  { path: "/connect-first-property", priority: "0.8", changefreq: "monthly" },
+  { path: "/integration-guide", priority: "0.8", changefreq: "monthly" },
   { path: "/contact", priority: "0.7", changefreq: "monthly" },
-  { path: "/pricing-calculator", priority: "0.6", changefreq: "monthly" },
-  { path: "/policy", priority: "0.3", changefreq: "yearly" },
-  { path: "/privacy", priority: "0.3", changefreq: "yearly" },
+  { path: TRUST_PATH, priority: "0.6", changefreq: "monthly" },
+  { path: POLICY_INDEX_PATH, priority: "0.3", changefreq: "yearly" },
+  ...policies.map(({ path }) => ({ path, priority: "0.3", changefreq: "yearly" })),
 ];
 
 // Sitemap locs must be RFC-3986 percent-encoded AND XML-entity-escaped; a few
@@ -45,7 +46,7 @@ export async function loader() {
     ...STATIC_PAGES.map((p) => entry(p.path, p)),
     ...blogPosts.map((post) =>
       entry(`/blog/${post.slug}`, {
-        lastmod: new Date(post.publishDate).toISOString().slice(0, 10),
+        lastmod: new Date(post.updatedDate ?? post.publishDate).toISOString().slice(0, 10),
         changefreq: "monthly",
         priority: "0.6",
       }),

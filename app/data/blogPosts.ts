@@ -1,4 +1,35 @@
 import type { BlogPost, BlogCategory } from "@/types/blog";
+import { OTA_CHANNEL_COUNT } from "@/data/counts";
+import { AI_BUILD_DESCRIPTION, CHANNEL_API_URL, INTEGRATION_GUIDE_PATH } from "@/data/integration-copy";
+import {
+  DUPLICATE_CHANNEL_FEE,
+  HOTEL_BASE_RATE,
+  HOTEL_TIERS,
+  PLATFORM_FEE,
+  STRIPE_TOKENISATION_FEE,
+  VR_BASE_RATE,
+  VR_TIERS,
+  type VolumeTier,
+} from "@/data/pricing";
+
+// Helpers for the STAAH SU comparison post. The blog template leaves article
+// bodies unstyled, so this post carries its own typography.
+const comparisonBodyClass =
+  "text-base leading-relaxed sm:text-lg [&_p]:my-4 [&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:border-t [&_h2]:border-foreground [&_h2]:pt-6 [&_h2]:text-3xl [&_h2]:font-semibold sm:[&_h2]:text-4xl [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-semibold sm:[&_h3]:text-2xl [&_ul]:my-4 [&_li]:my-2 [&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4";
+
+const usd = (n: number) => (Number.isInteger(n) ? `${n}` : n.toFixed(2));
+
+const tierList = (tiers: VolumeTier[], unit: string) => {
+  const parts = tiers.map((t, i) => `$${usd(t.rate)} from ${t.thresh.toLocaleString("en-US")}${i === 0 ? ` ${unit}` : ""}`);
+  return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts.join("");
+};
+
+const comparisonRows: [string, string, string][] = [
+  ["Channels", "2,000+ advertised, including OTAs, wholesalers, GDS and metasearch", `${OTA_CHANNEL_COUNT} booking channels`],
+  ["Pricing", "Per property or unit. Rates on request", `$${PLATFORM_FEE}/month plus $${HOTEL_BASE_RATE} per hotel or $${usd(VR_BASE_RATE)} per vacation rental unit. Published rates`],
+  ["Built for", "PMS, CRS and vacation rental platforms", "PMS and booking engine companies, and in-house hotel software"],
+  ["Getting started", "Sandbox access after a kick-off call with their support team", "Free sandbox you sign up for yourself"],
+];
 
 
 export const blogCategories: BlogCategory[] = [
@@ -253,7 +284,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-12-05",
     category: blogCategories[0],
     tags: ["Airbnb", "Airbnb Days", "Promotions", "Discounts", "Early Bird", "Revenue Management", "Channex"],
-    featuredImage: "/lovable-uploads/blog-airbnb-days-2027-header.webp",
+    featuredImage: "/images/blog/blog-airbnb-days-2027-header.webp",
     readTime: 6,
     metaDescription: "Airbnb Days runs 11–24 January 2027. Listings need a 15%+ discount set before 11 January to be featured. See which discounts qualify and how to set them in Channex."
   },
@@ -322,7 +353,7 @@ export const blogPosts: BlogPost[] = [
       <p>Open your Airbnb channel in Channex and go to the <strong>Listing</strong> tab. Find the listing you want, open the <strong>Actions</strong> menu and choose <strong>Price settings</strong>.</p>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-discounts-step1.webp" alt="Channex Airbnb Listing tab with the Actions menu open and Price settings highlighted" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-discounts-step1.webp" alt="Channex Airbnb Listing tab with the Actions menu open and Price settings highlighted" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Price settings, from the Actions menu on any listing</figcaption>
       </figure>
 
@@ -331,7 +362,7 @@ export const blogPosts: BlogPost[] = [
       <p>In the Price settings window, find the <strong>Length of stay discounts</strong> section and click <strong>Add discount rule</strong>.</p>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-discounts-step2.webp" alt="Channex Price settings window with the Add discount rule link" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-discounts-step2.webp" alt="Channex Price settings window with the Add discount rule link" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Add discount rule, under Length of stay discounts</figcaption>
       </figure>
 
@@ -340,7 +371,7 @@ export const blogPosts: BlogPost[] = [
       <p>Pick <strong>Booking ahead</strong> from the list. This is Airbnb's Early Bird discount.</p>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-discounts-step3.webp" alt="Discount rule type menu showing Booking ahead, Last-minute and Long-term stay" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-discounts-step3.webp" alt="Discount rule type menu showing Booking ahead, Last-minute and Long-term stay" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Booking ahead is the Early Bird discount</figcaption>
       </figure>
 
@@ -349,7 +380,7 @@ export const blogPosts: BlogPost[] = [
       <p>Choose how far ahead a guest must book and the discount they get. The screenshot below shows 10% for bookings 56 days ahead. <strong>To qualify for Airbnb Days, set the discount to 15% or more.</strong> Save, and Channex pushes the rule to Airbnb.</p>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-discounts-step4.webp" alt="Booking ahead discount rule set to 56 days with a percentage discount" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-discounts-step4.webp" alt="Booking ahead discount rule set to 56 days with a percentage discount" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Set the window in days and the discount percentage</figcaption>
       </figure>
 
@@ -416,7 +447,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-12-05",
     category: blogCategories[4],
     tags: ["Airbnb", "Early Bird", "Airbnb Days", "Discounts", "Pricing Strategy", "Revenue Management", "Channex"],
-    featuredImage: "/lovable-uploads/blog-airbnb-early-bird-discount-header.webp",
+    featuredImage: "/images/blog/blog-airbnb-early-bird-discount-header.webp",
     readTime: 6,
     metaDescription: "Set Airbnb's Early Bird discount from Channex. A 15%+ Booking ahead rule rewards January planners and qualifies listings for Airbnb Days (11–24 January 2027)."
   },
@@ -507,7 +538,7 @@ export const blogPosts: BlogPost[] = [
       <p>Open your Airbnb channel in Channex and go to the <strong>Listing</strong> tab. Each connected listing shows its ID, publication status, pricing mode and a <strong>Promotions</strong> column. Where promotions are available for a listing, you will see <strong>Available</strong> as a link.</p>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-airbnb-promotions-listing.webp" alt="Channex Airbnb channel Listing tab showing two published listings with a Promotions column marked Available" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-airbnb-promotions-listing.webp" alt="Channex Airbnb channel Listing tab showing two published listings with a Promotions column marked Available" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">The Listing tab, with promotions shown as "Available" per listing</figcaption>
       </figure>
 
@@ -516,7 +547,7 @@ export const blogPosts: BlogPost[] = [
       <p>Click <strong>Available</strong> to open the Promotions panel for that listing. You will see every promotion Airbnb currently offers for it, each with its own description and discount rate. Switch on <strong>High-Rated Guest Discount</strong> and Channex pushes the change to Airbnb for you.</p>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-airbnb-promotions-panel.webp" alt="Channex Promotions panel showing the High-Rated Guest Discount at 15% and the Mobile-Only Discount at 10%, each with a toggle" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-airbnb-promotions-panel.webp" alt="Channex Promotions panel showing the High-Rated Guest Discount at 15% and the Mobile-Only Discount at 10%, each with a toggle" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">The Promotions panel — High-Rated Guest Discount (15%) and Mobile-Only Discount (10%)</figcaption>
       </figure>
 
@@ -577,7 +608,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-09-10",
     category: blogCategories[4],
     tags: ["Airbnb", "Promotions", "Discounts", "Guest Quality", "Revenue Management", "Channex"],
-    featuredImage: "/lovable-uploads/blog-airbnb-high-rated-guest-discount-header.webp",
+    featuredImage: "/images/blog/blog-airbnb-high-rated-guest-discount-header.webp",
     readTime: 6,
     metaDescription: "Enable Airbnb's Top-rated guests discount from Channex: 15% off for guests with 3+ reviews and a 4.8+ rating. Airbnb estimates ~11% more gross booking value and ~14% more nights booked."
   },
@@ -618,7 +649,7 @@ export const blogPosts: BlogPost[] = [
       <p>In Channex, open your Airbnb channel and select the <strong>Listing</strong> tab. Every connected listing is shown with its ID, status, pricing mode and a <strong>Promotions</strong> column. Listings that can run promotions show <strong>Available</strong>.</p>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-airbnb-promotions-listing.webp" alt="Channex Airbnb channel Listing tab showing two published listings with a Promotions column marked Available" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-airbnb-promotions-listing.webp" alt="Channex Airbnb channel Listing tab showing two published listings with a Promotions column marked Available" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Promotions are managed per listing, from the Listing tab</figcaption>
       </figure>
 
@@ -627,7 +658,7 @@ export const blogPosts: BlogPost[] = [
       <p>Click <strong>Available</strong> to open the Promotions panel. Find <strong>Mobile-Only Discount</strong>, check the stated discount, and switch the toggle on. Channex sends the change to Airbnb — there is nothing to save in the extranet afterwards.</p>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-airbnb-promotions-panel.webp" alt="Channex Promotions panel showing the Mobile-Only Discount at 10% and the High-Rated Guest Discount at 15%, each with a toggle" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-airbnb-promotions-panel.webp" alt="Channex Promotions panel showing the Mobile-Only Discount at 10% and the High-Rated Guest Discount at 15%, each with a toggle" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Mobile-Only Discount (10%) alongside the High-Rated Guest Discount (15%)</figcaption>
       </figure>
 
@@ -686,7 +717,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-09-10",
     category: blogCategories[4],
     tags: ["Airbnb", "Promotions", "Discounts", "Mobile", "Direct Distribution", "Channex"],
-    featuredImage: "/lovable-uploads/blog-airbnb-mobile-only-discount-header.webp",
+    featuredImage: "/images/blog/blog-airbnb-mobile-only-discount-header.webp",
     readTime: 5,
     metaDescription: "Turn on Airbnb's Mobile-Only Discount from Channex: 10% off for guests booking in the Airbnb app on Android and iOS. Setup steps, tactics, and how promotions override discounts."
   },
@@ -722,7 +753,7 @@ export const blogPosts: BlogPost[] = [
       <p>Set up your two discount tiers as shown below. For a <strong>weekly discount</strong>, set the condition to <code>&ge; 7 days</code> and enter your desired percentage (e.g., 5%). For a <strong>monthly discount</strong>, add a second rule with <code>&ge; 30 days</code> and a higher percentage (e.g., 10%) to reward longer commitments.</p>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-airbnb-weekly-monthly-discounts-screenshot.webp" alt="Channex Pricing Settings showing weekly (7+ days, 5%) and monthly (30+ days, 10%) long-term stay discounts" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-airbnb-weekly-monthly-discounts-screenshot.webp" alt="Channex Pricing Settings showing weekly (7+ days, 5%) and monthly (30+ days, 10%) long-term stay discounts" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Weekly (7+ nights, 5% off) and monthly (30+ nights, 10% off) discount rules configured in Channex Pricing Settings</figcaption>
       </figure>
 
@@ -743,7 +774,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-03-19",
     category: blogCategories[4],
     tags: ["Airbnb", "Discounts", "Revenue Management", "Long-Stay", "Channex"],
-    featuredImage: "/lovable-uploads/blog-airbnb-weekly-monthly-discounts-header.webp",
+    featuredImage: "/images/blog/blog-airbnb-weekly-monthly-discounts-header.webp",
     readTime: 4,
     metaDescription: "Learn how to set up weekly and monthly length-of-stay discounts on Airbnb using Channex to attract longer bookings and increase revenue."
   },
@@ -767,7 +798,7 @@ export const blogPosts: BlogPost[] = [
       <p>When you receive a notification, you can see the alert type, the property it relates to, and a summary of the required action. Best of all, <strong>clicking the notification takes you directly to the relevant page in the Airbnb extranet</strong>, eliminating the need to manually search for the issue.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-notifications-feed.webp" alt="Channex Live Feed Events showing various Airbnb Notifications" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-notifications-feed.webp" alt="Channex Live Feed Events showing various Airbnb Notifications" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Live Feed Events displaying real-time Airbnb notifications</figcaption>
       </figure>
       
@@ -782,7 +813,7 @@ export const blogPosts: BlogPost[] = [
       <p>These alerts relate to essential account information that could impact your ability to get paid. Acting on them quickly is critical. Examples include prompts to update your account details or add US tax information, both necessary steps for processing payouts and keeping your account active.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-notifications-account.webp" alt="Examples of account-related notifications for tax info and details updates" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-notifications-account.webp" alt="Examples of account-related notifications for tax info and details updates" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Account-related notifications requiring immediate attention</figcaption>
       </figure>
       
@@ -791,7 +822,7 @@ export const blogPosts: BlogPost[] = [
       <p>Airbnb closely monitors listing performance. These notifications give you an early warning about potential problems, allowing you to take corrective action before a listing is suspended. You may receive quality notifications warning about potential suspension due to quality standards, alerts to take action on specific listing issues, or account-level warnings about issues across multiple listings that could affect your payouts if not addressed.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-notifications-quality.webp" alt="Examples of quality and issue-related notifications" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-notifications-quality.webp" alt="Examples of quality and issue-related notifications" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Quality warnings and listing issue notifications</figcaption>
       </figure>
       
@@ -800,7 +831,7 @@ export const blogPosts: BlogPost[] = [
       <p>Stay informed about changes to your listings' visibility on Airbnb. For example, you will receive confirmation when a previously suspended or deactivated listing is reactivated and visible to guests again.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-notifications-reactivation.webp" alt="Example of a Listing Reactivation notification" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-notifications-reactivation.webp" alt="Example of a Listing Reactivation notification" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Listing reactivation confirmation notification</figcaption>
       </figure>
       
@@ -811,7 +842,7 @@ export const blogPosts: BlogPost[] = [
       <p>Your Live Feed contains many different event types. To focus solely on these important Airbnb alerts, simply use the <strong>Filter</strong> dropdown on the Live Feed Events page and select <strong>"Airbnb Notification"</strong>. This will hide all other events, giving you a clear, actionable list of items that require your attention.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-notifications-filter.webp" alt="Filtering the Live Feed to show only Airbnb Notifications" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-notifications-filter.webp" alt="Filtering the Live Feed to show only Airbnb Notifications" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Use the filter dropdown to view only Airbnb notifications</figcaption>
       </figure>
       
@@ -829,7 +860,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-02-12",
     category: blogCategories[3],
     tags: ["Product Updates", "Airbnb", "Notifications", "Live Feed", "Quality Management", "Account Management"],
-    featuredImage: "/lovable-uploads/blog-airbnb-notifications-header.webp",
+    featuredImage: "/images/blog/blog-airbnb-notifications-header.webp",
     readTime: 5,
     metaDescription: "Stay ahead of Airbnb issues with real-time notifications in Channex. Get alerts for quality warnings, account updates, and listing changes with direct links to resolve them in the Airbnb extranet."
   },
@@ -867,7 +898,7 @@ export const blogPosts: BlogPost[] = [
       <p>First, go to the <strong>Edit Channel</strong> screen for the relevant OTA, such as Airbnb. Select the <strong>Listing</strong> tab to see all your properties. Find the property you wish to update and click on the <strong>Actions</strong> dropdown menu. From there, select <strong>Price settings</strong>.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-discounts-step1.webp" alt="Navigating to Price Settings in Channex" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-discounts-step1.webp" alt="Navigating to Price Settings in Channex" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Navigate to Price Settings from the Listing tab</figcaption>
       </figure>
       
@@ -876,7 +907,7 @@ export const blogPosts: BlogPost[] = [
       <p>In the <strong>Price Settings</strong> window, you will see an overview of your current pricing structure. To add a new promotion, click on the <strong>Add discount rule</strong> link located under the "Length of stay discounts" section.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-discounts-step2.webp" alt="Adding a discount rule in Channex" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-discounts-step2.webp" alt="Adding a discount rule in Channex" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Click "Add discount rule" to create a new promotion</figcaption>
       </figure>
       
@@ -885,7 +916,7 @@ export const blogPosts: BlogPost[] = [
       <p>A dropdown menu will appear with three options. Select <strong>Booking ahead</strong> to create an Early Bird discount or <strong>Last-minute</strong> to create a last-minute offer.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-discounts-step3.webp" alt="Selecting the discount type" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-discounts-step3.webp" alt="Selecting the discount type" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Choose between Booking ahead, Last-minute, or Long-term stay discounts</figcaption>
       </figure>
       
@@ -894,7 +925,7 @@ export const blogPosts: BlogPost[] = [
       <p>Now, you can define the specific conditions for your discount. For an <strong>Early Bird (Booking ahead)</strong> discount, specify the minimum number of days in advance a guest must book to qualify and the percentage discount they will receive. For example, you could offer a 10% discount for bookings made 56 days or more in advance.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-discounts-step4.webp" alt="Configuring an Early Bird discount" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-discounts-step4.webp" alt="Configuring an Early Bird discount" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Set the booking window (56 days ahead) and discount percentage (10%)</figcaption>
       </figure>
       
@@ -905,7 +936,7 @@ export const blogPosts: BlogPost[] = [
       <p>Once configured, your new discount rules will be clearly displayed in the Price Settings window. You can add multiple rules to create a comprehensive pricing strategy that rewards both early planners and spontaneous travelers. Review the settings to ensure they align with your revenue goals.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/blog-discounts-step5.webp" alt="Reviewing active Early Bird and Last-Minute discounts" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/blog-discounts-step5.webp" alt="Reviewing active Early Bird and Last-Minute discounts" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Both Early Bird (56 days, 10%) and Last-Minute (6 days, 15%) discounts active</figcaption>
       </figure>
       
@@ -923,7 +954,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-02-12",
     category: blogCategories[4],
     tags: ["Best Practices", "Pricing Strategy", "Revenue Management", "Discounts", "Early Bird", "Last-Minute", "Dynamic Pricing"],
-    featuredImage: "/lovable-uploads/blog-basic-discounts-header.webp",
+    featuredImage: "/images/blog/blog-basic-discounts-header.webp",
     readTime: 6,
     metaDescription: "Learn how to maximize revenue with Early Bird and Last-Minute discounts in Channex. Step-by-step guide to implementing strategic pricing that attracts both planners and spontaneous travelers."
   },
@@ -952,7 +983,7 @@ export const blogPosts: BlogPost[] = [
       <p>This makes it easier to detect early signs of quality degradation, even when overall ratings remain high.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/trip-issues-dashboard.webp" alt="Channex Hosting Quality Dashboard showing review scores, listing status, and top negative tags" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/trip-issues-dashboard.webp" alt="Channex Hosting Quality Dashboard showing review scores, listing status, and top negative tags" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Performance Dashboard showing trip issues and quality metrics</figcaption>
       </figure>
       
@@ -1005,7 +1036,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-01-09",
     category: blogCategories[3],
     tags: ["Product Updates", "Airbnb", "Quality Management", "Performance Dashboard", "Trip Issues", "Review Analytics"],
-    featuredImage: "/lovable-uploads/trip-issues-header.webp",
+    featuredImage: "/images/blog/trip-issues-header.webp",
     readTime: 5,
     metaDescription: "Monitor Airbnb trip issues and quality signals in Channex's Performance Dashboard. Identify recurring problems early and maintain listing visibility with actionable insights."
   },
@@ -1040,7 +1071,7 @@ export const blogPosts: BlogPost[] = [
       </ul>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/airbnb-promo-available.webp" alt="Channex Listing tab showing New Listing Promo Available status" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-promo-available.webp" alt="Channex Listing tab showing New Listing Promo Available status" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">New Listing Promo showing as "Available" for eligible listings</figcaption>
       </figure>
       
@@ -1068,7 +1099,7 @@ export const blogPosts: BlogPost[] = [
       </table>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/airbnb-promo-disable.webp" alt="Channex showing option to disable running New Listing Promo" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-promo-disable.webp" alt="Channex showing option to disable running New Listing Promo" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Easily disable a running promotion with one click</figcaption>
       </figure>
       
@@ -1096,7 +1127,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-01-08",
     category: blogCategories[3],
     tags: ["Product Updates", "Airbnb", "New Listing", "Promotion", "Discounts", "Channel Management"],
-    featuredImage: "/lovable-uploads/airbnb-new-listing-promo-header.webp",
+    featuredImage: "/images/blog/airbnb-new-listing-promo-header.webp",
     readTime: 4,
     metaDescription: "Manage Airbnb's New Listing Promotion directly from Channex. Get your first 3 bookings 20% faster with a 20% discount for new properties."
   },
@@ -1118,7 +1149,7 @@ export const blogPosts: BlogPost[] = [
       <p>Today we're launching the <strong>Airbnb Listing Quality Dashboard</strong> inside Channex: a single screen that shows your entire performance picture, week-by-week, with the metrics that actually matter for ranking and guest conversion.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/airbnb-quality-dashboard.webp" alt="Channex Airbnb Listing Quality Dashboard showing review scores, stats, and performance metrics" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-quality-dashboard.webp" alt="Channex Airbnb Listing Quality Dashboard showing review scores, stats, and performance metrics" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">The new Airbnb Listing Quality Dashboard in Channex</figcaption>
       </figure>
       
@@ -1215,7 +1246,7 @@ export const blogPosts: BlogPost[] = [
       <p>This dashboard is the result.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/airbnb-quality-dashboard-menu.webp" alt="Channex Actions menu showing Performance Dashboard option" style="width: 100%; max-width: 500px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-quality-dashboard-menu.webp" alt="Channex Actions menu showing Performance Dashboard option" style="width: 100%; max-width: 500px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Access the Performance Dashboard from the Actions menu</figcaption>
       </figure>
       
@@ -1258,7 +1289,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2025-11-21",
     category: blogCategories[3],
     tags: ["Product Updates", "Airbnb", "Quality Metrics", "Performance Dashboard", "Review Management"],
-    featuredImage: "/lovable-uploads/airbnb-quality-dashboard.webp",
+    featuredImage: "/images/blog/airbnb-quality-dashboard.webp",
     readTime: 7,
     metaDescription: "Discover Channex's new Airbnb Listing Quality Dashboard: track review scores, quality status, and guest feedback tags in one place to improve search ranking and visibility."
   },
@@ -1286,7 +1317,7 @@ export const blogPosts: BlogPost[] = [
       <p>We've now added a clear visual indicator in Channex to show you exactly when this happens. In the calendar, these dates appear with red stripes, like this:</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/sandwich-nights-calendar.webp" alt="Channex calendar showing Sandwich Nights with red diagonal stripes" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/sandwich-nights-calendar.webp" alt="Channex calendar showing Sandwich Nights with red diagonal stripes" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Red diagonal stripes indicate nights that are available but unbookable due to minimum stay restrictions</figcaption>
       </figure>
       
@@ -1413,196 +1444,176 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2025-11-21",
     category: blogCategories[3],
     tags: ["Product Updates", "Rate Management", "Revenue Management", "Channex Features", "Minimum Stay"],
-    featuredImage: "/lovable-uploads/sandwich-nights-calendar.webp",
+    featuredImage: "/images/blog/sandwich-nights-calendar.webp",
     readTime: 8,
     metaDescription: "Discover how Channex's new Sandwich Nights feature helps you identify and fix unbookable dates caused by minimum stay restrictions, preventing lost revenue."
   },
   {
     id: "staah-su-vs-channex-alternative",
-    title: "STAAH SU vs Channex: Channel Manager Comparison for PMS Providers (2026)",
-    seoTitle: "STAAH SU vs Channex: Comparison for PMS Providers",
+    title: "STAAH SU vs Channex: Channel Manager Comparison for PMS Providers (2027)",
+    seoTitle: "STAAH SU vs Channex (2027): Comparison for PMS Providers",
     slug: "staah-su-vs-channex-alternative",
-    excerpt: "Detailed comparison of STAAH SU and Channex channel managers. Compare pricing, API integration, OTA connections, and features to find the best fit for your PMS.",
+    excerpt: `How STAAH SU and Channex compare for PMS providers: channels, pricing, contract terms, API integration and white-label. Channex connects to ${OTA_CHANNEL_COUNT} booking channels and publishes its prices.`,
     content: `
-      <p>Look, STAAH SU has been around longer than us. They've got more OTA connections—especially the smaller regional ones.</p>
-      
-      <p>When we mention this to PMS companies, most of them say the same thing: "That's fine. We really only care about the big OTAs anyway."</p>
-      
-      <p>Fair enough. So let's compare what actually matters.</p>
+      <div class="${comparisonBodyClass}">
+      <p class="text-sm text-muted-foreground"><em>Details about Su come from its public website and API docs.</em></p>
 
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+      <p>Look, STAAH has been around longer than us. They started in 2008, we started in 2020. Su, their channel manager for PMS companies, also advertises a lot more channels than we have.</p>
 
-      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Quick Comparison</h2>
-      <div style="overflow-x: auto; margin: 2rem 0;">
-        <table style="width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0; background: white; border-radius: 8px;">
-          <thead>
-            <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
-              <th style="padding: 1rem; text-align: left; font-weight: 600; color: #1e293b;">Feature</th>
-              <th style="padding: 1rem; text-align: center; font-weight: 600; color: #1e293b;">STAAH SU</th>
-              <th style="padding: 1rem; text-align: center; font-weight: 600; color: #1e293b;">Channex</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-bottom: 1px solid #e2e8f0;">
-              <td style="padding: 1rem; font-weight: 500;">OTA Connections</td>
-              <td style="padding: 1rem; text-align: center;">100+ (regional focus)</td>
-              <td style="padding: 1rem; text-align: center;">50+ (major OTAs)</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-              <td style="padding: 1rem; font-weight: 500;">Pricing Model</td>
-              <td style="padding: 1rem; text-align: center;">Per room/hotel size</td>
-              <td style="padding: 1rem; text-align: center; color: #059669; font-weight: 600;">Low per-property fee</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #e2e8f0;">
-              <td style="padding: 1rem; font-weight: 500;">Target Audience</td>
-              <td style="padding: 1rem; text-align: center;">Hotels + PMS</td>
-              <td style="padding: 1rem; text-align: center; color: #059669; font-weight: 600;">PMS providers only</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-              <td style="padding: 1rem; font-weight: 500;">API Type</td>
-              <td style="padding: 1rem; text-align: center;">Legacy SOAP/REST</td>
-              <td style="padding: 1rem; text-align: center; color: #059669; font-weight: 600;">Modern REST + Webhooks</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #e2e8f0;">
-              <td style="padding: 1rem; font-weight: 500;">Integration Time</td>
-              <td style="padding: 1rem; text-align: center;">2-3 months</td>
-              <td style="padding: 1rem; text-align: center; color: #059669; font-weight: 600;">2-4 weeks</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-              <td style="padding: 1rem; font-weight: 500;">White-Label</td>
-              <td style="padding: 1rem; text-align: center;">Limited</td>
-              <td style="padding: 1rem; text-align: center; color: #059669; font-weight: 600;">Full white-label</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p>The number that matters is how many of the channels <em>your</em> customers use are on the list. If we cover those, here's how the two compare.</p>
 
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+      <h2>Quick Comparison</h2>
+      <table data-markdown-table class="my-6 w-full border-collapse text-left text-sm leading-normal sm:text-[0.95rem] [&_td]:align-top [&_th]:align-top [&_tbody_th]:font-semibold max-sm:block max-sm:border-b max-sm:border-foreground max-sm:[&_thead]:sr-only max-sm:[&_tbody]:block max-sm:[&_tbody_tr]:block max-sm:[&_tbody_tr]:border-t max-sm:[&_tbody_tr]:border-foreground max-sm:[&_tbody_tr]:py-3 max-sm:[&_tbody_th]:block max-sm:[&_tbody_th]:pb-1 max-sm:[&_tbody_th]:text-base max-sm:[&_td]:grid max-sm:[&_td]:grid-cols-[5.5rem_1fr] max-sm:[&_td]:gap-3 max-sm:[&_td]:py-1 max-sm:[&_td]:before:font-semibold max-sm:[&_td]:before:text-muted-foreground max-sm:[&_td]:before:content-[attr(data-label)] sm:[&_td]:border-t sm:[&_td]:p-3 sm:[&_th]:p-3 sm:[&_tbody_th]:whitespace-nowrap sm:[&_tbody_th]:border-t sm:border-b sm:[&_thead_th]:bg-ink sm:[&_thead_th]:font-semibold sm:[&_thead_th]:text-white sm:[&_tbody]:bg-card">
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">STAAH SU</th><th scope="col">Channex</th></tr>
+        </thead>
+        <tbody>
+          ${comparisonRows.map(([feature, su, channex]) => `<tr><th scope="row">${feature}</th><td data-label="STAAH SU">${su}</td><td data-label="Channex">${channex}</td></tr>`).join("\n          ")}
+        </tbody>
+      </table>
 
-      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">The stuff people actually ask about</h2>
+      <h2>The stuff people actually ask about</h2>
 
-      <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #334155;">So you don't have 100+ OTAs?</h3>
-      <p>Nope. And that's on purpose. About 90% of bookings come from five channels: Booking.com, Expedia, Airbnb, Agoda, and Trip.com. We focus on keeping those rock-solid and certifying updates quickly. Less clutter, more reliability.</p>
+      <h3>Which channels do you have?</h3>
+      <p>${OTA_CHANNEL_COUNT} booking channels. That includes Booking.com, Expedia, Airbnb, Vrbo, Agoda, Trip.com, Google, Hotelbeds and Hostelworld, plus regional ones like Despegar, Traveloka, MakeMyTrip and Check24. Check the full list on our <a href="/integrations">integrations page</a> against what your customers sell on.</p>
 
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #334155;">How does pricing work?</h3>
-      <p>STAAH SU usually charges based on room count or hotel size. We charge a low flat fee per property. That's it. No tiers, no usage calculations, no calling sales to change your plan.</p>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #334155;">Do you sell directly to hotels?</h3>
-      <p>No. We only work with PMS companies. We don't market to hotels, and we'll never compete with your customers. You control the relationship.</p>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #334155;">How long does integration take?</h3>
-      <p>We use modern REST APIs and webhooks. Most PMS companies go live in a few weeks instead of months. Full docs, test sandbox, no hand-holding required.</p>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #334155;">Is it just channel management?</h3>
-      <p>Mostly, but we've got a couple other things if you need them:</p>
+      <h3>How does pricing work?</h3>
+      <p>We publish ours. You pay a monthly platform fee plus a fee for each property with at least one active channel:</p>
       <ul>
-        <li><strong>Payment Gateway</strong> – PCI-compliant pass-through to Stripe and others</li>
-        <li><strong>RatePanda</strong> (launching H1 2026) – AI-based daily pricing</li>
+        <li><strong>Platform fee:</strong> $${PLATFORM_FEE} a month. It covers API access, the Channel and Mapping API, the dashboard, unlimited users, support and onboarding help.</li>
+        <li><strong>Hotels:</strong> $${HOTEL_BASE_RATE} per property a month.</li>
+        <li><strong>Vacation rentals:</strong> $${usd(VR_BASE_RATE)} per unit a month.</li>
       </ul>
-      <p>Same API, add them whenever.</p>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-
-      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Other questions we get</h2>
-
-      <h3 style="font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #334155;">What about regional OTAs?</h3>
-      <p>We add them based on what partners actually need. If a channel matters to your hotels, let us know and we'll bump it up the list.</p>
-
-      <h3 style="font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #334155;">Is migration a pain?</h3>
-      <p>Usually takes about 2 weeks with our migration toolkit. We'll help you through it.</p>
-
-      <h3 style="font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #334155;">Can we test it first?</h3>
-      <p>Yeah, sandbox is free. Use it as long as you need.</p>
-
-      <h3 style="font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #334155;">What's support like?</h3>
-      <p>Real developers on email and Slack. No ticket queues.</p>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Why some PMS companies pick us</h2>
-
-      <div style="background: #f8fafc; border-left: 4px solid #3b82f6; padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
-        <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #1e293b;">Modern API</h3>
-        <ul style="margin-left: 1.5rem; color: #475569;">
-          <li>REST instead of SOAP</li>
-          <li>Webhooks for real-time updates</li>
-          <li>Actual documentation with examples</li>
-          <li>Slack channel with other devs</li>
-        </ul>
-      </div>
-
-      <div style="background: #f8fafc; border-left: 4px solid #3b82f6; padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
-        <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #1e293b;">Simple pricing</h3>
-        <ul style="margin-left: 1.5rem; color: #475569;">
-          <li>No hidden fees</li>
-          <li>Costs don't balloon as you grow</li>
-          <li>No contracts</li>
-          <li><a href="/pricing" style="color: #3b82f6; text-decoration: underline;">Low per-property pricing</a></li>
-        </ul>
-      </div>
-
-      <div style="background: #f8fafc; border-left: 4px solid #3b82f6; padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
-        <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #1e293b;">Actually white-label</h3>
-        <ul style="margin-left: 1.5rem; color: #475569;">
-          <li>Your brand everywhere</li>
-          <li>No "Powered by" badges</li>
-          <li>Custom domains</li>
-          <li>You own the customer relationship</li>
-        </ul>
-      </div>
-
-      <div style="background: #f8fafc; border-left: 4px solid #3b82f6; padding: 1.5rem; margin: 2rem 0; border-radius: 8px;">
-        <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #1e293b;">We're not your competitor</h3>
-        <ul style="margin-left: 1.5rem; color: #475569;">
-          <li>We don't sell to hotels</li>
-          <li>No hotel marketing from us</li>
-          <li>Your market stays yours</li>
-        </ul>
-      </div>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b;">Want to dig deeper?</h2>
-      
-      <p style="font-size: 1.125rem; color: #475569; margin-bottom: 2rem;">We can walk you through migration timeline, costs, and how the API works for your specific setup.</p>
-
-      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin: 2rem 0;">
-        <a href="/contact" style="display: inline-block; background: #3b82f6; color: white; padding: 0.875rem 1.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3); transition: all 0.2s;">Book a 15-min call</a>
-        <a href="https://docs.channex.io/" target="_blank" style="display: inline-block; background: white; color: #3b82f6; padding: 0.875rem 1.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: 2px solid #3b82f6; transition: all 0.2s;">Check the docs</a>
-        <a href="https://staging.channex.io/" target="_blank" style="display: inline-block; background: white; color: #3b82f6; padding: 0.875rem 1.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: 2px solid #3b82f6; transition: all 0.2s;">Try the sandbox</a>
-      </div>
-
-      <p style="color: #64748b; margin-top: 1.5rem;">Or just email: <a href="mailto:support@channex.io" style="color: #3b82f6; text-decoration: underline; font-weight: 600;">support@channex.io</a></p>
-
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;" />
-
-      <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; color: #1e293b;">Further reading</h2>
-      <ul style="list-style: none; padding: 0;">
-        <li style="margin-bottom: 0.5rem;">→ <a href="/features" style="color: #3b82f6; text-decoration: underline;">All features</a></li>
-        <li style="margin-bottom: 0.5rem;">→ <a href="https://docs.channex.io/" target="_blank" style="color: #3b82f6; text-decoration: underline;">API docs</a></li>
-        <li style="margin-bottom: 0.5rem;">→ <a href="/pricing" style="color: #3b82f6; text-decoration: underline;">Pricing</a></li>
+      <p>Volume discounts kick in automatically. Hotels drop to ${tierList(HOTEL_TIERS, "hotels")}. Vacation rentals drop to ${tierList(VR_TIERS, "units")}.</p>
+      <p>A few things cost extra:</p>
+      <ul>
+        <li><strong>Messages &amp; Reviews:</strong> an optional add-on at $${HOTEL_BASE_RATE} per hotel or $${usd(VR_BASE_RATE)} per vacation rental unit a month.</li>
+        <li><strong>Large properties:</strong> each hotel includes 20 room types and 200 rate plans. Each vacation rental includes 10 rate plans per room type. You only pay overage on what's above those limits.</li>
+        <li><strong>Duplicate connections:</strong> $${DUPLICATE_CHANNEL_FEE} a month for each extra connection from one property to the same OTA.</li>
+        <li><strong>Stripe tokenisation:</strong> $${usd(STRIPE_TOKENISATION_FEE)} per transaction, only if you use it.</li>
       </ul>
+      <p>There's no setup fee, no minimum number of properties and no commission on bookings. Prices exclude VAT. The <a href="/pricing">pricing page</a> has the full details and a calculator to estimate your monthly bill before usage fees.</p>
+      <p>One honest caveat: the platform fee is flat, so if you're connecting a single hotel, buying a channel manager directly will cost you less.</p>
+      <p>Su describes its pricing as a flat fee per property or per unit, with a minimum and maximum monthly fee per hotel. You get the actual numbers by talking to their team.</p>
+
+      <h3>Is there a contract?</h3>
+      <p>Yes. Our standard <a href="/terms">Customer Agreement</a> runs for one year and renews automatically for another year at a time, unless your order says otherwise. You're not locked in, though. You can cancel any time with 30 days' written notice.</p>
+      <p>We bill monthly, in advance. If you're a new customer and it's not working out, cancel within 30 days of your first payment and we'll refund your first monthly invoice.</p>
+
+      <h3>How does white-label work?</h3>
+      <p>It's API-first. You build your own channel management screens inside your PMS with our <a href="${CHANNEL_API_URL}">Channel API</a>, including channel setup and mapping. Your users work in your interface and never need to see a Channex screen. They still authorize the connection on the OTA's side.</p>
+      <p>Rather not build mapping yourself? You can <a href="https://docs.channex.io/api-v.1-documentation/channel-iframe">embed our mapping screen</a> in your PMS.</p>
+
+      <h3>Do you sell directly to hotels?</h3>
+      <p>No. We sell to the people who build the software: PMS and booking engine companies, and hotel groups building their own system. Our agreement says we won't use your data to contact or market to your clients or their guests, even after you leave. You keep the customer relationship.</p>
+
+      <h3>How long does integration take?</h3>
+      <p>We have a REST API with JSON and webhooks. ${AI_BUILD_DESCRIPTION}</p>
+      <p>So I won't promise you a go-live date. It depends on your PMS, how much you build and how quickly your properties authorize their OTA accounts. Certification ends with a live screen-sharing review, where you show the flows working in your own PMS. Our <a href="${INTEGRATION_GUIDE_PATH}">integration guide</a> walks through it.</p>
+
+      <h3>Is it just channel management?</h3>
+      <p>Mostly, yes. We're not a PMS and we don't make a revenue management tool. There are a couple of add-ons if you need them:</p>
+      <ul>
+        <li><strong>Messages &amp; Reviews</strong> – guest <a href="https://docs.channex.io/api-v.1-documentation/messages-collection">messages</a> and <a href="https://docs.channex.io/api-v.1-documentation/reviews-collection">reviews</a> from Booking.com, Expedia and Airbnb through one API.</li>
+        <li><strong>Stripe tokenisation</strong> – we pass a booking's card details to your <a href="https://docs.channex.io/api-v.1-documentation/stripe-tokenization-app">Stripe account</a>, and give your system a token.</li>
+      </ul>
+      <p>You switch them on per property through the API.</p>
+
+      <h3>What can't you do?</h3>
+      <p>We can't create listings on OTAs or update content like photos and amenities yet. That's planned for Booking.com and Airbnb only in 2027, and it's a target, not a guaranteed date. A PMS also generally can't change dates or cancel an OTA reservation through us. And not every channel supports every feature, so check the docs for the ones you need.</p>
+
+      <h2>Other questions we get</h2>
+
+      <h3>What about regional OTAs?</h3>
+      <p>We're happy to add them. The OTA has to agree to connect with us and give us their API docs. They can also connect to us themselves through our <a href="https://docs.channex.io/for-ota/open-channel-api">Open Channel API</a>. If a channel matters to your customers, tell us.</p>
+
+      <h3>Is migration a pain?</h3>
+      <p>It takes some planning, and I won't put a number of weeks on it. You build and certify the integration first. Then each property switches its OTA connections over to Channex, which means getting the account owner involved. Before you open inventory, reconcile future reservations with your PMS. On Booking.com you can pull those in, and other channels have their own process. Our team can help you plan it.</p>
+
+      <h3>Can we test it first?</h3>
+      <p>Yeah, the <a href="https://staging.channex.io/">sandbox</a> is free. Sign up yourself, no sales call and no card. We have test accounts for Booking.com and Airbnb so you can test bookings, changes and cancellations.</p>
+
+      <h3>What's support like?</h3>
+      <p>Tech support by chat and email is included. We reply during UK and European working hours. You can message any time, but replies may take longer outside those hours. You handle first-line support for your customers and we back you up. There's also a public <a href="https://status.channex.io/">status page</a>.</p>
+
+      <h2>Why some PMS companies pick us</h2>
+      </div>
+
+      <div class="mt-6 grid border-l border-t border-foreground sm:grid-cols-2 [&>div]:border-b [&>div]:border-r [&>div]:border-foreground [&>div]:bg-card [&>div]:p-5 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_li]:mb-2 [&_li]:leading-snug [&_ul]:text-[0.95rem]">
+        <div>
+          <h3>An API you can just start on</h3>
+          <ul>
+            <li>REST, JSON and webhooks</li>
+            <li>Public docs and an <a class="text-link" href="https://openapi.channex.io/public/openapi.json">OpenAPI spec</a></li>
+            <li>Free sandbox you sign up for yourself</li>
+            <li>Logs of what was sent to each channel</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pricing you can read</h3>
+          <ul>
+            <li>Fees and extras on the <a class="text-link" href="/pricing">pricing page</a></li>
+            <li>Automatic volume discounts</li>
+            <li>No setup fee or booking commission</li>
+            <li>Cancel any time on 30 days' written notice</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Your interface</h3>
+          <ul>
+            <li>Build your own screens with the Channel API</li>
+            <li>Mapping API included in the plan</li>
+            <li>No Channex logo or credit required</li>
+          </ul>
+        </div>
+        <div>
+          <h3>We're not your competitor</h3>
+          <ul>
+            <li>We don't sell direct to hotels</li>
+            <li>We won't approach your customers</li>
+            <li>We're not a PMS and don't plan to be</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="${comparisonBodyClass}">
+      <h2>Want to dig deeper?</h2>
+
+      <p>Tell us what you're building and which channels you need. We'll talk through costs and how the API fits your setup. Or skip us and start building.</p>
+      </div>
+
+      <div class="my-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href="/contact" class="btn-primary">Talk to us</a>
+        <a href="https://docs.channex.io/" class="btn-outline">Check the docs</a>
+        <a href="https://staging.channex.io/" class="btn-outline">Try the sandbox</a>
+      </div>
+
+      <div class="${comparisonBodyClass}">
+      <p>Or just email: <a href="mailto:hello@channex.io">hello@channex.io</a></p>
+
+      <h2>Further reading</h2>
+      <ul>
+        <li><a href="/features">All features</a></li>
+        <li><a href="${INTEGRATION_GUIDE_PATH}">Integration guide for developers and AI assistants</a></li>
+        <li><a href="https://docs.channex.io/">API docs</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/terms">Customer Agreement</a></li>
+      </ul>
+      <p class="text-sm text-muted-foreground">Su sources: <a href="https://www.su-api.com/">su-api.com</a>, <a href="https://www.su-api.com/private-label-channel-manager/">product page</a>, <a href="https://go.su-api.com/su-pricing">pricing</a> and <a href="https://suissu.gitbook.io/su-api-documentation">API docs</a>. STAAH's founding year is from <a href="https://www.theaccessgroup.com/en-au/about/news/the-access-group-launches-apac-hospitality-division-with-the-acquisition-of-staah/">The Access Group</a>.</p>
+      </div>
     `,
     author: {
       name: "Evan Davies",
       avatar: "/placeholder.svg",
-      bio: "Tech Entrepreneur. Founder of channex.io, the new secure hotel distribution system."
+      bio: "CEO and co-founder of Channex."
     },
     publishDate: "2026-01-03",
+    updatedDate: "2027-01-02",
     category: blogCategories[0],
     tags: ["STAAH SU", "Alternative", "PMS", "Channel Manager", "API", "Integration", "Comparison"],
-    featuredImage: "/lovable-uploads/staah-channex-comparison-v2.webp",
-    readTime: 5,
-    metaDescription: "STAAH SU vs Channex comparison: Compare pricing (per-property vs per-room), API integration (2-4 weeks vs 2-3 months), OTA connections, and white-label features for PMS providers."
+    featuredImage: "/images/blog/staah-channex-comparison-v2.webp",
+    readTime: 6,
+    metaDescription: `STAAH SU vs Channex for PMS providers in 2027. Compare channels, pricing, contracts, API integration and white-label. Channex connects ${OTA_CHANNEL_COUNT} channels.`
   },
   {
     id: "airbnb-review-tags-channex",
@@ -1616,12 +1627,12 @@ export const blogPosts: BlogPost[] = [
       <p>Airbnb's Review Tags are additional labels that guests and hosts can use when leaving a review. These tags help to surface specific issues or highlight particular aspects of a property. For example, if a guest felt the property had excellent amenities but the check-in process could be improved, the tags provide a structured way to communicate these insights. By categorizing feedback, Review Tags make reviews more actionable and precise.</p>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/airbnb-review-tags-rating.webp" alt="Airbnb review tags interface showing rating categories for house rules, communication, and cleanliness" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-review-tags-rating.webp" alt="Airbnb review tags interface showing rating categories for house rules, communication, and cleanliness" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Example of using tags to leave review for the guest</figcaption>
       </figure>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/airbnb-review-tags-feedback.webp" alt="Airbnb guest feedback showing public and private feedback with positive tags" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-review-tags-feedback.webp" alt="Airbnb guest feedback showing public and private feedback with positive tags" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Example of guests using tags to leave a listing review</figcaption>
       </figure>
 
@@ -1664,7 +1675,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2025-10-04",
     category: blogCategories[4],
     tags: ["Airbnb", "Review Tags", "Guest Feedback", "Channex", "Property Management", "Reviews API"],
-    featuredImage: "/lovable-uploads/review-tags-hero.webp",
+    featuredImage: "/images/blog/review-tags-hero.webp",
     readTime: 3,
     metaDescription: "Learn how Airbnb Review Tags through Channex's Reviews API help property managers gather detailed guest feedback to improve operations and boost satisfaction."
   },
@@ -1719,7 +1730,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2025-08-20",
     category: blogCategories[3],
     tags: ["Airbnb", "LOS Pricing", "Length of Stay", "Channex", "Feature Update", "BETA"],
-    featuredImage: "/lovable-uploads/1c0d9073-b987-4554-b250-cd69e1bdf95a.webp",
+    featuredImage: "/images/blog/airbnb-los-pricing-header.webp",
     readTime: 3,
     metaDescription: "Channex now supports Airbnb's Length of Stay (LOS) Pricing in BETA. Learn how to set different rates based on booking length to boost occupancy and optimize revenue."
   },
@@ -1769,7 +1780,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2025-08-09",
     category: blogCategories[1],
     tags: ["Airbnb", "Channex", "Pricing", "Non-refundable", "Channel Manager"],
-    featuredImage: "/lovable-uploads/9395960d-6320-483a-8f62-78c6ce80f67e.webp",
+    featuredImage: "/images/blog/airbnb-non-refundable-discount-header.webp",
     readTime: 4,
     metaDescription: "Learn how to add a non-refundable discount on Airbnb via Channex to boost bookings, reduce cancellations, and secure revenue in a few easy steps."
   },
@@ -1842,12 +1853,12 @@ export const blogPosts: BlogPost[] = [
       </ol>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/72b04c70-76d3-4cfc-825b-3c012770e12e.webp" alt="Channex Listings tab showing Actions dropdown with Checkout Tasks option" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-checkout-tasks-menu.webp" alt="Channex Listings tab showing Actions dropdown with Checkout Tasks option" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Navigate to your Airbnb channel settings and select Checkout Tasks from the Actions menu</figcaption>
       </figure>
 
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/ac556622-4248-4011-a160-c1ec25c6fa79.webp" alt="Manage Checkout Tasks interface in Channex with various checkout options" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-manage-checkout-tasks.webp" alt="Manage Checkout Tasks interface in Channex with various checkout options" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Configure your checkout tasks with checkboxes and custom instructions for guests</figcaption>
       </figure>
 
@@ -1865,7 +1876,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2025-09-08",
     category: blogCategories[1],
     tags: ["Airbnb", "Channex", "Checkout Instructions", "Guest Management", "Property Management"],
-    featuredImage: "/lovable-uploads/98fd546a-dcf2-4e99-ab63-2ac38047f1c0.webp",
+    featuredImage: "/images/blog/airbnb-checkout-instructions-header.webp",
     readTime: 3,
     metaDescription: "Learn how to set up and manage Airbnb checkout instructions with Channex to improve guest experience and streamline property turnovers."
   },
@@ -1903,7 +1914,7 @@ export const blogPosts: BlogPost[] = [
       <p>Channex solves this by bringing the entire promotion lifecycle directly into your central channel manager. Under your listing settings, you can now see the live eligibility and status of every property's launch promotion.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/airbnb-promo-available.webp" alt="Channex Listing tab showing New Listing Promo Available status" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-promo-available.webp" alt="Channex Listing tab showing New Listing Promo Available status" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Instantly see which new listings are eligible for the 20% promotion directly inside Channex</figcaption>
       </figure>
       
@@ -1916,7 +1927,7 @@ export const blogPosts: BlogPost[] = [
       <p>With Channex, disabling a running promotion is as simple as clicking a button. The change syncs to Airbnb instantly, updating your live rates in real-time.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/airbnb-promo-disable.webp" alt="Channex showing option to disable running New Listing Promo" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-promo-disable.webp" alt="Channex showing option to disable running New Listing Promo" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Need to adjust your strategy? Disable active promotions instantly with one click</figcaption>
       </figure>
       
@@ -1965,7 +1976,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-06-29",
     category: blogCategories[3],
     tags: ["Product Updates", "Airbnb", "New Listing", "Promotion", "Channel Management", "Property Management"],
-    featuredImage: "/lovable-uploads/airbnb-new-listing-promo-header.webp",
+    featuredImage: "/images/blog/airbnb-new-listing-promo-header.webp",
     readTime: 4,
     metaDescription: "Learn how to use Channex to manage and automate Airbnb's New Listing Promotion directly from your channel manager. Get your first 3 bookings 20% faster."
   },
@@ -2007,7 +2018,7 @@ export const blogPosts: BlogPost[] = [
       <p>Navigate to the <strong>Channel Settings</strong> for Airbnb inside Channex, and click on the <strong>Listing</strong> tab. Find the property you want to adjust, click the <strong>Actions</strong> dropdown on the right, and select <strong>Price settings</strong>.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/airbnb-last-minute-listing-tab.webp" alt="Channex Edit Channel Listing tab showing Price Settings option in Actions menu" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-last-minute-listing-tab.webp" alt="Channex Edit Channel Listing tab showing Price Settings option in Actions menu" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Access Price Settings directly from the Actions menu on any listing</figcaption>
       </figure>
       
@@ -2016,7 +2027,7 @@ export const blogPosts: BlogPost[] = [
       <p>Inside the Price Settings modal, scroll down to the <strong>Length of stay discounts</strong> section. Click the <strong>Add discount rule</strong> dropdown on the right and select <strong>Last-minute</strong>.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/airbnb-last-minute-price-settings.webp" alt="Channex Price Settings modal showing Add Discount Rule dropdown with Last-minute option" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-last-minute-price-settings.webp" alt="Channex Price Settings modal showing Add Discount Rule dropdown with Last-minute option" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Choose 'Last-minute' from the discount rule options</figcaption>
       </figure>
       
@@ -2027,7 +2038,7 @@ export const blogPosts: BlogPost[] = [
       <p>For example, you can set a rule where bookings made within <strong>2 days</strong> of arrival automatically receive a <strong>15% discount</strong>.</p>
       
       <figure style="margin: 2rem 0;">
-        <img src="/lovable-uploads/airbnb-last-minute-days-dropdown.webp" alt="Channex dropdown to select number of days for Last-minute discount trigger" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
+        <img src="/images/blog/airbnb-last-minute-days-dropdown.webp" alt="Channex dropdown to select number of days for Last-minute discount trigger" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;" />
         <figcaption style="text-align: center; margin-top: 0.75rem; color: #64748b; font-size: 0.875rem; font-style: italic;">Select the trigger window (in days) and input your desired discount percentage</figcaption>
       </figure>
       
@@ -2082,7 +2093,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-06-29",
     category: blogCategories[3],
     tags: ["Product Updates", "Airbnb", "Discounts", "Last-Minute Bookings", "Revenue Management", "Channel Management"],
-    featuredImage: "/lovable-uploads/airbnb-last-minute-discounts-hero.webp",
+    featuredImage: "/images/blog/airbnb-last-minute-discounts-hero.webp",
     readTime: 4,
     metaDescription: "Learn how to manage and automate Airbnb Last-Minute Discounts directly from Channex to drive bookings, fill mid-week gaps, and maximize Q3 revenue."
   }

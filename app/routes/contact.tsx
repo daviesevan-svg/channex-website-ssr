@@ -1,10 +1,10 @@
-import { SUPPORT_HOURS, SUPPORT_NOTE } from "@/data/integration-copy";
-import { Button } from "@/components/ui/button";
-import { Mail, MessageSquare, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ContactSection from "@/components/Contact";
+import { INTEGRATION_GUIDE_PATH } from "@/data/integration-copy";
 import { pageMeta } from "@/lib/seo";
-import ContactForm from "@/components/ContactForm";
 import { contactSchema, submitEnquiry } from "@/lib/contact.server";
 import { verifyTurnstile } from "@/lib/turnstile.server";
 import type { Route } from "./+types/contact";
@@ -22,6 +22,9 @@ export async function action({ request }: Route.ActionArgs) {
     email: form.get("email") ?? "",
     company: form.get("company") ?? "",
     message: form.get("message") ?? "",
+    // Left undefined when absent, so older cached pages still go through.
+    enquiryType: form.get("enquiryType") ?? undefined,
+    propertyRange: form.get("propertyRange") || undefined,
     botField: form.get("botField") ?? "",
   });
 
@@ -36,7 +39,7 @@ export async function action({ request }: Route.ActionArgs) {
       if (key && !errors[key]) errors[key] = issue.message;
     }
     const values = Object.fromEntries(
-      ["firstName", "lastName", "email", "company", "message"].map((k) => [k, String(form.get(k) ?? "")]),
+      ["firstName", "lastName", "email", "company", "message", "enquiryType", "propertyRange"].map((k) => [k, String(form.get(k) ?? "")]),
     );
     return { ok: false as const, errors, values };
   }
@@ -73,81 +76,67 @@ export const meta: Route.MetaFunction = ({ location }) =>
     location,
   );
 
+const commonNeeds = [
+  {
+    need: "Questions about cost?",
+    label: "Pricing FAQ",
+    detail: "When charges start, what gets billed and how to cancel.",
+    href: "/pricing#faq",
+  },
+  {
+    need: "Planning your build?",
+    label: "Integration guide",
+    detail: "Each step from scoping to your first live property.",
+    href: INTEGRATION_GUIDE_PATH,
+  },
+  {
+    need: "Already a customer?",
+    label: "Help Center",
+    detail: "Get help with your Channex account.",
+    href: "https://help.channex.io/en/",
+  },
+];
+
+const needClass = "group flex h-full flex-col gap-1 py-5";
+
 const Contact = ({ actionData }: Route.ComponentProps) => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      
-      <section className="pt-24 py-20 bg-background">
-        <div className="container mx-auto px-4 lg:px-6">
-          <div className="text-center space-y-6 mb-16">
-            <h1 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
-              Ready to
-              <span className="bg-gradient-primary bg-clip-text text-transparent"> Get Started?</span>
-            </h1>
-            
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
-              Join hundreds of PMS providers and in-house teams already using Channex to connect their properties worldwide.
-            </p>
-          </div>
 
-          <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-            {/* `result` carries the outcome of a no-JS document POST; with JS
-                the form reads its own fetcher instead. */}
-            <ContactForm result={actionData} />
-
-            {/* Contact Info */}
-            <div className="space-y-8">
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-foreground font-inter">
-                  Get in Touch
-                </h2>
-                <p className="text-muted-foreground font-inter leading-relaxed">
-                  Our technical team is ready to help you integrate Channex with your PMS. 
-                  We provide comprehensive support throughout the integration process.
-                </p>
-              </div>
-
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-primary/10 rounded-lg">
-                    <Mail size={20} className="text-primary" />
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="font-semibold text-foreground font-inter">Email Us</h3>
-                    <p className="text-muted-foreground font-inter">hello@channex.io</p>
-                    <p className="text-sm text-muted-foreground font-inter">{SUPPORT_HOURS}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-primary/10 rounded-lg">
-                    <MessageSquare size={20} className="text-primary" />
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="font-semibold text-foreground font-inter">Live Chat</h3>
-                    <p className="text-muted-foreground font-inter">{SUPPORT_HOURS}</p>
-                    <p className="text-sm text-muted-foreground font-inter">{SUPPORT_NOTE}</p>
-                  </div>
-                </div>
-
-              </div>
-
-              <div className="bg-gradient-subtle border border-border/50 rounded-lg p-6 space-y-4">
-                <h3 className="font-semibold text-foreground font-inter">
-                  Self-Service Integration
-                </h3>
-                <p className="text-sm text-muted-foreground font-inter">
-                  Ready to start immediately? Access our staging environment and begin testing your integration today.
-                </p>
-                <Button variant="outline" className="border-primary/20 hover:bg-primary/5 font-inter" asChild>
-                  <a href="https://staging.channex.io/" target="_blank" rel="noopener noreferrer">Access Staging Environment</a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <main>
+        {/* `result` carries the outcome of a no-JS document POST; with JS
+            the form reads its own fetcher instead. */}
+        <ContactSection asPage result={actionData}>
+          <section aria-labelledby="common-needs" className="mt-14 lg:mt-16">
+            <h2 id="common-needs" className="text-2xl font-semibold sm:text-3xl">Looking for a quick answer?</h2>
+            <ul className="mt-6 grid border-t-2 border-foreground md:grid-cols-3">
+              {commonNeeds.map(({ need, label, detail, href }) => {
+                const external = href.startsWith("https://");
+                const Icon = external ? ArrowUpRight : ArrowRight;
+                const content = (
+                  <>
+                    <span className="text-sm font-medium text-muted-foreground">{need}</span>
+                    <span className="flex items-center gap-1.5 font-display text-xl font-semibold leading-snug group-hover:text-primary">
+                      {label} <Icon size={18} aria-hidden="true" className="flex-none text-primary" />
+                    </span>
+                    <span className="leading-relaxed text-muted-foreground">{detail}</span>
+                  </>
+                );
+                return (
+                  <li key={href} className="border-b border-border md:border-l md:px-6 md:first:border-l-0 md:first:pl-0 md:last:pr-0 lg:px-8">
+                    {external ? (
+                      <a href={href} target="_blank" rel="noopener noreferrer" className={needClass}>{content}</a>
+                    ) : (
+                      <Link to={href} className={needClass}>{content}</Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </ContactSection>
+      </main>
 
       <Footer />
     </div>

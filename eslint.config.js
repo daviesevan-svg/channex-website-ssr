@@ -25,5 +25,24 @@ export default tseslint.config(
       ],
       "@typescript-eslint/no-unused-vars": "off",
     },
+  },
+  {
+    // React Router route modules export loaders, meta and the like next to
+    // their component, and its Vite plugin handles fast refresh for them.
+    files: ["app/root.tsx", "app/routes/**/*.tsx"],
+    rules: {
+      "react-refresh/only-export-components": [
+        "warn",
+        {
+          allowConstantExport: true,
+          allowExportNames: ["meta", "links", "headers", "loader", "action", "clientLoader", "clientAction", "handle", "shouldRevalidate"],
+        },
+      ],
+    },
+  },
+  {
+    // shadcn components export their variant helpers alongside the component.
+    files: ["app/components/ui/**/*.tsx"],
+    rules: { "react-refresh/only-export-components": "off" },
   }
 );

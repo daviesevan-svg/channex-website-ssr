@@ -11,7 +11,7 @@ interface BlogCardProps {
 
 const BlogCard = ({ post }: BlogCardProps) => {
   return (
-    <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+    <Card className="group hover:border-primary transition-colors">
       <Link prefetch="intent" to={`/blog/${post.slug}`}>
         <div className="aspect-video overflow-hidden rounded-t-lg">
           {/* Card thumbnails are below the fold on the blog index and in the

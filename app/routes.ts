@@ -18,15 +18,24 @@ export default [
   route("contact", "routes/contact.tsx"),
   route("pricing", "routes/pricing.tsx"),
   route("start-integration", "routes/start-integration.tsx"),
-  route("connect-first-property", "routes/connect-first-property.tsx"),
-  route("connect-first-property.md", "routes/connect-first-property-md.ts"),
+  // Retired guide; 301s to /integration-guide and its .md mirror.
+  route("connect-first-property", "routes/connect-first-property-redirect.ts"),
+  route("connect-first-property.md", "routes/connect-first-property-redirect.ts", { id: "connect-first-property-md" }),
+  route("integration-guide", "routes/integration-guide.tsx"),
+  route("integration-guide.md", "routes/integration-guide-md.ts"),
   route("blog", "routes/blog.tsx"),
   route("blog/:slug", "routes/blog.$slug.tsx"),
+  // Index of the legal documents. Old /policy#terms-style links are forwarded
+  // in the browser, because the server never sees the fragment.
   route("policy", "routes/policy.tsx"),
-  // Dedicated privacy policy. /policy#privacy stays, but OAuth review fetches
-  // the URL without the fragment and must see a privacy policy, not the terms.
+  route("terms", "routes/terms.tsx"),
+  // OAuth review fetches this URL directly and must see the privacy policy.
   route("privacy", "routes/privacy.tsx"),
-  route("pricing-calculator", "routes/pricing-calculator.tsx"),
+  route("security", "routes/security.tsx"),
+  route("acceptable-use", "routes/acceptable-use.tsx"),
+  route("trust", "routes/trust.tsx"),
+  // The calculator moved onto /pricing; 301 old links to it.
+  route("pricing-calculator", "routes/pricing-calculator-redirect.ts"),
   // Removed page; 301 to /features so old links still land somewhere.
   route("comparison/siteminder", "routes/comparison-siteminder-redirect.ts"),
   // ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE

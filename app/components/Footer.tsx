@@ -1,90 +1,128 @@
-import { Button } from "@/components/ui/button";
 import { Linkedin, Mail } from "lucide-react";
 import { Link } from "react-router";
+
+const linkClass = "text-white/70 transition-colors hover:text-white";
+
+const columns: { title: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: "Product",
+    links: [
+      { href: "/features", label: "Features" },
+      { href: "/integrations", label: "Integrations" },
+      { href: "/pricing", label: "Pricing" },
+      { href: "/start-integration", label: "Start integration" },
+    ],
+  },
+  {
+    title: "Developers",
+    links: [
+      { href: "https://docs.channex.io/", label: "API documentation" },
+      { href: "/integration-guide", label: "Integration guide" },
+      { href: "https://staging.channex.io/", label: "Staging environment" },
+      { href: "https://docs.channex.io/changelog", label: "Changelog" },
+      { href: "https://docs.channex.io/upcoming-changes", label: "Upcoming API changes" },
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      { href: "https://help.channex.io/en/", label: "Help center" },
+      { href: "https://status.channex.io/", label: "Status page" },
+      { href: "/trust", label: "Trust & reliability" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/about", label: "About us" },
+      { href: "/blog", label: "Blog" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+];
+
+const legalLinks = [
+  { href: "/terms", label: "Terms of service" },
+  { href: "/privacy", label: "Privacy policy" },
+  { href: "/security", label: "Security policy" },
+  { href: "/acceptable-use", label: "Acceptable use policy" },
+];
+
+const FooterLink = ({ href, label }: { href: string; label: string }) =>
+  href.startsWith("/") ? (
+    <Link prefetch="intent" to={href} className={linkClass}>{label}</Link>
+  ) : (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>{label}</a>
+  );
+
 const Footer = () => {
-  return <footer className="bg-slate-900 text-white">
-      <div className="container mx-auto px-4 lg:px-6 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Brand */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2">
+  return (
+    <footer className="bg-ink text-white">
+      <div className="container mx-auto px-4 pb-10 pt-16 lg:px-6 lg:pt-20">
+        <div className="grid gap-10 xl:grid-cols-[15rem_minmax(0,1fr)]">
+          <div className="md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-x-6 xl:block">
+            <Link to="/" className="inline-flex items-center gap-2.5 justify-self-start">
               <img
-                src="/lovable-uploads/channex-logo-mark.webp"
+                src="/images/brand/channex-logo-mark.webp"
                 alt="Channex logo"
                 width={32}
                 height={32}
                 loading="lazy"
-                className="w-8 h-8 rounded-lg object-contain"
+                className="w-8 h-8 rounded-md object-contain"
               />
-              <span className="text-xl font-bold font-inter">Channex</span>
-            </div>
-            <p className="text-slate-400 font-inter leading-relaxed">
+              <span className="font-display text-2xl font-semibold tracking-tight">Channex</span>
+            </Link>
+            <p className="mt-4 max-w-xs md:col-start-1 md:max-w-md xl:max-w-xs leading-relaxed text-white/70">
               White-label channel manager API for PMS vendors and in-house hotel systems.
             </p>
-            <div className="flex space-x-4">
-              <a 
-                href="https://www.linkedin.com/company/channex-io/" 
-                target="_blank" 
+            <div className="mt-6 flex gap-2 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0 xl:mt-6">
+              <a
+                href="https://www.linkedin.com/company/channex-io/"
+                target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow us on LinkedIn"
+                className="flex h-10 w-10 items-center justify-center rounded-md border border-white/25 text-white/80 transition-colors hover:border-white hover:text-white"
               >
-                <Button variant="ghost" size="sm" className="text-slate-400 hover:text-white p-2">
-                  <Linkedin size={18} />
-                </Button>
+                <Linkedin size={18} />
               </a>
-              <a 
+              <a
                 href="mailto:hello@channex.io"
                 aria-label="Email us"
+                className="flex h-10 w-10 items-center justify-center rounded-md border border-white/25 text-white/80 transition-colors hover:border-white hover:text-white"
               >
-                <Button variant="ghost" size="sm" className="text-slate-400 hover:text-white p-2">
-                  <Mail size={18} />
-                </Button>
+                <Mail size={18} />
               </a>
             </div>
           </div>
 
-          {/* Product */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg font-inter">Product</h3>
-            <ul className="space-y-2 text-slate-400">
-              <li><Link to="/connect-first-property" className="hover:text-white transition-colors font-inter">Connect Your First Property</Link></li>
-              <li><a href="https://docs.channex.io/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors font-inter">API Documentation</a></li>
-              <li><Link prefetch="intent" to="/integrations" className="hover:text-white transition-colors font-inter">Integrations</Link></li>
-              <li><a href="https://staging.channex.io/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors font-inter">Staging Environment</a></li>
-              <li><a href="https://status.channex.io/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors font-inter">Status Page</a></li>
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg font-inter">Company</h3>
-            <ul className="space-y-2 text-slate-400">
-              <li><Link prefetch="intent" to="/about" className="hover:text-white transition-colors font-inter">About Us</Link></li>
-              <li><Link prefetch="intent" to="/blog" className="hover:text-white transition-colors font-inter">Blog</Link></li>
-            </ul>
-          </div>
-
-          {/* Support */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg font-inter">Support</h3>
-            <ul className="space-y-2 text-slate-400">
-              <li><a href="https://help.channex.io/en/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors font-inter">Help Center</a></li>
-              <li><a href="/llms.txt" className="hover:text-white transition-colors font-inter">LLMs.txt</a></li>
-            </ul>
-          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+            {columns.map(({ title, links }) => (
+              <div key={title}>
+                <h3 className="mb-4 font-sans text-sm font-semibold tracking-normal text-white">{title}</h3>
+                <ul className="space-y-2.5 text-[15px]">
+                  {links.map((link) => (
+                    <li key={link.href}><FooterLink {...link} /></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
-        
-        <div className="border-t border-slate-800 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-slate-400 text-sm font-inter">© {__BUILD_YEAR__} Channex. All rights reserved.</p>
-            <div className="flex space-x-6 text-sm text-slate-400">
-              <a href="/policy#terms" className="hover:text-white transition-colors font-inter">Terms of Service</a>
-              <a href="/privacy" className="hover:text-white transition-colors font-inter">Privacy Policy</a>
-              <a href="/policy#security" className="hover:text-white transition-colors font-inter">Security Policy</a>
-            </div>
+
+        <div className="mt-16 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/70 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <p>© {__BUILD_YEAR__} Channex. All rights reserved.</p>
+            <a href="/llms.txt" className="text-xs text-white/50 transition-colors hover:text-white">llms.txt</a>
           </div>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
+            {legalLinks.map(({ href, label }) => (
+              <a key={href} href={href} className={linkClass}>{label}</a>
+            ))}
+          </nav>
         </div>
       </div>
-    </footer>;
+    </footer>
+  );
 };
+
 export default Footer;

@@ -1,155 +1,64 @@
-import { AI_BUILD_TITLE, AI_BUILD_DESCRIPTION } from "@/data/integration-copy";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Code, Zap, Check } from "lucide-react";
-import { Link, useNavigate } from "react-router";
-import { CHANNEL_CONNECTION_COUNT, OTA_CHANNEL_COUNT, approx } from "@/data/counts";
-// A dedicated hero asset. This used to point at /channex-og-image.png — the
-// social-share image — which meant every visitor downloaded a 508 kB PNG sized
-// for Twitter cards to fill a ~600px slot. Worse, React 19 emits a
-// `<link rel="preload" as="image">` for it, so phones fetched all 508 kB at high
-// priority for an image `lg:block hidden` never shows them. The srcset gives
-// them the 20 kB candidate instead.
-const HERO_IMAGE = "/hero-dashboard.webp";
-const HERO_IMAGE_SMALL = "/hero-dashboard-600.webp";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router";
+import RateBoard from "./RateBoard";
+import { CHANNEL_CONNECTION_COUNT, HOTEL_PROPERTY_COUNT, OTA_CHANNEL_COUNT, VR_LISTING_COUNT, approx } from "@/data/counts";
+
+const stats = [
+  { value: approx(CHANNEL_CONNECTION_COUNT), label: "Channel connections" },
+  { value: approx(HOTEL_PROPERTY_COUNT), label: "Hotel properties" },
+  { value: approx(VR_LISTING_COUNT), label: "Vacation rental listings" },
+  // Customer Agreement section 9.2. Keep this worded as a commitment.
+  { value: "99.5%", label: "Uptime commitment", note: "Measured monthly" },
+];
 
 const Hero = () => {
-  const navigate = useNavigate();
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-gradient-subtle overflow-hidden">
-      {/* Background gradient orbs */}
-      <div className="absolute top-20 -right-20 w-96 h-96 bg-gradient-primary rounded-full blur-3xl opacity-10 animate-glow"></div>
-      <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-gradient-primary rounded-full blur-3xl opacity-10 animate-glow" style={{ animationDelay: "1.5s" }}></div>
-      
-      <div className="container mx-auto px-4 lg:px-6 pt-24 pb-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left content */}
-          <div className="space-y-8 animate-fade-in">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
-              <Zap size={16} className="animate-pulse" />
-              Wholesale only — never direct to hotels
-            </div>
-            
-            {/* Main headline */}
-            <div className="space-y-6">
-              <h1 className="text-5xl lg:text-7xl font-bold text-foreground font-inter leading-tight">
-                White-Label
-                <span className="bg-gradient-primary bg-clip-text text-transparent"> Channel Manager </span>
-                API
-              </h1>
-              
-              <p className="text-xl lg:text-2xl text-muted-foreground font-inter leading-relaxed max-w-xl">
-                Connect your PMS — or your own in-house system — to Booking.com, Airbnb, Expedia and {OTA_CHANNEL_COUNT}+ OTAs with a modern REST API. No CSV mapping. No XML files.
-              </p>
-            </div>
+    <section className="pt-16">
+      <div className="container mx-auto px-4 lg:px-6 pt-10 pb-10 lg:pt-10 lg:pb-10">
+        <p className="mb-5 flex items-center gap-2.5 text-sm font-semibold sm:text-base">
+          <span aria-hidden="true" className="h-3 w-3 flex-none bg-signal" />
+          Wholesale only — never direct to hotels
+        </p>
+        <h1 className="text-[3.1rem] font-semibold leading-[0.95] tracking-[-0.03em] sm:text-7xl lg:text-[5.75rem] xl:text-[6.5rem]">
+          White-Label Channel Manager API
+        </h1>
 
-            {/* Key benefits */}
-            <div className="flex flex-col gap-3 pt-2">
-              <div className="flex items-center gap-3 text-foreground">
-                <div className="flex items-center justify-center w-5 h-5 rounded-full bg-primary/20">
-                  <Check size={14} className="text-primary" />
-                </div>
-                <span className="text-lg font-inter">Low fee per property</span>
-              </div>
-              <div className="flex items-center gap-3 text-foreground">
-                <div className="flex items-center justify-center w-5 h-5 rounded-full bg-primary/20">
-                  <Check size={14} className="text-primary" />
-                </div>
-                <span className="text-lg font-inter">{AI_BUILD_TITLE}</span>
-              </div>
-              <div className="flex items-center gap-3 text-foreground">
-                <div className="flex items-center justify-center w-5 h-5 rounded-full bg-primary/20">
-                  <Check size={14} className="text-primary" />
-                </div>
-                <span className="text-lg font-inter">We never sell direct to hotels</span>
-              </div>
-            </div>
-
-            <p className="text-base text-muted-foreground leading-relaxed">{AI_BUILD_DESCRIPTION}</p>
-
-            {/* CTA buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button 
-                size="lg" 
-                className="bg-gradient-primary hover:shadow-elegant transition-all duration-300 font-inter text-lg px-8 py-7 h-auto group"
-                onClick={() => navigate('/start-integration')}
-              >
-                Start Integration
-                <ArrowRight size={20} className="ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-              
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="border-primary/20 hover:bg-primary/10 hover:text-primary hover:border-primary/40 font-inter text-lg px-8 py-7 h-auto transition-all duration-300"
-                asChild
-              >
-                <a href="https://docs.channex.io/" target="_blank" rel="noopener noreferrer">
-                  <Code size={20} className="mr-2" />
-                  API Documentation
-                </a>
-              </Button>
-            </div>
-
-            <p className="text-base text-muted-foreground">
-              Already built a PMS?{" "}
-              <Link to="/connect-first-property" className="text-primary underline underline-offset-4 hover:no-underline">Connect your first Booking.com or Airbnb property</Link>.
-            </p>
-
-            {/* Stats.
-                Two columns since the uptime figure came out — the remaining
-                figures get more room, but keep the smaller type below `sm`:
-                at 390px the 30px figures didn't fit ("100,000+" needed 143px,
-                "<100ms" 118), and a headline number reading "100,00" is worse
-                than not showing it. The desktop sizes are untouched. */}
-            <div className="grid grid-cols-2 gap-4 sm:gap-6 pt-8 border-t border-border/50">
-              <div className="text-center lg:text-left">
-                <div className="text-xl sm:text-3xl lg:text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent font-inter">
-                  {approx(CHANNEL_CONNECTION_COUNT)}
-                </div>
-                <div className="text-sm text-muted-foreground font-inter mt-1">Channel connections</div>
-              </div>
-              <div className="text-center lg:text-left">
-                <div className="text-xl sm:text-3xl lg:text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent font-inter">&lt;100ms</div>
-                <div className="text-sm text-muted-foreground font-inter mt-1">API response</div>
-                <p className="text-sm text-muted-foreground mt-2">OTA delivery varies</p>
-              </div>
-            </div>
+        <div className="mt-8 grid gap-6 lg:mt-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <p className="text-lg leading-relaxed text-muted-foreground sm:text-xl lg:col-span-7">
+            Connect your PMS — or your own in-house system — to {OTA_CHANNEL_COUNT} booking channels, including Booking.com, Airbnb and Expedia, with a modern REST API.{" "}
+            <span className="text-foreground">No CSV mapping. No XML files.</span>
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+            <Link prefetch="intent" to="/start-integration" className="btn-primary">
+              Start Integration
+              <ArrowRight size={18} />
+            </Link>
+            <a href="https://docs.channex.io/" target="_blank" rel="noopener noreferrer" className="btn-outline">
+              API Documentation
+            </a>
           </div>
+        </div>
+        <p className="mt-4 text-sm text-muted-foreground">
+          Already built a PMS?{" "}
+          <Link to="/integration-guide" className="text-link">Read the guide to connecting your first property</Link>.
+        </p>
+      </div>
 
-          {/* Right content - Dashboard image */}
-          <div className="relative animate-scale-in lg:block hidden" style={{ animationDelay: "0.3s" }}>
-            <div className="relative">
-              {/* Largest element in the desktop viewport, so it's the LCP
-                  candidate: eager and high priority. width/height reserve the
-                  aspect ratio so nothing shifts when it decodes. */}
-              <img
-                src={HERO_IMAGE}
-                srcSet={`${HERO_IMAGE_SMALL} 600w, ${HERO_IMAGE} 1200w`}
-                sizes="(min-width: 1024px) 45vw, 600px"
-                width={1200}
-                height={754}
-                alt="Channex Dashboard Interface"
-                fetchPriority="high"
-                decoding="async"
-                className="w-full h-auto rounded-2xl shadow-elegant"
-              />
-              <div className="absolute inset-0 bg-gradient-primary/5 rounded-2xl"></div>
-            </div>
-            
-            {/* Floating elements */}
-            <div className="absolute -top-4 -right-4 bg-card border border-border rounded-lg p-4 shadow-primary animate-fade-in" style={{ animationDelay: "0.8s" }}>
-              <div className="text-sm font-medium text-foreground font-inter">Live Sync</div>
-              <div className="text-xs text-muted-foreground font-inter">Real-time updates</div>
-              <div className="w-2 h-2 bg-green-500 rounded-full mt-2 animate-pulse"></div>
-            </div>
-            
-            <div className="absolute -bottom-4 -left-4 bg-card border border-border rounded-lg p-4 shadow-primary animate-fade-in" style={{ animationDelay: "1s" }}>
-              <div className="text-sm font-medium text-foreground font-inter">Webhooks</div>
-              <div className="text-xs text-muted-foreground font-inter">New bookings pushed to your PMS</div>
-            </div>
-          </div>
+      <div className="bg-primary text-white">
+        <div className="container mx-auto px-4 lg:px-6 pt-4 pb-12 sm:pt-10">
+          <RateBoard />
+
+          <dl className="mt-10 grid grid-cols-2 gap-y-8 lg:mt-12 lg:grid-cols-4">
+            {stats.map(({ value, label, note }) => (
+              <div key={label} className="flex flex-col border-l border-white/30 pl-4 sm:pl-6">
+                <dt className="order-2 mt-2 text-sm text-white/90 sm:text-base">
+                  {label}
+                  {note && <span className="block text-sm text-white/80">{note}</span>}
+                </dt>
+                <dd className="order-1 font-display text-3xl font-semibold leading-none tracking-tight sm:text-5xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

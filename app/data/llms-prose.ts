@@ -1,4 +1,5 @@
-import { AI_BUILD_DESCRIPTION, AI_SKILL_URL, SYNC_DESCRIPTION, CONTENT_ROADMAP, limitations, API_RESPONSE_NOTE, SUPPORT_HOURS, SUPPORT_NOTE } from "@/data/integration-copy";
+import { CARD_PAYMENTS_ID, MESSAGING_PRICE_TEXT, cardIntro, cardOptions, cardRetention, coreFeatures, developerTools } from "@/data/features";
+import { CHANNEL_API_URL, AI_BUILD_DESCRIPTION, INTEGRATION_GUIDE_PATH, SYNC_DESCRIPTION, CONTENT_ROADMAP, limitations, SUPPORT_HOURS, SUPPORT_NOTE } from "@/data/integration-copy";
 // Hand-written prose for /llms.txt. The Pricing Model section that used to
 // live between these two chunks is now generated from app/data/pricing.ts by
 // the llms.txt route so it can never drift from the pricing page.
@@ -42,17 +43,25 @@ never competes with its partners.
 - Properties: ${approx(HOTEL_PROPERTY_COUNT)} hotel properties and ${approx(VR_LISTING_COUNT)} vacation rental / outdoor hospitality listings
 - Channel connections: ${approx(CHANNEL_CONNECTION_COUNT)} live property-to-channel connections
 - OTA connections: ${OTA_CHANNEL_COUNT} OTAs and booking channels (see the integrations directory)
-- API response time: sub-100ms. ${API_RESPONSE_NOTE}
+- Uptime commitment: at least 99.5% uptime, measured monthly (Customer Agreement section 9.2; exclusions apply, see section 9.3). https://channex.io/terms
 
 ## Core Features
-- White-label branding — PMS partners resell under their own brand
+- White-label through the API — PMS partners build their own channel management interface inside their PMS using the Channex API, including channel setup and mapping, so their users never need to see a Channex screen. An embeddable Channex mapping screen is available as an alternative. Channel API docs: ${CHANNEL_API_URL}
 - REST API with JSON — no XML or CSV mapping required
 - ${SYNC_DESCRIPTION}
 - Support for hotels, vacation rentals, campgrounds, glamping, and RV parks
 - Transparent per-property pricing
 - ${AI_BUILD_DESCRIPTION}
-- Test sandbox environment
+${coreFeatures.map(({ id, title, summary, points, links }) => `- ${title}: ${summary}${id === "messages-reviews" ? ` Costs ${MESSAGING_PRICE_TEXT}.` : ""} ${points.join(" ")} Docs: ${links[0].href}`).join("\n")}
+${developerTools.map(({ title, text, code }) => `- ${title}: ${text}${code ? ` MCP server: ${code}` : ""}`).join("\n")}
+- Full feature list: https://channex.io/features
 - GDPR compliant. Card handling is designed in line with PCI DSS and processed by PCI DSS-certified providers; Channex itself is not certified to PCI DSS or ISO 27001
+
+## Guest cards and payments
+${cardIntro}
+${cardOptions.map(({ title, text, cost, links }) => `- ${title}: ${text}${cost ? ` Cost: ${cost}` : ""} Docs: ${links[0].href}`).join("\n")}
+- ${cardRetention}
+Details: https://channex.io/features#${CARD_PAYMENTS_ID}
 
 ## Supported Property Types
 - Hotels and serviced apartments
@@ -61,7 +70,7 @@ never competes with its partners.
 - Glamping properties
 
 ## OTA Connections (examples)
-Booking.com, Expedia, Airbnb, Vrbo, Hotels.com, Agoda, Trip.com and Hostelworld are examples. See the integrations directory for all ${OTA_CHANNEL_COUNT} OTA and booking channels; PMS and technology partners are counted separately.`;
+Booking.com, Expedia, Airbnb, Vrbo, Agoda, Hotelbeds, Trip.com and Hostelworld are examples. See the integrations directory for all ${OTA_CHANNEL_COUNT} OTA and booking channels; PMS and technology partners are counted separately.`;
 
 export const LLMS_PROSE_REST = `## How it compares to competitors
 - vs Staah: Channex offers white-label B2B partnerships; Staah primarily sells direct to properties
@@ -89,12 +98,12 @@ ${SUPPORT_HOURS}. ${SUPPORT_NOTE}
 
 ## AI-assisted integration
 ${AI_BUILD_DESCRIPTION}
-Channex integration skill for Claude Code: ${AI_SKILL_URL}
-Other coding agents can use https://channex.io/connect-first-property.md and the API documentation.
+Implementation guide for any AI coding assistant: https://channex.io${INTEGRATION_GUIDE_PATH}.md
+API documentation index: https://docs.channex.io/llms.txt
 
 ## Integration Guide
-First-property overview: https://channex.io/connect-first-property
-Full guide: https://channex.io/start-integration
+Overview from signup to go-live: https://channex.io/start-integration
+Full guide: https://channex.io${INTEGRATION_GUIDE_PATH} (Markdown: https://channex.io${INTEGRATION_GUIDE_PATH}.md)
 
 ### Step 1 — Get Access
 - Read API docs at https://docs.channex.io
@@ -111,16 +120,21 @@ Full guide: https://channex.io/start-integration
 - Send daily rates and restrictions (minimum stay, closed dates) via separate API call
 
 ### Step 4 — Receive Bookings
-Two options (both recommended together):
-- **Pull method**: Poll the Booking Revisions Feed API across all properties. Acknowledge each revision after saving. When using webhooks, also poll this feed every 15–20 minutes as a backup.
-- **Push method (webhooks)**: Channex sends a webhook on new bookings. Pull the booking by ID, save it, and acknowledge. Must use HTTPS and return 200 OK.
+- **Webhooks**: Certification expects a webhook endpoint. Channex sends a webhook for each new, modified or cancelled booking. Fetch the booking revision by ID, save it, then acknowledge it.
+- **Backup polling**: Poll the Booking Revisions Feed across all properties every 15–20 minutes to catch anything a webhook missed.
 
 ### Certification
 Before going live, all integrations must pass Channex certification:
-- Efficiency check (no unnecessary API flooding)
-- Correct endpoint usage and best practices
-- Live screen-sharing session with Channex team
-- Full certification guide: https://docs.channex.io (see Certification Test Guide)
+- Certification is free
+- Run the test scenarios through your PMS and submit the task IDs
+- Only changes are sent, batched through a queue that respects rate limits
+- Live screen-sharing review with the Channex team
+- Full certification guide: https://docs.channex.io/api-v.1-documentation/pms-certification-tests
+
+### Going Live
+- Subscribe after certification. Nothing is charged before that.
+- The property owner authorizes Channex on each OTA, then rooms and rates are mapped and the connection is activated.
+- Details: https://channex.io${INTEGRATION_GUIDE_PATH}#go-live
 
 ### Authentication
 REST API with API key authentication. JSON-based. No XML or CSV required.

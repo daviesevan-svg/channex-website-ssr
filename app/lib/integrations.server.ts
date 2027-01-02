@@ -92,6 +92,28 @@ export interface IntegrationsIndex {
   total: number;
 }
 
+/** Channels pinned to the top of the listing, in this order: the ones on the
+ *  homepage (components/Partners.tsx) plus VRBO. The rest follow A–Z. */
+const FEATURED_CHANNELS = [
+  "booking-com",
+  "airbnb",
+  "expedia",
+  "agoda",
+  "trip-com",
+  "google-hotels-and-vacation-rentals",
+  "vrbo",
+  "hotelbeds",
+  "hostelworld",
+  "hrs",
+  "traveloka",
+  "hipcamp",
+];
+
+function channelRank(slug: string): number {
+  const rank = FEATURED_CHANNELS.indexOf(slug);
+  return rank === -1 ? FEATURED_CHANNELS.length : rank;
+}
+
 /** Everything the listing page needs — deliberately without longDescription,
  *  features, useCases, setupSteps or the partner contact fields, so the full
  *  dataset never ships to the browser. */
@@ -111,7 +133,7 @@ export function integrationsIndex(): IntegrationsIndex {
       description: i.description ?? "",
       logo: i.icon || null,
     }))
-    .sort(byName);
+    .sort((a, b) => channelRank(a.slug) - channelRank(b.slug) || byName(a, b));
 
   const partners: PartnerRow[] = integrations
     .filter((i) => !hasDetailPage(i))

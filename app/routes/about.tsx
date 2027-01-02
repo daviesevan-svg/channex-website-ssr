@@ -1,11 +1,8 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { pageMeta } from "@/lib/seo";
-import { Code2, Users, Globe, Target, Award, ArrowRight, Building, Home, Calendar, MapPin, Zap, Shield, Lightbulb, Handshake } from "lucide-react";
-import { Link } from "react-router";
-import type { Route } from "./+types/about";
 import {
   CHANNEL_CONNECTION_COUNT,
   HOTEL_PROPERTY_COUNT,
@@ -14,408 +11,232 @@ import {
   VR_LISTING_COUNT,
   approx,
 } from "@/data/counts";
+import type { Route } from "./+types/about";
 
 export const meta: Route.MetaFunction = ({ location }) =>
   pageMeta(
     {
       title: "About Channex | White-label Channel Manager API for PMS",
       description:
-        "Learn about Channex, the white-label channel manager API helping PMS systems connect to OTAs like Booking.com, Airbnb, and Expedia.",
+        "Channex was founded in 2020 after co-founder Evan Davies built and sold his own PMS. Meet the team behind the white-label channel manager API.",
     },
     location,
   );
 
-const About = () => {
-  const stats = [{
-    number: `${OTA_CHANNEL_COUNT}+`,
-    label: "OTA Partners",
-    icon: Globe,
-    description: "Connected to the world's leading booking platforms"
-  }, {
-    number: approx(HOTEL_PROPERTY_COUNT),
-    label: "Hotel properties",
-    icon: Building,
-    description: "Live on the platform through our partners"
-  }, {
-    number: approx(VR_LISTING_COUNT),
-    label: "Vacation rental listings",
-    icon: Home,
-    description: "Short-term rentals, cabins, campsites and glamping"
-  }, {
-    number: approx(CHANNEL_CONNECTION_COUNT),
-    label: "Channel connections",
-    icon: Shield,
-    description: "Live property-to-channel links kept in sync"
-  }];
+const milestones = [
+  { date: "2015", text: "Evan builds his own PMS." },
+  { date: "December 2019", text: "He sells the PMS." },
+  { date: "January 2020", text: "Channex is founded." },
+  { date: "2022", text: "Hundreds of PMS integrations are live." },
+  { date: "Today", text: `${PMS_COUNT} PMS partners and ${OTA_CHANNEL_COUNT} booking channels.` },
+];
 
-  const values = [{
-    icon: Code2,
-    title: "Developer First",
-    description: "We build APIs that developers love to work with. Clean, well-documented, and reliable.",
-    color: "from-blue-500/20 to-blue-600/20"
-  }, {
-    icon: Handshake,
-    title: "Partnership Focused",
-    description: "We sell through software, never direct to hotels. Your product stays the one your customers rely on; we just make it better connected.",
-    color: "from-purple-500/20 to-purple-600/20"
-  }, {
-    icon: Target,
-    title: "White Label by Design",
-    description: "Your brand stays front and center. We remain invisible while powering your connections behind the scenes.",
-    color: "from-pink-500/20 to-pink-600/20"
-  }, {
-    icon: Zap,
-    title: "Global Scale",
-    description: "From boutique hotels to enterprise chains, our infrastructure scales to meet any demand worldwide.",
-    color: "from-amber-500/20 to-amber-600/20"
-  }];
-
-  const teamMembers = [{
+const team = [
+  {
     name: "Evan Davies",
     role: "CEO & Co-Founder",
-    bio: "Former hotelier. Built his own PMS in 2015 and sold it in 2019 — Channex is the channel manager he wanted back then.",
-    image: "/lovable-uploads/578448c6-4f90-414e-bbbd-a0d0d3ee17f2.webp"
-  }, {
+    bio: "Former hotelier. Built his own PMS in 2015 and sold it in 2019. Channex is the channel manager he wanted back then.",
+    image: "/images/team/evan-davies.webp",
+  },
+  {
     name: "Andrew Yudin",
     role: "CTO & Co-Founder",
-    bio: "API architecture expert who's built scalable systems for millions of bookings.",
-    image: "/lovable-uploads/c4fc7035-fd21-4f38-a290-7b8ae1bb38f9.webp"
-  }, {
+    bio: "API architecture expert who has built scalable systems for millions of bookings.",
+    image: "/images/team/andrew-yudin.webp",
+  },
+  {
     name: "Andrew Mamotko",
     role: "Senior Developer",
-    bio: "15 years experience building enterprise integrations and scalable solutions.",
-    image: "/lovable-uploads/2bba953c-5623-4d9e-9fd9-fd30a724a83a.webp"
-  }, {
+    bio: "15 years of experience building integrations and scalable systems.",
+    image: "/images/team/andrew-mamotko.webp",
+  },
+  {
     name: "Andrew Sokolov",
     role: "Senior Developer",
-    bio: "Over 15 years experience in Front End development and secure system design.",
-    image: "/lovable-uploads/0a736d36-ed1f-4265-b5e6-c267de944708.webp"
-  }, {
+    bio: "Over 15 years of experience in front-end development and secure system design.",
+    image: "/images/team/andrew-sokolov.webp",
+  },
+  {
     name: "Dawwalee Davies (Tikky)",
     role: "Co-Founder",
     bio: "Deep knowledge of the hotel industry.",
-    image: "/lovable-uploads/b27de44c-9399-4ca2-aa2e-9d7990932c5a.webp"
-  }, {
+    image: "/images/team/dawwalee-davies.webp",
+  },
+  {
     name: "Paloma Sanchez",
     role: "Head of Partnerships",
-    bio: "Over 15 years experience in sales and partnerships in hotel technology.",
-    image: "/lovable-uploads/72ae10b3-884b-4f73-8f5a-1d2acb353b9d.webp"
-  }, {
+    bio: "Over 15 years of experience in sales and partnerships in hotel technology.",
+    image: "/images/team/paloma-sanchez.webp",
+  },
+  {
     name: "Dmitry Krakosevich",
     role: "Senior Developer",
-    bio: "Deep experience in integrations with PMS and OTA.",
-    image: "/lovable-uploads/c1982ae2-6167-4942-8ed6-7d753e056b5e.webp"
-  }, {
+    bio: "Deep experience with PMS and OTA integrations.",
+    image: "/images/team/dmitry-krakosevich.webp",
+  },
+  {
     name: "Sergey Kurmaev",
     role: "Senior DevOps",
-    bio: "Automating pipelines, scaling infrastructure, and championing reliability across cloud platforms.",
-    image: "/lovable-uploads/f5dcca07-0e62-4c9f-8548-d08cee857114.webp"
-  }];
+    bio: "Automates pipelines, scales infrastructure and looks after reliability across cloud platforms.",
+    image: "/images/team/sergey-kurmaev.webp",
+  },
+];
 
-  const milestones = [
-    { year: "2015", title: "The problem, first-hand", description: "Our founder builds his own PMS while running hotels — and hits the channel-manager wall" },
-    { year: "2019", title: "PMS sold", description: "The PMS is sold in December, but the connectivity gap it exposed is still there" },
-    { year: "2020", title: "Channex founded", description: "Launched in January to build the channel manager that PMS had needed: modern API, per-property pricing, wholesale only" },
-    { year: "2022", title: "Enterprise scale", description: "Hundreds of PMS integrations live, serving properties around the clock" },
-    { year: "Today", title: `${PMS_COUNT}+ PMS partners`, description: `${OTA_CHANNEL_COUNT} booking channels behind one API, serving partners worldwide` }
-  ];
+const principles = [
+  {
+    title: "An API you build on",
+    text: "We build and maintain the OTA connections. You build the channel management screens inside your own PMS with our REST API, so your users never need to see a Channex screen.",
+    link: { href: "https://docs.channex.io/", label: "Read the API docs" },
+  },
+  {
+    title: "Published per-property pricing",
+    text: "You pay a monthly platform fee plus a fee for each connected property. Every charge is on the pricing page, and we take no commission on bookings.",
+    link: { href: "/pricing", label: "See pricing" },
+  },
+  {
+    title: "Wholesale only",
+    text: "We sell to PMS companies and to hotel groups building their own system. We never sell direct to hotels, and our agreement says we won't use your data to approach your customers.",
+    link: { href: "/terms", label: "Read the Customer Agreement" },
+  },
+];
 
-  return (
-    <div className="min-h-screen bg-background font-inter">
-      <Header />
-      
-      {/* Hero Section - Enhanced */}
-      <section className="pt-32 pb-24 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden">
-        {/* Animated background elements */}
-        <div className="absolute top-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
-        
-        <div className="container mx-auto px-4 lg:px-6 relative z-10">
-          <div className="text-center space-y-8 max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
-              <Lightbulb size={16} />
-              Our Story
-            </div>
-            
-            <h1 className="text-5xl lg:text-7xl font-bold text-white font-inter leading-tight">
-              Connecting the
-              <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent"> Hospitality</span>
-              <br />Ecosystem
+const stats = [
+  { value: String(OTA_CHANNEL_COUNT), label: "Booking channels" },
+  { value: approx(HOTEL_PROPERTY_COUNT), label: "Hotel properties" },
+  { value: approx(VR_LISTING_COUNT), label: "Vacation rental listings" },
+  { value: approx(CHANNEL_CONNECTION_COUNT), label: "Channel connections" },
+];
+
+const About = () => (
+  <div className="min-h-screen bg-background">
+    <Header />
+    <main>
+      <section className="bg-primary pb-12 pt-28 text-white lg:pb-16 lg:pt-36">
+        <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-12 lg:items-end lg:gap-12 lg:px-6">
+          <div className="lg:col-span-7">
+            <h1 className="text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+              The channel manager our <span className="whitespace-nowrap">co-founder</span> needed
             </h1>
-            
-            <p className="text-xl text-slate-300 font-inter max-w-2xl mx-auto leading-relaxed">
-              We're on a mission to make OTA connectivity seamless for everyone who builds the software a property runs on — commercial PMS vendors and hotel groups building their own — so properties can focus on what they do best: creating great guest experiences.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Enhanced Stats Section */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4 lg:px-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {stats.map((stat, index) => (
-              <Card 
-                key={stat.label} 
-                className="border border-border/50 bg-card/50 backdrop-blur-sm hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 group"
-              >
-                {/* Tighter padding and type below `sm`: in two columns at
-                    375px a card has ~95px for content and "100,000+" at 36px
-                    needs ~160px, which widened the whole page. */}
-                <CardContent className="p-5 sm:p-8 space-y-4">
-                  <div className="p-4 bg-gradient-to-br from-primary/20 to-primary/10 rounded-xl w-fit group-hover:scale-110 transition-transform duration-300">
-                    <stat.icon size={28} className="text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-2xl sm:text-4xl font-bold text-foreground">{stat.number}</div>
-                    <div className="text-sm text-muted-foreground font-medium mt-1">{stat.label}</div>
-                    <p className="text-xs text-muted-foreground/70 mt-2">{stat.description}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Mission Section - Redesigned */}
-      <section className="py-24 bg-gradient-to-b from-background to-slate-900/20">
-        <div className="container mx-auto px-4 lg:px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
-                  Our Mission
-                </div>
-                <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter leading-tight">
-                  Simplifying Hospitality Tech
-                </h2>
-              </div>
-              
-              <div className="space-y-6">
-                <p className="text-lg text-muted-foreground font-inter leading-relaxed">
-                  The hospitality industry should be about creating great guest experiences — not struggling with technical integrations. We believe Property Management System providers should focus on what they do best: building powerful, user-friendly PMS platforms.
-                </p>
-                <p className="text-lg text-muted-foreground font-inter leading-relaxed">
-                  That's why we created Channex: the invisible infrastructure that connects your PMS to the world's leading booking platforms. We handle the complexity of OTA integrations, so you can deliver seamless connectivity without the hassle.
-                </p>
-              </div>
-              
-              <Button className="bg-gradient-primary hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 font-inter w-fit" asChild>
-                <a href="https://docs.channex.io/" target="_blank" rel="noopener noreferrer">
-                  Explore Our API
-                  <ArrowRight size={16} className="ml-2" />
-                </a>
-              </Button>
-            </div>
-            
-            <div className="space-y-6">
-              <div className="bg-gradient-to-br from-blue-500/10 to-blue-600/5 border border-blue-500/20 rounded-2xl p-8 hover:border-blue-500/40 transition-all duration-300">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-blue-500/20 rounded-lg flex-shrink-0">
-                    <MapPin size={24} className="text-blue-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground text-lg mb-2">
-                      Built by a hotelier who'd already built a PMS
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Our founder built his own property management system in 2015 while running
-                      hotels, and sold it in December 2019. The hardest part was never the PMS — it
-                      was the channel managers it had to plug into: expensive, no modern API worth
-                      the name, and unwilling to bend to fit the product. Channex opened in January
-                      2020 to be the thing he'd needed.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="bg-gradient-to-br from-purple-500/10 to-purple-600/5 border border-purple-500/20 rounded-2xl p-8 hover:border-purple-500/40 transition-all duration-300">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-purple-500/20 rounded-lg flex-shrink-0">
-                    <Target size={24} className="text-purple-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground text-lg mb-2">Developer-Centric Approach</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Every decision we make is viewed through the lens of developer experience. If it's not simple, fast, and reliable, it doesn't ship.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Values Section - Enhanced Grid */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4 lg:px-6">
-          <div className="text-center space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
-              Core Values
-            </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
-              What We Stand For
-            </h2>
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
-              The principles that guide everything we build and every partnership we form.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {values.map((value, index) => (
-              <Card 
-                key={value.title} 
-                className="border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 bg-card/50 backdrop-blur-sm group overflow-hidden"
-              >
-                <div className={`absolute inset-0 bg-gradient-to-br ${value.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
-                <CardContent className="p-8 space-y-6 relative z-10">
-                  <div className="p-4 bg-primary/10 rounded-xl w-fit group-hover:scale-110 transition-transform duration-300">
-                    <value.icon size={28} className="text-primary" />
-                  </div>
-                  
-                  <div>
-                    <h3 className="text-2xl font-semibold text-foreground font-inter mb-3">
-                      {value.title}
-                    </h3>
-                    
-                    <p className="text-muted-foreground font-inter leading-relaxed">
-                      {value.description}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Timeline Section */}
-      <section className="py-24 bg-gradient-to-b from-slate-900/20 to-background">
-        <div className="container mx-auto px-4 lg:px-6">
-          <div className="text-center space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
-              Our Journey
-            </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
-              Milestones & Growth
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {milestones.map((milestone, index) => (
-              <div key={milestone.year} className="relative">
-                <Card className="border border-border/50 hover:border-primary/30 transition-all duration-300 h-full bg-card/50 backdrop-blur-sm">
-                  <CardContent className="p-8 space-y-4">
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                        {milestone.year}
-                      </span>
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-foreground mb-2">{milestone.title}</h3>
-                      <p className="text-sm text-muted-foreground">{milestone.description}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-                {index < milestones.length - 1 && (
-                  <div className="hidden lg:block absolute top-1/2 -right-3 w-6 h-0.5 bg-gradient-to-r from-primary/50 to-transparent"></div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Team Section - Enhanced */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4 lg:px-6">
-          <div className="text-center space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
-              Meet the Team
-            </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
-              Industry Veterans & Innovators
-            </h2>
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
-              We've been in your shoes and understand the challenges you face. Our team brings decades of combined experience in hospitality tech.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {teamMembers.map((member, index) => (
-              <Card 
-                key={member.name} 
-                className="border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 bg-card/50 backdrop-blur-sm overflow-hidden group"
-              >
-                <CardContent className="p-6 space-y-4">
-                  <div className="relative overflow-hidden rounded-xl">
-                    {member.image ? (
-                      <img 
-                        src={member.image} 
-                        alt={member.name}
-                        className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-48 bg-gradient-to-br from-primary to-primary/50 flex items-center justify-center">
-                        <span className="text-white font-bold text-4xl">
-                          {member.name.split(' ').map(n => n[0]).join('')}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <h3 className="text-lg font-semibold text-foreground font-inter">
-                      {member.name}
-                    </h3>
-                    <p className="text-primary font-medium text-sm">{member.role}</p>
-                  </div>
-                  
-                  <p className="text-sm text-muted-foreground font-inter leading-relaxed">
-                    {member.bio}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action - Enhanced */}
-      <section className="py-24 bg-gradient-to-b from-background to-slate-900/20">
-        <div className="container mx-auto px-4 lg:px-6">
-          <div className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 rounded-3xl p-12 lg:p-20 text-center text-white shadow-2xl shadow-primary/20 relative overflow-hidden">
-            {/* Animated background */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-            
-            <div className="relative z-10 space-y-8">
-              <h2 className="text-4xl lg:text-5xl font-bold font-inter leading-tight">
-                Ready to Transform Your OTA Connectivity?
-              </h2>
-              <p className="text-xl text-white/90 font-inter max-w-2xl mx-auto leading-relaxed">
-                Join hundreds of PMS providers who trust Channex to power their channel management and drive revenue growth.
+            <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-white/90 sm:text-xl lg:mt-8">
+              <p>
+                Evan Davies was running hotels when he built his own property management system. The
+                hardest part was the channel managers it had to connect to. They were expensive, had no
+                modern API and wouldn't bend to fit his product.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                <Button size="lg" variant="secondary" className="font-inter hover:shadow-lg" asChild>
-                  <Link to="/start-integration">
-                    Start Integration
-                    <ArrowRight size={16} className="ml-2" />
-                  </Link>
-                </Button>
-                <Button size="lg" variant="ghost" className="border border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white font-inter hover:shadow-lg" asChild>
-                  <Link to="/contact">Schedule a Demo</Link>
-                </Button>
-              </div>
+              <p>
+                Channex was founded after he sold that PMS, to give other teams building hotel and rental
+                software what he had been looking for.
+              </p>
             </div>
+          </div>
+
+          <ol aria-label="Timeline" className="border-t-2 border-white lg:col-span-5">
+            {milestones.map(({ date, text }, i) => {
+              const current = i === milestones.length - 1;
+              return (
+                <li key={date} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 border-b border-white/30 py-3.5 sm:grid-cols-[10rem_minmax(0,1fr)]">
+                  <span className={`font-display text-lg font-semibold leading-snug ${current ? "text-signal" : ""}`}>{date}</span>
+                  <span className="leading-snug text-white/90 sm:text-[17px]">{text}</span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="team-title" className="py-14 lg:py-20">
+        <div className="container mx-auto px-4 lg:px-6">
+          <h2 id="team-title" className="section-title">The team</h2>
+          <ul className="mt-8 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-8 lg:mt-12 lg:grid-cols-4 lg:gap-y-4">
+            {team.map(({ name, role, bio, image }) => (
+              <li key={name} className="grid grid-cols-[5rem_minmax(0,1fr)] content-start gap-x-4 border-b border-border py-6 sm:block lg:py-8">
+                <img
+                  src={image}
+                  alt=""
+                  width={160}
+                  height={160}
+                  loading="lazy"
+                  decoding="async"
+                  className="row-span-2 h-20 w-20 rounded-full sm:mb-5 sm:h-36 sm:w-36 lg:h-40 lg:w-40"
+                />
+                <div>
+                  <h3 className="text-xl font-semibold leading-tight lg:text-2xl">{name}</h3>
+                  <p className="mt-1 text-sm font-semibold text-primary">{role}</p>
+                </div>
+                <p className="mt-2 leading-relaxed text-muted-foreground sm:mt-3">{bio}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="principles-title" className="border-y border-border bg-secondary/50 py-14 lg:py-20">
+        <div className="container mx-auto px-4 lg:px-6">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <h2 id="principles-title" className="section-title lg:col-span-6">How we work</h2>
+            <p className="text-lg leading-relaxed text-muted-foreground lg:col-span-6">
+              We handle OTA connectivity so you can spend your time on your own product.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-px border-2 border-foreground bg-border md:grid-cols-3 lg:mt-12">
+            {principles.map(({ title, text, link }) => (
+              <div key={title} className="flex flex-col bg-card p-6 lg:p-8">
+                <h3 className="text-2xl font-semibold leading-tight">{title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{text}</p>
+                <p className="mt-auto pt-5">
+                  {link.href.startsWith("https://") ? (
+                    <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-link">{link.label}</a>
+                  ) : link.href.includes("#") ? (
+                    <a href={link.href} className="text-link">{link.label}</a>
+                  ) : (
+                    <Link to={link.href} className="text-link">{link.label}</Link>
+                  )}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <Footer />
-    </div>
-  );
-};
+      <div className="container mx-auto px-4 py-14 lg:px-6 lg:py-20">
+        <section aria-labelledby="numbers-title">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="numbers-title" className="text-3xl font-semibold leading-tight lg:text-4xl">Channex today</h2>
+            <Link to="/integrations" className="text-link">See all channels and partners</Link>
+          </div>
+          <dl className="mt-6 grid grid-cols-2 gap-y-8 border-t-2 border-foreground pt-8 lg:grid-cols-4">
+            {stats.map(({ value, label }) => (
+              <div key={label} className="flex flex-col border-l border-border pl-4 sm:pl-6">
+                <dt className="order-2 mt-2 text-sm text-muted-foreground sm:text-base">{label}</dt>
+                <dd className="order-1 font-display text-3xl font-semibold leading-none tracking-tight sm:text-5xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+            Vacation rental listings include campsites and glamping. A channel connection links one property
+            to one booking channel.
+          </p>
+        </section>
+
+        <aside className="mt-12 grid gap-6 bg-primary p-6 text-white sm:p-10 lg:mt-16 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
+            <h2 className="text-3xl font-semibold lg:text-4xl">Building a PMS?</h2>
+            <p className="mt-3 text-lg leading-relaxed text-white/90">
+              See how integration works, from a free staging account to going live. Or tell us what you're
+              building and which channels you need.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end">
+            <Link to="/start-integration" className="btn-signal">
+              Start integration <ArrowRight size={18} />
+            </Link>
+            <Link to="/contact" className="btn-ghost-light">Talk to the team</Link>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <Footer />
+  </div>
+);
 
 export default About;

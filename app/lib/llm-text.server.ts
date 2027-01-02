@@ -7,9 +7,17 @@ import {
   HOTEL_TIERS,
   VR_TIERS,
   plan,
-  featureRows,
-  channels,
-  faqs,
+  includedFeatures,
+  CHANNELS_INCLUDED,
+  CALCULATOR_PATH,
+  ADDON_NAME,
+  ADDON_DESCRIPTION,
+  ADDON_HOTEL_RATE,
+  ADDON_VR_RATE,
+  faqGroups,
+  CONTRACT_TERMS,
+  OPEN_CHANNEL_FEE,
+  OPEN_CHANNEL_URL,
   DUPLICATE_CHANNEL_FEE,
   STRIPE_TOKENISATION_FEE,
   INCLUDED_LIMITS,
@@ -19,6 +27,8 @@ import { blogPosts } from "@/data/blogPosts";
 import { integrations } from "@/data/integrations";
 import { hasDetailPage, integrationSlug } from "@/lib/integrations.server";
 import { SITE_URL } from "@/lib/seo";
+import { DPA_PATH, policies, POLICY_INDEX_PATH, TRUST_PATH } from "@/data/legal";
+import { questionnaire, STATUS_URL, trustPrecedence, trustTopics, type TrustLink } from "@/data/trust";
 
 // Plain-text/markdown mirrors of the site for LLMs and agents. Everything is
 // generated from the same data modules the pages render from, so it cannot
@@ -51,6 +61,16 @@ export function htmlToMarkdown(html: string): string {
   md = md.replace(/<li[^>]*>(.*?)<\/li>/gis, (_m, text) => `- ${text.trim()}\n`);
   md = md.replace(/<hr[^>]*\/?>/gi, "\n\n---\n\n");
   md = md.replace(/<br[^>]*\/?>/gi, "\n");
+  // Opt-in: tables marked data-markdown-table keep their columns, so a
+  // side-by-side comparison stays readable. Cells must be inline content.
+  md = md.replace(/<table[^>]*data-markdown-table[^>]*>(.*?)<\/table>/gis, (_m, body: string) => {
+    const rows = [...body.matchAll(/<tr[^>]*>(.*?)<\/tr>/gis)].map((row) =>
+      [...row[1].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/gis)].map((cell) => cell[1].replace(/\s+/g, " ").trim()),
+    );
+    if (rows.length === 0) return "";
+    rows.splice(1, 0, rows[0].map(() => "---"));
+    return `\n\n${rows.map((cells) => `| ${cells.join(" | ")} |`).join("\n")}\n\n`;
+  });
   md = md.replace(/<\/(p|div|ul|ol|table|tr|blockquote)>/gi, "\n\n");
   md = md.replace(/<\/(td|th)>/gi, " ");
   md = md.replace(/<[^>]+>/g, "");
@@ -77,14 +97,13 @@ export function buildPricingMarkdown(): string {
   return `# Channex Pricing
 
 > White-label channel manager API pricing for PMS providers and tech partners.
-> Human version: ${SITE_URL}/pricing — interactive estimator: ${SITE_URL}/pricing-calculator
+> Human version: ${SITE_URL}/pricing
 
 ## Plan: ${plan.name}
 
 ${plan.description}
 
 - Platform fee: $${PLATFORM_FEE} per month (flat)
-- Includes: ${plan.features.join(", ")}
 
 ## Per-Property Charges (billed monthly, on top of the platform fee)
 
@@ -94,9 +113,10 @@ ${tierLines(HOTEL_TIERS, "hotels")}
 - Vacation Rentals: ${money(VR_BASE_RATE)} per unit. Volume discounts:
 ${tierLines(VR_TIERS, "units")}
 
-### Chat & Reviews (optional add-on)
-- Hotels: ${money(HOTEL_BASE_RATE)} per property per month
-- Vacation Rentals: ${money(VR_BASE_RATE)} per unit per month
+### ${ADDON_NAME} (optional add-on)
+${ADDON_DESCRIPTION}
+- Hotels: ${money(ADDON_HOTEL_RATE)} per property per month
+- Vacation Rentals: ${money(ADDON_VR_RATE)} per unit per month
 
 ### Charged on top (usage and overage)
 - Duplicate channel connection: $${DUPLICATE_CHANNEL_FEE} per month, where one property connects to the same OTA more than once. The first connection to each channel is included.
@@ -108,25 +128,23 @@ ${OVERAGE_FEES.map((o) => `  - ${o.item}: ${o.fee}${o.note ? ` (${o.note})` : ""
 
 ### Billing Notes
 - Only properties with at least one active channel connection are billed.
-- The $${PLATFORM_FEE}/month platform fee applies in addition to per-property charges.
-- All prices are excluding VAT.
-- Billed monthly, no fixed term or minimum contract. Cancel any time with 30 days' notice. No setup fees.
-- Channex contracts on its standard Customer Agreement, published in full at https://channex.io/policy.
+- The $${PLATFORM_FEE}/month platform fee is charged per account on top of per-property charges, even with 0 live properties.
+- All prices are in USD, excluding VAT. Payment is by card only.
+- Billed monthly. ${CONTRACT_TERMS} No setup fees.
+- Channex contracts on its standard Customer Agreement, published in full at https://channex.io/terms.
 
 ## Example Monthly Cost
 
 total = $${PLATFORM_FEE} + (hotels × hotel_rate) + (vr_units × vr_rate), where the rates
 step down at the volume thresholds above. Example: 100 hotels = $${PLATFORM_FEE} + 100 × ${money(HOTEL_BASE_RATE)} = ${money(PLATFORM_FEE + 100 * HOTEL_BASE_RATE)}/month.
 
-## Features Included (${plan.name})
+Interactive calculator: ${SITE_URL}${CALCULATOR_PATH}
 
-${featureRows.map((r) => `- ${r.feature}: ${r.whitelabel === "✓" ? "Included" : r.whitelabel}`).join("\n")}
+## What's Included
 
-## Supported Channels
+${includedFeatures.map((f) => `- ${f}`).join("\n")}
 
-${channels.map((c) => `- ${c}`).join("\n")}
-
-Full directory: ${SITE_URL}/integrations.md
+${CHANNELS_INCLUDED} Full directory: ${SITE_URL}/integrations.md
 
 ## Is this the right product for you?
 
@@ -140,7 +158,11 @@ ${wrongFit.map((f) => `- ${f}`).join("\n")}
 
 ## Frequently Asked Questions
 
-${faqs.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n")}
+${faqGroups.map((g) => `### ${g.title}\n\n${g.items.map((f) => `#### ${f.question}\n\n${f.answer}`).join("\n\n")}`).join("\n\n")}
+
+## For OTAs
+
+OTAs connect through [Open Channel](${OPEN_CHANNEL_URL}) for $${OPEN_CHANNEL_FEE} a year, with no property fees.
 `;
 }
 
@@ -174,14 +196,42 @@ export function buildIntegrationsMarkdown(): string {
     })
     .join("\n\n");
 
+  const channelCount = integrations.filter(hasDetailPage).length;
+
   return `# Channex Integrations Directory
 
-> ${integrations.length} OTAs, PMS systems, and distribution channels connected to the Channex channel manager API.
+> ${channelCount} booking channels available through the Channex channel manager API, and ${integrations.length - channelCount} PMS and technology partners connected to it.
 > Booking channels have their own page (linked); PMS and technology partners are listed by name.
 > Human version: ${SITE_URL}/integrations
 
 ${sections}
 `;
+}
+
+const absolute = (href: string) => (href.startsWith("/") ? `${SITE_URL}${href}` : href);
+const trustSources = (sources: TrustLink[]) =>
+  `Sources: ${sources.map(({ label, href }) => `[${label}](${absolute(href)})`).join(", ")}`;
+
+function buildTrustMarkdown(): string {
+  const topics = trustTopics.map(({ title, points, table = [], sources }) => {
+    const lines = [...table.map(([data, period]) => `${data}: ${period}`), ...points].map((line) => `- ${line}`);
+    return `### ${title}\n${lines.join("\n")}\n${trustSources(sources)}`;
+  });
+  return `## Trust and reliability
+Summary: ${SITE_URL}${TRUST_PATH}
+Service status: ${STATUS_URL}
+${trustPrecedence}
+
+${topics.join("\n\n")}
+
+### Security questionnaires
+- ${questionnaire.text}
+${trustSources([questionnaire.source])}
+
+## Terms and policies
+${policies.map(({ name, path, summary }) => `- [${name}](${SITE_URL}${path}) — ${summary}`).join("\n")}
+- [Data Protection Addendum](${SITE_URL}${DPA_PATH}) — section 21 of the Customer Agreement
+- [All terms and policies](${SITE_URL}${POLICY_INDEX_PATH})`;
 }
 
 export function buildLlmsTxt(baseProse: string): string {
@@ -193,8 +243,10 @@ export function buildLlmsTxt(baseProse: string): string {
 
   return `${baseProse.trim()}
 
+${buildTrustMarkdown()}
+
 ## Machine-Readable Pages (Markdown)
-- [Connect your first property](${SITE_URL}/connect-first-property.md) — PMS readiness, OTA authorization, sandbox, certification and production
+- [Build your Channex integration](${SITE_URL}/integration-guide.md) — detailed guide for developers and AI coding assistants: scope, implementation, OTA authorization, certification and going live
 - [Pricing](${SITE_URL}/pricing.md) — full pricing model, volume tiers, FAQ
 - [Integrations directory](${SITE_URL}/integrations.md) — all ${integrations.length} connected channels and PMS systems
 - Blog posts: append \`.md\` to any post URL for a markdown version

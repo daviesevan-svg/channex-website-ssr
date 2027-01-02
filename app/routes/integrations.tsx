@@ -1,5 +1,5 @@
-import { useState, useMemo } from "react";
-import { Search, Filter, Grid, List, Download } from "lucide-react";
+import { useState, useCallback, useMemo } from "react";
+import { Search, Filter, Grid, List, Download, ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import IntegrationLogo from "@/components/IntegrationLogo";
 import { pageMeta } from "@/lib/seo";
 import { integrationsIndex } from "@/lib/integrations.server";
+import { OTA_CHANNEL_COUNT, PARTNER_COUNT } from "@/data/counts";
 import type { Route } from "./+types/integrations";
 
 // The index is built server-side so the browser only receives names, categories
@@ -23,8 +24,8 @@ export async function loader() {
 export const meta: Route.MetaFunction = ({ loaderData, location }) =>
   pageMeta(
     {
-      title: "OTA & PMS Integrations | Channel Manager API",
-      description: `Browse ${loaderData?.channels.length ?? 60} OTA booking channels and ${loaderData?.partners.length ?? 360}+ PMS integrations powered by Channex's white-label channel manager API.`,
+      title: "OTA Channels & PMS Partners | Channel Manager API",
+      description: `${loaderData?.channels.length ?? OTA_CHANNEL_COUNT} booking channels available through the Channex API, and ${loaderData?.partners.length ?? PARTNER_COUNT} PMS and technology partners connected to it.`,
     },
     location,
   );
@@ -32,17 +33,9 @@ export const meta: Route.MetaFunction = ({ loaderData, location }) =>
 const HIDDEN_CATEGORIES = new Set(["Regional", "Budget", "Luxury", "Corporate", "API"]);
 
 const getCategoryColor = (category: string) => {
-  const colorMap: Record<string, string> = {
-    OTA: "bg-primary/10 text-primary border-primary/20",
-    PMS: "bg-accent/10 text-accent border-accent/20",
-    Global: "bg-emerald-100 text-emerald-700 border-emerald-200",
-    Regional: "bg-orange-100 text-orange-700 border-orange-200",
-    B2B: "bg-purple-100 text-purple-700 border-purple-200",
-    API: "bg-blue-100 text-blue-700 border-blue-200",
-    RMS: "bg-pink-100 text-pink-700 border-pink-200",
-    IBE: "bg-indigo-100 text-indigo-700 border-indigo-200",
-  };
-  return colorMap[category] || "bg-muted text-muted-foreground border-border";
+  if (category === "OTA") return "bg-accent text-accent-foreground border-transparent";
+  if (category === "PMS") return "bg-ink text-white border-transparent";
+  return "bg-muted text-muted-foreground border-transparent";
 };
 
 const visibleCategories = (cats: string[]) => cats.filter((c) => !HIDDEN_CATEGORIES.has(c));
@@ -57,30 +50,46 @@ const fold = (s: string) =>
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase();
 
+// Source: docs.channex.io/about-channex-and-faq ("Can Channex add a missing
+// channel from our area?").
+const MissingChannel = ({ className = "" }: { className?: string }) => (
+  <aside
+    className={`flex flex-col gap-6 bg-primary p-6 text-left text-white sm:p-8 md:flex-row md:items-center md:justify-between md:gap-10 ${className}`}
+  >
+    <div className="max-w-2xl">
+      <h2 className="text-2xl font-semibold sm:text-3xl">Missing a channel?</h2>
+      <p className="mt-3 leading-relaxed text-white/90">
+        We are willing to add regional OTAs. To do that, we need the OTA to agree to a connection
+        with Channex and to provide its API documentation.
+      </p>
+    </div>
+    <Link to="/contact" prefetch="intent" className="btn-signal flex-none self-start md:self-auto">
+      Tell us which channel <ArrowRight size={18} />
+    </Link>
+  </aside>
+);
+
 const Integrations = ({ loaderData }: Route.ComponentProps) => {
   const { channels, partners, categoryCounts, total } = loaderData;
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
-  const matches = (item: { name: string; aliases?: string[]; categories: string[] }) => {
-    const query = fold(searchTerm.trim());
-    const matchesSearch = [item.name, ...(item.aliases ?? [])].some((name) =>
-      fold(name).includes(query),
-    );
-    const matchesCategories =
-      selectedCategories.length === 0 || selectedCategories.some((c) => item.categories.includes(c));
-    return matchesSearch && matchesCategories;
-  };
+  const matches = useCallback(
+    (item: { name: string; aliases?: string[]; categories: string[] }) => {
+      const query = fold(searchTerm.trim());
+      const matchesSearch = [item.name, ...(item.aliases ?? [])].some((name) =>
+        fold(name).includes(query),
+      );
+      const matchesCategories =
+        selectedCategories.length === 0 || selectedCategories.some((c) => item.categories.includes(c));
+      return matchesSearch && matchesCategories;
+    },
+    [searchTerm, selectedCategories],
+  );
 
-  const shownChannels = useMemo(
-    () => channels.filter(matches),
-    [channels, searchTerm, selectedCategories],
-  );
-  const shownPartners = useMemo(
-    () => partners.filter(matches),
-    [partners, searchTerm, selectedCategories],
-  );
+  const shownChannels = useMemo(() => channels.filter(matches), [channels, matches]);
+  const shownPartners = useMemo(() => partners.filter(matches), [partners, matches]);
   const shownTotal = shownChannels.length + shownPartners.length;
 
   const toggleCategory = (category: string) => {
@@ -99,23 +108,18 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
       <Header />
 
       {/* Hero Section */}
-      <section className="pt-24 pb-12 bg-gradient-subtle">
+      <section className="pt-28 pb-12 bg-secondary/50 border-b border-border">
         <div className="container mx-auto px-4 lg:px-6">
-          <div className="text-center space-y-6 max-w-4xl mx-auto">
-            <h1 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
-              Connect to
-              <span className="bg-gradient-primary bg-clip-text text-transparent"> {total} Integrations</span>
+          <div className="space-y-6 max-w-4xl">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-foreground">
+              <span className="text-primary">{channels.length} booking channels</span> through one API
             </h1>
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
-              Expand your reach with our comprehensive network of OTAs, PMS systems, and distribution
-              channels. From Booking.com to specialized platforms, we connect you everywhere.
+            <p className="text-xl text-muted-foreground max-w-2xl">
+              Connect your PMS to OTAs, bedbanks and other booking channels, from Booking.com and
+              Airbnb to regional and specialist sites. Below them are the {partners.length} PMS and
+              technology partners connected to Channex.
             </p>
-            <div className="flex flex-wrap gap-2 justify-center">
-              <Badge variant="secondary" className="text-sm">{channels.length} OTA channels</Badge>
-              <Badge variant="secondary" className="text-sm">{partners.length} PMS &amp; tech partners</Badge>
-              <Badge variant="secondary" className="text-sm">One API</Badge>
-            </div>
-            <div className="mt-6 flex justify-center">
+            <div className="mt-6 flex">
               {/* Generated at build time by the emit-ota-xlsx Vite plugin and
                   served as an edge-cached static asset. */}
               <Button size="lg" asChild>
@@ -129,7 +133,7 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
       </section>
 
       {/* Filters and Search */}
-      <section className="py-8 border-b border-border/50">
+      <section className="py-8 border-b border-border">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
             <div className="relative flex-1 max-w-md">
@@ -210,6 +214,7 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
             <Button variant="outline" onClick={clearFilters} className="mt-4">
               Clear filters
             </Button>
+            <MissingChannel className="mx-auto mt-10 max-w-4xl" />
           </div>
         </section>
       ) : (
@@ -219,10 +224,10 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
             <section className="py-12">
               <div className="container mx-auto px-4 lg:px-6">
                 <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-foreground font-inter">
+                  <h2 className="text-2xl font-semibold text-foreground">
                     OTA &amp; booking channels
                   </h2>
-                  <p className="mt-1 text-muted-foreground font-inter">
+                  <p className="mt-1 text-muted-foreground">
                     Distribution channels your properties can sell through — {shownChannels.length}{" "}
                     shown.
                   </p>
@@ -238,7 +243,7 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
                   {shownChannels.map((channel) => (
                     <Card
                       key={channel.id}
-                      className={`group hover:shadow-primary transition-all duration-300 hover:scale-[1.02] flex ${
+                      className={`group hover:border-primary transition-colors flex ${
                         viewMode === "list" ? "flex-row" : "flex-col"
                       }`}
                     >
@@ -291,19 +296,30 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
                     </Card>
                   ))}
                 </div>
+
+                <MissingChannel className="mt-12" />
+              </div>
+            </section>
+          )}
+
+          {/* A search that only finds partners still needs the prompt. */}
+          {shownChannels.length === 0 && searchTerm.trim() && (
+            <section className="py-12">
+              <div className="container mx-auto px-4 lg:px-6">
+                <MissingChannel />
               </div>
             </section>
           )}
 
           {/* PMS & tech partners — a directory, not 360 thin pages. */}
           {shownPartners.length > 0 && (
-            <section className="py-12 border-t border-border/50 bg-muted/20">
+            <section className="py-12 border-t border-border bg-muted/20">
               <div className="container mx-auto px-4 lg:px-6">
                 <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-foreground font-inter">
+                  <h2 className="text-2xl font-semibold text-foreground">
                     PMS &amp; technology partners
                   </h2>
-                  <p className="mt-1 text-muted-foreground font-inter">
+                  <p className="mt-1 text-muted-foreground">
                     Property management systems, booking engines and platforms already connected to
                     Channex — {shownPartners.length} shown.
                   </p>
@@ -313,7 +329,7 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
                   {shownPartners.map((partner) => (
                     <li
                       key={partner.id}
-                      className="flex items-center gap-3 rounded-lg border border-border/60 bg-background p-3"
+                      className="flex items-center gap-3 rounded-lg border border-border bg-background p-3"
                     >
                       <IntegrationLogo
                         name={partner.name}

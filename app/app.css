@@ -2,88 +2,101 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Inter, self-hosted.
+/* Self-hosted fonts. Serving them from our own origin avoids the DNS lookup,
+ * TLS handshake and render-blocking stylesheet a hosted font service adds to
+ * the critical path, and the files come off Cloudflare's edge.
  *
- * This used to be a <link> to fonts.googleapis.com in root.tsx, which put two
- * extra origins on the critical path: the browser had to resolve DNS, do a TLS
- * handshake and fetch a render-blocking stylesheet from googleapis, and only
- * then discover the actual font files on gstatic and hand shake a second time.
- * Serving them from our own origin removes both round trips — the connection is
- * already open — and the files come off Cloudflare's edge.
+ * Each family is one variable file per subset. The latin subset covers
+ * English; the others are only fetched when a page uses a character outside
+ * it, such as an accented partner name.
  *
- * One variable font covers 400-700, so there's a single request per subset
- * instead of one per weight (the old link also requested a 300 weight that
- * nothing on the site uses). latin covers English; latin-ext is only fetched
- * when a partner name needs an accent the latin subset lacks.
- *
- * Inter is SIL Open Font License 1.1 — see public/fonts/OFL.txt. */
+ * All three families are SIL Open Font License 1.1. See public/fonts/OFL.txt. */
 @font-face {
-  font-family: "Inter";
+  font-family: "Schibsted Grotesk";
   font-style: normal;
-  font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/inter-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-weight: 400 900;
+  src: url("/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+19D, U+1CD-1CE, U+1E6-1E7, U+1EA-1EB, U+1FA-1FF, U+218-21B, U+232-233, U+237, U+259, U+272, U+2BC, U+2C7, U+2DD, U+300-304, U+306-308, U+30B-30C, U+323, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20A9, U+20B9-20BA, U+20BD, U+20BF, U+2113;
 }
 @font-face {
-  font-family: "Inter";
+  font-family: "Schibsted Grotesk";
   font-style: normal;
-  font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
-    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
-    U+2C60-2C7F, U+A720-A7FF;
+  font-weight: 400 900;
+  src: url("/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+30A, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("/fonts/schibsted-grotesk-extra.woff2") format("woff2");
+  unicode-range: U+2D8-2D9, U+2DB, U+312, U+321, U+335, U+337-338, U+394, U+3A0, U+3A3, U+3A9, U+3B1-3B2, U+3BC, U+3C0, U+E3F, U+1EA0-1EA1, U+1EB8-1EB9, U+1EBC-1EBD, U+1ECA-1ECD, U+1EE4-1EE5, U+2021, U+2030, U+2070, U+2074-2079, U+2116, U+2126, U+212E, U+2160-216F, U+2190, U+2192, U+2194-2199, U+2202, U+2205-2206, U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260-2261, U+2264-2265, U+2460-2468, U+24EA, U+25CA-25CB, U+EE06, U+FB01-FB02;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+168-17E, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+306-30C, U+31B, U+323, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6, U+20A8-20A9, U+20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BF, U+2113;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-A3, U+A5-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2010, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
 }
 
-/* Channex Design System - Modern SaaS aesthetic with blue/purple gradients */
+/* Channex design system: flat colour, ruled grids and a single cobalt blue
+ * taken from the logo. Marigold (`signal`) marks one thing per screen. */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 224 71% 4%;
+    --background: 210 25% 97%;
+    --foreground: 222 52% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 224 71% 4%;
+    --card-foreground: 222 52% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 224 71% 4%;
+    --popover-foreground: 222 52% 11%;
 
-    --primary: 217 91% 60%;
+    --primary: 224 86% 50%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 221 83% 53%;
 
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 224 71% 4%;
+    --secondary: 214 28% 92%;
+    --secondary-foreground: 222 52% 11%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
+    --muted: 214 28% 93%;
+    --muted-foreground: 220 16% 36%;
 
-    --accent: 262 83% 58%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 220 90% 94%;
+    --accent-foreground: 224 70% 32%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 2 72% 44%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Custom gradients for modern SaaS look */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-    --gradient-hero: linear-gradient(135deg, hsl(217 91% 50%) 0%, hsl(262 83% 48%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 14% 98%) 100%);
-    
-    /* Shadows with brand colors */
-    --shadow-primary: 0 10px 30px -10px hsl(var(--primary) / 0.3);
-    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.15);
-    --shadow-elegant: 0 20px 50px -12px hsl(var(--primary) / 0.25);
+    --ink: 222 52% 11%;
+    --signal: 42 100% 58%;
 
-    /* Typography and spacing */
-    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --border: 216 20% 84%;
+    --input: 216 16% 72%;
+    --ring: 224 86% 50%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
+    --radius: 0.375rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -99,8 +112,7 @@
 
     --sidebar-border: 220 13% 91%;
 
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+    --sidebar-ring: 217.2 91.2% 59.8%;  }
 
   .dark {
     --background: 224 71% 4%;
@@ -114,7 +126,6 @@
 
     --primary: 217 91% 60%;
     --primary-foreground: 224 71% 4%;
-    --primary-glow: 221 83% 53%;
 
     --secondary: 215 28% 17%;
     --secondary-foreground: 0 0% 100%;
@@ -122,17 +133,11 @@
     --muted: 215 28% 17%;
     --muted-foreground: 217 11% 65%;
 
-    --accent: 262 83% 58%;
-    --accent-foreground: 224 71% 4%;
+    --accent: 222 40% 22%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 100%;
-
-    /* Dark mode gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(217 91% 45%) 0%, hsl(262 83% 43%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(224 71% 4%) 0%, hsl(215 28% 17%) 100%);
-    --shadow-primary: 0 10px 30px -10px hsl(var(--primary) / 0.5);
-    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.3);
 
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
@@ -154,11 +159,37 @@
   }
 
   body {
-    @apply bg-background text-foreground font-inter;
+    @apply bg-background text-foreground font-sans antialiased;
   }
-  
+
+  h1, h2, h3 {
+    @apply font-display;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: hsl(var(--signal));
+    color: hsl(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -167,4 +198,36 @@
   .prose ol { list-style-type: decimal; padding-left: 1.25rem; }
   .prose ul { list-style-type: disc; padding-left: 1.25rem; }
   .prose li { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+
+  .section-title {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-semibold;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-sm font-semibold text-primary;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-2.5 w-2.5 flex-none bg-signal;
+  }
+  .eyebrow > svg { display: none; }
+
+  .text-link {
+    @apply font-medium text-primary underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md px-6 text-base font-semibold transition-colors;
+  }
+  .btn-primary { @apply btn bg-primary text-primary-foreground hover:bg-ink; }
+  .btn-outline { @apply btn border border-foreground/30 hover:border-foreground hover:bg-foreground/5; }
+  .btn-signal { @apply btn bg-signal text-ink hover:bg-white; }
+  .btn-ghost-light { @apply btn border border-white/40 text-white hover:border-white hover:bg-white/10; }
+}
+
+/* Diagonal hatching for sold-out nights on the homepage rate board. */
+.hatched {
+  background-image: repeating-linear-gradient(135deg, hsl(var(--foreground) / 0.12) 0 1px, transparent 1px 6px);
 }

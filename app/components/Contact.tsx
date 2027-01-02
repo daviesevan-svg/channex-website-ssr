@@ -1,75 +1,76 @@
+import { Fragment, type ComponentProps, type ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { SUPPORT_HOURS, SUPPORT_NOTE } from "@/data/integration-copy";
-import { Button } from "@/components/ui/button";
-import { Mail, MessageSquare, Phone } from "lucide-react";
 import ContactForm from "./ContactForm";
-const Contact = () => {
-  return <section id="contact" className="py-20 bg-background">
+import LiveChatButton from "./LiveChatButton";
+
+interface Props {
+  /** Renders as the main content of /contact rather than a homepage section.
+   *  Below `lg` the form then sits between the intro and the contact details. */
+  asPage?: boolean;
+  /** Outcome of a no-JS form submission, passed in by the /contact route. */
+  result?: ComponentProps<typeof ContactForm>["result"];
+  /** Extra content shown below the contact details and form. */
+  children?: ReactNode;
+}
+
+const Row = ({ label, labelClass = "", children }: { label: string; labelClass?: string; children: ReactNode }) => (
+  <div className="grid gap-1 py-5 sm:grid-cols-[10rem_1fr] sm:gap-4">
+    <dt className={`font-semibold ${labelClass}`}>{label}</dt>
+    <dd>{children}</dd>
+  </div>
+);
+
+const Contact = ({ asPage = false, result, children }: Props) => {
+  const Heading = asPage ? "h1" : "h2";
+  const Intro = asPage ? "div" : Fragment;
+
+  return (
+    <section
+      id="contact"
+      className={asPage ? "pb-16 pt-28 lg:pb-24 lg:pt-36" : "border-t border-border bg-secondary/50 py-16 lg:py-28"}
+    >
       <div className="container mx-auto px-4 lg:px-6">
-        <div className="text-center space-y-6 mb-16">
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
-            Ready to
-            <span className="bg-gradient-primary bg-clip-text text-transparent"> Get Started?</span>
-          </h2>
-          
-          <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">Join hundreds of PMS providers and in-house teams already using Channex to connect their properties worldwide.</p>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Form */}
-          <ContactForm />
-
-          {/* Contact Info */}
-          <div className="space-y-8">
-            <div className="space-y-6">
-              <h3 className="text-2xl font-semibold text-foreground font-inter">
-                Get in Touch
-              </h3>
-              <p className="text-muted-foreground font-inter leading-relaxed">
-                Our technical team is ready to help you integrate Channex with your PMS. 
-                We provide comprehensive support throughout the integration process.
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className={asPage ? "max-lg:contents lg:col-span-6" : "lg:col-span-6"}>
+            <Intro>
+              {asPage && <p className="eyebrow mb-5">Contact</p>}
+              <Heading className="section-title">Ready to get started?</Heading>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                Join hundreds of PMS providers and in-house teams already using Channex to connect their properties
+                worldwide. Our technical team is ready to help you integrate Channex with your PMS.
               </p>
-            </div>
+            </Intro>
 
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-primary/10 rounded-lg">
-                  <Mail size={20} className="text-primary" />
-                </div>
-                <div className="space-y-1">
-                  <h4 className="font-semibold text-foreground font-inter">Email Us</h4>
-                  <p className="text-muted-foreground font-inter">hello@channex.io</p>
-                  <p className="text-sm text-muted-foreground font-inter">{SUPPORT_HOURS}</p>
-                </div>
-              </div>
+            <dl className={`${asPage ? "max-lg:order-last lg:mt-10" : "mt-10"} max-w-xl divide-y divide-border border-y border-border`}>
+              <Row label="Email us">
+                <a href="mailto:hello@channex.io" className="text-link">hello@channex.io</a>
+                <p className="mt-1 text-sm text-muted-foreground">{SUPPORT_HOURS}</p>
+              </Row>
+              <Row label="Live chat" labelClass="mb-1 sm:mb-0 sm:pt-2">
+                <LiveChatButton />
+                <p className="mt-3">{SUPPORT_HOURS}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{SUPPORT_NOTE}</p>
+              </Row>
+              <Row label="Self-service">
+                <a href="https://staging.channex.io/" target="_blank" rel="noopener noreferrer" className="text-link inline-flex items-center gap-1">
+                  Access staging environment <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Ready to start immediately? Access our staging environment and begin testing your integration today.
+                </p>
+              </Row>
+            </dl>
+          </div>
 
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-primary/10 rounded-lg">
-                  <MessageSquare size={20} className="text-primary" />
-                </div>
-                <div className="space-y-1">
-                  <h4 className="font-semibold text-foreground font-inter">Live Chat</h4>
-                  <p className="text-muted-foreground font-inter">{SUPPORT_HOURS}</p>
-                  <p className="text-sm text-muted-foreground font-inter">{SUPPORT_NOTE}</p>
-                </div>
-              </div>
-
-              
-            </div>
-
-            <div className="bg-gradient-subtle border border-border/50 rounded-lg p-6 space-y-4">
-              <h4 className="font-semibold text-foreground font-inter">
-                Self-Service Integration
-              </h4>
-              <p className="text-sm text-muted-foreground font-inter">
-                Ready to start immediately? Access our staging environment and begin testing your integration today.
-              </p>
-              <Button variant="outline" className="border-primary/20 hover:bg-primary/10 hover:text-primary hover:border-primary/40 font-inter transition-all duration-300" onClick={() => window.open('https://staging.channex.io/', '_blank')}>
-                Access Staging Environment
-              </Button>
-            </div>
+          <div className="lg:col-span-6">
+            <ContactForm result={result} />
           </div>
         </div>
+        {children}
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default Contact;

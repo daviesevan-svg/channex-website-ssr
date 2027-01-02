@@ -1,32 +1,24 @@
-import { SYNC_DESCRIPTION } from "@/data/integration-copy";
+import { useState, type ReactNode } from "react";
+import { Link } from "react-router";
+import { ArrowDown, Check, Minus, Plus, X } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PricingCalculator from "@/components/PricingCalculator";
 import { pageMeta } from "@/lib/seo";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Link } from "react-router";
-import {
-  Check,
-  RefreshCw,
-  ArrowRight,
-  Building2,
-  Home,
-  MessageSquare,
-  Calculator,
-  ChevronDown,
-  ChevronUp,
-  Code2,
-  FlaskConical,
-  Layers,
-  Ruler,
-  X,
-} from "lucide-react";
-import { useState } from "react";
+import { SYNC_DESCRIPTION } from "@/data/integration-copy";
 import {
   faqs,
+  faqGroups,
+  OPEN_CHANNEL_FEE,
+  OPEN_CHANNEL_URL,
   plan,
-  featureRows,
-  channels,
+  includedFeatures,
+  CHANNELS_INCLUDED,
+  CALCULATOR_ID,
+  ADDON_NAME,
+  ADDON_DESCRIPTION,
+  ADDON_HOTEL_RATE,
+  ADDON_VR_RATE,
   PLATFORM_FEE,
   HOTEL_BASE_RATE,
   VR_BASE_RATE,
@@ -37,8 +29,8 @@ import {
   USAGE_FEES,
   goodFit,
   wrongFit,
+  type VolumeTier,
 } from "@/data/pricing";
-import { OTA_CHANNEL_COUNT } from "@/data/counts";
 import type { Route } from "./+types/pricing";
 
 export const meta: Route.MetaFunction = ({ location }) => [
@@ -65,475 +57,269 @@ export const meta: Route.MetaFunction = ({ location }) => [
 const money = (n: number) =>
   "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+const price = (n: number) => (Number.isInteger(n) ? `$${n}` : money(n));
+
+const heading = "text-3xl font-semibold leading-[1.05] tracking-[-0.025em] sm:text-4xl lg:text-5xl";
+
+function Section({ id, title, intro, children }: { id?: string; title: string; intro?: ReactNode; children: ReactNode }) {
+  return (
+    <section id={id} className="container mx-auto scroll-mt-6 px-4 py-12 lg:px-6 lg:py-16">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
+          <h2 className={heading}>{title}</h2>
+          {intro && <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">{intro}</p>}
+        </div>
+        <div className="min-w-0 lg:col-span-8">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+function PriceCell({ title, amount, unit, children }: { title: string; amount: number; unit: string; children: ReactNode }) {
+  return (
+    <div className="border-b border-border py-8 md:border-l md:px-6 md:first:border-l-0 md:first:pl-0 md:last:pr-0 lg:px-10">
+      <h2 className="text-2xl font-semibold">{title}</h2>
+      <p className="mt-4">
+        <span className="block font-display text-6xl font-semibold leading-none tracking-[-0.03em] lg:text-7xl">{price(amount)}</span>
+        <span className="mt-2 block text-muted-foreground">{unit}</span>
+      </p>
+      <div className="mt-6">{children}</div>
+    </div>
+  );
+}
+
+function Tiers({ tiers, units }: { tiers: VolumeTier[]; units: string }) {
+  return (
+    <>
+      <h3 className="font-sans text-sm font-semibold tracking-normal">Volume discounts</h3>
+      <dl className="mt-2 text-sm">
+        {tiers.map((t) => (
+          <div key={t.thresh} className="flex justify-between gap-4 border-t border-border py-2">
+            <dt className="text-muted-foreground">{t.thresh.toLocaleString("en-US")}+ {units}</dt>
+            <dd className="font-semibold tabular-nums">{money(t.rate)}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
+function FeeRow({ label, fee, note }: { label: string; fee: string; note?: string }) {
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 border-b border-border py-4">
+      <dt className="font-medium">{label}</dt>
+      <dd className="whitespace-nowrap font-semibold tabular-nums">{fee}</dd>
+      {note && <dd className="col-span-2 text-sm leading-relaxed text-muted-foreground">{note}</dd>}
+    </div>
+  );
+}
+
 const Pricing = () => {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [openFaq, setOpenFaq] = useState<string | null>(null);
 
   return (
     <div className="min-h-screen bg-background">
       <Header />
 
-      <div className="pt-24 pb-20">
+      <main className="pb-8 pt-28 lg:pt-36">
         <div className="container mx-auto px-4 lg:px-6">
-          {/* Header */}
-          <div className="text-center space-y-6 mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20 font-inter">
-              One plan · no tiers · no sales negotiation
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <div className="lg:col-span-6">
+              <p className="eyebrow mb-5">One plan · no sales negotiation</p>
+              <h1 className="text-6xl font-semibold leading-[0.95] tracking-[-0.03em] sm:text-7xl lg:text-8xl">Pricing</h1>
             </div>
-            <h1 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">Pricing</h1>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto font-inter">
-              A flat monthly platform fee plus a small charge per connected property. We only bill
-              properties with at least one active channel, and the per-property rate falls
-              automatically as your portfolio grows.
+            <p className="text-lg leading-relaxed text-muted-foreground lg:col-span-6">
+              The {plan.name} plan is a flat monthly platform fee plus a charge per connected property.{" "}
+              {plan.description}
             </p>
           </div>
 
-          {/* The plan */}
-          <div className="flex justify-center mb-20">
-            <Card className="relative w-full max-w-2xl border-primary/30 shadow-lg">
-              <CardHeader className="text-center space-y-4">
-                <h2 className="text-2xl font-bold text-foreground font-inter">{plan.name}</h2>
-                <div className="space-y-2">
-                  <div className="text-sm text-muted-foreground font-inter">Platform fee, from</div>
-                  <div className="text-5xl font-bold text-foreground font-inter">{plan.price}</div>
-                  <div className="text-sm text-muted-foreground font-inter">
-                    {plan.period} + per connected property
-                  </div>
+          <div className="mt-10 grid border-t-2 border-foreground md:grid-cols-3 lg:mt-14">
+            <PriceCell title="Platform fee" amount={PLATFORM_FEE} unit="per month">
+              <p className="leading-relaxed text-muted-foreground">
+                Charged per account, even with 0 live properties. No setup fee. Billed monthly, cancel any time
+                with 30 days' notice.
+              </p>
+              <a href={`#${CALCULATOR_ID}`} className="btn-primary mt-6 w-full px-4 sm:w-auto sm:px-6 md:w-full md:px-3">
+                Calculate your cost <ArrowDown size={18} />
+              </a>
+            </PriceCell>
+            <PriceCell title="Hotels" amount={HOTEL_BASE_RATE} unit="per property, per month">
+              <Tiers tiers={HOTEL_TIERS} units="properties" />
+            </PriceCell>
+            <PriceCell title="Vacation rentals" amount={VR_BASE_RATE} unit="per unit, per month">
+              <Tiers tiers={VR_TIERS} units="units" />
+            </PriceCell>
+          </div>
+
+          <p className="mt-5 max-w-4xl text-sm leading-relaxed text-muted-foreground">
+            Only properties with at least one active channel connection are billed. Volume discounts apply
+            automatically, with nothing to negotiate and no minimum commitment. All prices are in USD and exclude VAT.
+          </p>
+        </div>
+
+        <Section title="What's included" intro={SYNC_DESCRIPTION}>
+          <ul className="grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-10">
+            {includedFeatures.map((feature) => (
+              <li key={feature} className="flex items-start gap-3 border-b border-border py-3.5">
+                <Check size={20} className="mt-0.5 flex-none text-primary" aria-hidden="true" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 leading-relaxed text-muted-foreground">
+            {CHANNELS_INCLUDED}{" "}
+            <Link to="/integrations" className="text-link">See all integrations</Link>
+          </p>
+
+          <div className="mt-10 grid gap-6 border border-border bg-card p-5 sm:grid-cols-2 sm:p-6">
+            <div>
+              <p className="text-sm font-semibold text-primary">Optional add-on</p>
+              <h3 className="mt-1 text-2xl font-semibold">{ADDON_NAME}</h3>
+              <p className="mt-2 text-muted-foreground">{ADDON_DESCRIPTION}</p>
+            </div>
+            <dl className="self-center">
+              <div className="flex flex-wrap justify-between gap-x-4 border-b border-border py-2.5">
+                <dt>Hotels</dt>
+                <dd className="font-semibold tabular-nums">{price(ADDON_HOTEL_RATE)} <span className="font-normal text-muted-foreground">/ property / month</span></dd>
+              </div>
+              <div className="flex flex-wrap justify-between gap-x-4 pt-2.5">
+                <dt>Vacation rentals</dt>
+                <dd className="font-semibold tabular-nums">{price(ADDON_VR_RATE)} <span className="font-normal text-muted-foreground">/ unit / month</span></dd>
+              </div>
+            </dl>
+          </div>
+        </Section>
+
+        <section id={CALCULATOR_ID} className="mt-4 border-y border-border bg-secondary/50 py-14 lg:mt-8 lg:py-20">
+          <div className="container mx-auto px-4 lg:px-6">
+            <div className="mb-8 grid gap-4 lg:mb-10 lg:grid-cols-12 lg:items-end lg:gap-10">
+              <h2 className={`${heading} lg:col-span-6`}>Pricing calculator</h2>
+              <p className="text-lg leading-relaxed text-muted-foreground lg:col-span-6">
+                Enter your portfolio size to estimate your monthly cost, including volume discounts.
+              </p>
+            </div>
+            <PricingCalculator />
+          </div>
+        </section>
+
+        {/* Charged on top — the fees that used to live only in the contract */}
+        <div className="pt-4 lg:pt-8">
+          <Section
+            id="other-charges"
+            title="What else can be charged"
+            intro="Most accounts never see these. They are published here so nothing on your invoice arrives unannounced."
+          >
+            <h3 className="border-b-2 border-foreground pb-3 text-2xl font-semibold">Usage fees</h3>
+            <dl>
+              {USAGE_FEES.map((f) => <FeeRow key={f.item} label={f.item} fee={f.fee} note={f.note} />)}
+            </dl>
+
+            <h3 className="mt-12 border-b-2 border-foreground pb-3 text-2xl font-semibold">Property size limits and overage</h3>
+            <p className="py-4 leading-relaxed text-muted-foreground">
+              Overage applies only to the part of a property above these included limits.
+            </p>
+            <dl className="border-t border-border">
+              {INCLUDED_LIMITS.map((l) => (
+                <div key={l.type} className="flex flex-col justify-between gap-1 border-b border-border py-4 sm:flex-row sm:gap-6">
+                  <dt className="font-medium">{l.type}</dt>
+                  <dd className="text-muted-foreground sm:text-right">{l.limits}</dd>
                 </div>
-              </CardHeader>
-
-              <CardContent className="space-y-6">
-                <p className="text-muted-foreground text-center font-inter">{plan.description}</p>
-
-                <ul className="grid sm:grid-cols-2 gap-3">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3">
-                      <Check className="mt-0.5 h-5 w-5 text-primary flex-shrink-0" />
-                      <span className="text-muted-foreground font-inter">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Button asChild className="w-full font-inter" size="lg">
-                  <Link to="/contact">Talk to us about your integration</Link>
-                </Button>
-                <p className="text-center text-xs text-muted-foreground font-inter">
-                  No setup fee. Billed monthly, cancel any time.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Per-property rates */}
-          <div className="mb-20">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold text-foreground font-inter mb-3">
-                What you pay per property
-              </h2>
-              <p className="text-muted-foreground font-inter max-w-2xl mx-auto">
-                On top of the {money(PLATFORM_FEE)} platform fee, billed monthly for properties with
-                at least one active channel connection.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              <Card className="border-primary/30 shadow-md">
-                <CardHeader className="pb-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                      <RefreshCw className="h-5 w-5 text-primary" />
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground font-inter">Channel Manager</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground font-inter">
-                    {SYNC_DESCRIPTION}
-                  </p>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between p-4 bg-muted/40 rounded-lg">
-                    <div className="flex items-center gap-3">
-                      <Building2 className="h-5 w-5 text-primary" />
-                      <span className="font-medium text-foreground font-inter">Hotels</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary font-inter">
-                      ${HOTEL_BASE_RATE}
-                      <span className="text-sm font-normal text-muted-foreground"> / property</span>
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between p-4 bg-muted/40 rounded-lg">
-                    <div className="flex items-center gap-3">
-                      <Home className="h-5 w-5 text-primary" />
-                      <span className="font-medium text-foreground font-inter">Vacation Rentals</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary font-inter">
-                      {money(VR_BASE_RATE)}
-                      <span className="text-sm font-normal text-muted-foreground"> / unit</span>
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-primary/30 shadow-md">
-                <CardHeader className="pb-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                      <MessageSquare className="h-5 w-5 text-primary" />
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground font-inter">Chat &amp; Reviews</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground font-inter">
-                    Optional add-on — guest messaging and review management
-                  </p>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between p-4 bg-muted/40 rounded-lg">
-                    <div className="flex items-center gap-3">
-                      <Building2 className="h-5 w-5 text-primary" />
-                      <span className="font-medium text-foreground font-inter">Hotels</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary font-inter">
-                      ${HOTEL_BASE_RATE}
-                      <span className="text-sm font-normal text-muted-foreground"> / property</span>
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between p-4 bg-muted/40 rounded-lg">
-                    <div className="flex items-center gap-3">
-                      <Home className="h-5 w-5 text-primary" />
-                      <span className="font-medium text-foreground font-inter">Vacation Rentals</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary font-inter">
-                      {money(VR_BASE_RATE)}
-                      <span className="text-sm font-normal text-muted-foreground"> / unit</span>
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            <p className="text-center text-sm text-muted-foreground mt-6 font-inter">
-              All prices exclude VAT. Only properties with at least one active channel connection are
-              billed.
-            </p>
-          </div>
-
-          {/* Volume discounts — previously only visible inside the calculator. */}
-          <div className="mb-20 max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-foreground font-inter mb-3">Volume discounts</h2>
-              <p className="text-muted-foreground font-inter max-w-2xl mx-auto">
-                Applied automatically — there's nothing to negotiate and no minimum commitment to
-                unlock them.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="rounded-xl border border-border bg-card/50 p-6">
-                <h3 className="font-semibold text-foreground font-inter mb-4 flex items-center gap-2">
-                  <Building2 className="h-5 w-5 text-primary" /> Hotels
-                </h3>
-                <ul className="space-y-2 font-inter text-sm">
-                  <li className="flex justify-between py-1.5 border-b border-border/50">
-                    <span className="text-muted-foreground">Standard</span>
-                    <span className="font-semibold text-foreground tabular-nums">
-                      {money(HOTEL_BASE_RATE)}
-                    </span>
-                  </li>
-                  {HOTEL_TIERS.map((t) => (
-                    <li key={t.thresh} className="flex justify-between py-1.5 border-b border-border/50 last:border-0">
-                      <span className="text-muted-foreground">
-                        {t.thresh.toLocaleString("en-US")}+ properties
-                      </span>
-                      <span className="font-semibold text-foreground tabular-nums">{money(t.rate)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="rounded-xl border border-border bg-card/50 p-6">
-                <h3 className="font-semibold text-foreground font-inter mb-4 flex items-center gap-2">
-                  <Home className="h-5 w-5 text-primary" /> Vacation rentals
-                </h3>
-                <ul className="space-y-2 font-inter text-sm">
-                  <li className="flex justify-between py-1.5 border-b border-border/50">
-                    <span className="text-muted-foreground">Standard</span>
-                    <span className="font-semibold text-foreground tabular-nums">
-                      {money(VR_BASE_RATE)}
-                    </span>
-                  </li>
-                  {VR_TIERS.map((t) => (
-                    <li key={t.thresh} className="flex justify-between py-1.5 border-b border-border/50 last:border-0">
-                      <span className="text-muted-foreground">
-                        {t.thresh.toLocaleString("en-US")}+ units
-                      </span>
-                      <span className="font-semibold text-foreground tabular-nums">{money(t.rate)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="mt-8 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 to-primary/10 p-8 text-center">
-              <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5">
-                <Calculator className="h-7 w-7 text-primary" />
-              </div>
-              <h3 className="text-2xl font-bold text-foreground font-inter mb-3">
-                Work out your monthly cost
-              </h3>
-              <p className="text-muted-foreground font-inter mb-6 max-w-xl mx-auto">
-                Enter your portfolio size for an exact figure, including the discounts above.
-              </p>
-              <Button asChild size="lg" className="font-inter">
-                <Link to="/pricing-calculator">
-                  Open pricing calculator
-                  <ArrowRight size={16} className="ml-2" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-
-          {/* Charged on top — the fees that used to live only in the contract */}
-          <div className="mb-20 max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-foreground font-inter mb-3">
-                What else can be charged
-              </h2>
-              <p className="text-muted-foreground font-inter max-w-2xl mx-auto">
-                Most accounts never see these. They are published here so nothing on your invoice
-                arrives unannounced — every charge we can raise is on this page.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-border bg-card/50 p-6 mb-6">
-              <h3 className="font-semibold text-foreground font-inter mb-4 flex items-center gap-2">
-                <Layers className="h-5 w-5 text-primary" /> Usage fees
-              </h3>
-              <ul className="space-y-4 font-inter text-sm">
-                {USAGE_FEES.map((f) => (
-                  <li key={f.item} className="border-b border-border/50 pb-4 last:border-0 last:pb-0">
-                    <div className="flex justify-between gap-4">
-                      <span className="font-medium text-foreground">{f.item}</span>
-                      <span className="font-semibold text-foreground tabular-nums whitespace-nowrap">
-                        {f.fee}
-                      </span>
-                    </div>
-                    <p className="text-muted-foreground mt-1 leading-relaxed">{f.note}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-xl border border-border bg-card/50 p-6">
-              <h3 className="font-semibold text-foreground font-inter mb-2 flex items-center gap-2">
-                <Ruler className="h-5 w-5 text-primary" /> Property size limits and overage
-              </h3>
-              <p className="text-sm text-muted-foreground font-inter mb-4 leading-relaxed">
-                Every property includes generous limits. Overage applies only to the part above
-                them, not to the whole property.
-              </p>
-
-              <ul className="space-y-2 font-inter text-sm mb-5">
-                {INCLUDED_LIMITS.map((l) => (
-                  <li key={l.type} className="flex justify-between gap-4 py-1.5 border-b border-border/50 last:border-0">
-                    <span className="text-muted-foreground">{l.type}</span>
-                    <span className="text-foreground text-right">{l.limits}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <ul className="space-y-2 font-inter text-sm">
-                {OVERAGE_FEES.map((o) => (
-                  <li key={o.item} className="flex justify-between gap-4 py-1.5 border-b border-border/50 last:border-0">
-                    <span className="text-muted-foreground">
-                      {o.item}
-                      {o.note ? <span className="text-muted-foreground/70"> — {o.note}</span> : null}
-                    </span>
-                    <span className="font-semibold text-foreground tabular-nums whitespace-nowrap">
-                      {o.fee}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Fit — the qualifier */}
-          <div className="mb-20 max-w-5xl mx-auto">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold text-foreground font-inter mb-3">
-                Is this the right product for you?
-              </h2>
-              <p className="text-muted-foreground font-inter max-w-2xl mx-auto">
-                Channex is wholesale infrastructure sold to the people who build hotel software. That
-                makes it a great fit for some teams and the wrong tool for others — worth knowing
-                before you get in touch.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="rounded-xl border border-primary/30 bg-primary/5 p-6">
-                <h3 className="font-semibold text-foreground font-inter mb-4 flex items-center gap-2">
-                  <Check className="h-5 w-5 text-primary" /> A good fit if
-                </h3>
-                <ul className="space-y-3">
-                  {goodFit.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <Check className="mt-0.5 h-4 w-4 text-primary flex-shrink-0" />
-                      <span className="text-sm text-muted-foreground font-inter leading-relaxed">
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="rounded-xl border border-border bg-muted/30 p-6">
-                <h3 className="font-semibold text-foreground font-inter mb-4 flex items-center gap-2">
-                  <X className="h-5 w-5 text-muted-foreground" /> Probably not, if
-                </h3>
-                <ul className="space-y-3">
-                  {wrongFit.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <X className="mt-0.5 h-4 w-4 text-muted-foreground flex-shrink-0" />
-                      <span className="text-sm text-muted-foreground font-inter leading-relaxed">
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* What's included — a list, not a one-column comparison table */}
-          <div className="mb-20 max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center text-foreground mb-10 font-inter">
-              What's included
-            </h2>
-            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-1">
-              {featureRows.map((row) => (
-                <li
-                  key={row.feature}
-                  className="flex items-center justify-between gap-4 border-b border-border/50 py-3"
-                >
-                  <span className="text-foreground font-inter text-sm">{row.feature}</span>
-                  {row.whitelabel === "✓" ? (
-                    <Check className="h-5 w-5 text-primary flex-shrink-0" />
-                  ) : (
-                    <span className="font-semibold text-foreground font-inter text-sm whitespace-nowrap">
-                      {row.whitelabel}
-                    </span>
-                  )}
-                </li>
               ))}
-            </ul>
+              {OVERAGE_FEES.map((o) => (
+                <FeeRow key={o.item} label={o.item} fee={o.fee} note={o.note ? o.note[0].toUpperCase() + o.note.slice(1) : undefined} />
+              ))}
+            </dl>
+          </Section>
+        </div>
 
-            <div className="mt-12">
-              <h3 className="text-xl font-bold text-foreground mb-2 font-inter">Channels included</h3>
-              <p className="text-sm text-muted-foreground font-inter mb-5">
-                Every channel is available on the plan — there's no tier that unlocks more of them.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {channels
-                  .filter((c) => !c.startsWith("Other Channels"))
-                  .map((channel) => (
-                    <span
-                      key={channel}
-                      className="inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-3 py-1.5 text-sm text-foreground font-inter"
-                    >
-                      <Check className="h-3.5 w-3.5 text-primary" />
-                      {channel}
-                    </span>
-                  ))}
-                <Link
-                  to="/integrations"
-                  className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/5 px-3 py-1.5 text-sm text-primary font-inter hover:bg-primary/10"
-                >
-                  + all {OTA_CHANNEL_COUNT} channels
-                  <ArrowRight size={14} />
-                </Link>
-              </div>
+        <Section
+          title="Is this right for you?"
+          intro="Channex is wholesale infrastructure sold to the people who build hotel software."
+        >
+          <div className="grid gap-10 md:grid-cols-2">
+            <div>
+              <h3 className="border-b-2 border-foreground pb-3 text-2xl font-semibold">A good fit if</h3>
+              <ul>
+                {goodFit.map((item) => (
+                  <li key={item} className="flex items-start gap-3 border-b border-border py-4 leading-relaxed text-muted-foreground">
+                    <Check size={20} className="mt-0.5 flex-none text-primary" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="border-b-2 border-foreground pb-3 text-2xl font-semibold">Probably not, if</h3>
+              <ul>
+                {wrongFit.map((item) => (
+                  <li key={item} className="flex items-start gap-3 border-b border-border py-4 leading-relaxed text-muted-foreground">
+                    <X size={20} className="mt-0.5 flex-none" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
+        </Section>
 
-          {/* FAQ */}
-          <div className="mb-20 max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold text-center text-foreground mb-12 font-inter">
-              Frequently Asked Questions
-            </h2>
-            <div className="space-y-3">
-              {faqs.map((faq, index) => {
-                const isOpen = openFaq === index;
-                return (
-                  <div key={faq.question} className="border border-border rounded-xl overflow-hidden">
-                    <button
-                      className="w-full flex items-center justify-between p-6 text-left bg-background hover:bg-muted/30 transition-colors"
-                      onClick={() => setOpenFaq(isOpen ? null : index)}
-                      aria-expanded={isOpen}
-                    >
-                      <span className="font-semibold text-foreground font-inter pr-4">
+        <Section id="faq" title="Frequently asked questions">
+          <div className="space-y-12">
+            {faqGroups.map((group) => (
+              <div key={group.title}>
+                <h3 className="border-b-2 border-foreground pb-3 text-2xl font-semibold">{group.title}</h3>
+                {group.items.map((faq) => {
+                  const isOpen = openFaq === faq.question;
+                  const Icon = isOpen ? Minus : Plus;
+                  return (
+                    <div key={faq.question} className="border-b border-border">
+                      <button
+                        type="button"
+                        className="flex w-full items-center justify-between gap-4 py-5 text-left text-lg font-medium leading-snug hover:text-primary"
+                        onClick={() => setOpenFaq(isOpen ? null : faq.question)}
+                        aria-expanded={isOpen}
+                      >
                         {faq.question}
-                      </span>
-                      {isOpen ? (
-                        <ChevronUp className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-                      ) : (
-                        <ChevronDown className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-                      )}
-                    </button>
-                    {/* Always in the DOM (hidden when collapsed) so crawlers
-                        and LLMs see the answers in the SSR HTML. */}
-                    <div className={isOpen ? "px-6 pb-6 bg-muted/20" : "hidden"}>
-                      <p className="text-muted-foreground font-inter leading-relaxed">{faq.answer}</p>
+                        <Icon size={20} className="flex-none text-primary" aria-hidden="true" />
+                      </button>
+                      {/* Always in the DOM (hidden when collapsed) so crawlers
+                          and LLMs see the answers in the SSR HTML. */}
+                      <div className={isOpen ? "pb-6 pr-9" : "hidden"}>
+                        <p className="leading-relaxed text-muted-foreground">{faq.answer}</p>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+            ))}
           </div>
 
-          {/* OTAs */}
-          <div className="text-center mb-16 p-8 bg-muted/50 rounded-lg max-w-3xl mx-auto">
-            <h2 className="text-2xl font-bold text-foreground mb-4 font-inter">Are you an OTA?</h2>
-            <p className="text-muted-foreground font-inter">
-              Get in touch if you'd like to connect Channex as a channel — that's a different
-              conversation.
+          <div className="mt-14 border border-border bg-card p-5 sm:p-8">
+            <h2 className="text-2xl font-semibold">Are you an OTA?</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              OTAs connect through{" "}
+              <a href={OPEN_CHANNEL_URL} className="text-link">Open Channel</a>{" "}
+              for ${OPEN_CHANNEL_FEE} a year, with no property fees.
             </p>
           </div>
+        </Section>
+      </main>
 
-          {/* Reassurance a technical partner actually cares about. */}
-          <div className="grid md:grid-cols-3 gap-8 text-center max-w-5xl mx-auto">
-            <div className="space-y-4">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                <FlaskConical className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground font-inter">Test before you pay</h3>
-              <p className="text-muted-foreground font-inter">
-                A full sandbox to build and certify your integration against.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                <RefreshCw className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground font-inter">No lock-in</h3>
-              <p className="text-muted-foreground font-inter">
-                Billed monthly, no long-term contract, no setup fee. Scale up or down as you go.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                <Code2 className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground font-inter">
-                One API, every channel
-              </h3>
-              <p className="text-muted-foreground font-inter">
-                No per-channel fees and no tier that withholds connections.
-              </p>
-            </div>
+      <section className="mt-8 bg-primary py-16 text-white lg:py-20">
+        <div className="container mx-auto grid gap-8 px-4 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-6">
+          <div className="lg:col-span-6">
+            <h2 className={heading}>Test before you pay</h2>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-white">
+              Build and certify your integration in the free sandbox. You start paying when you subscribe after
+              certification.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-6 lg:justify-end">
+            <a href="https://staging.channex.io/" className="btn-signal px-4 sm:px-6">Create a free staging account</a>
+            <Link to="/contact" className="btn-ghost-light">Talk to us</Link>
           </div>
         </div>
-      </div>
+      </section>
 
       <Footer />
     </div>
