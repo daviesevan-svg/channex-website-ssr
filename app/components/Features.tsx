@@ -17,8 +17,9 @@ const details = [
     link: { href: "/policy#security", label: "Read the security policy" },
   },
   {
-    title: "Real-time analytics",
-    description: "Monitor channel errors, booking performance, and system health with detailed dashboards and alerts.",
+    title: "Logs for troubleshooting",
+    description: "See which update changed a price or availability, and what each channel sent back. Logs are kept for 3 months, and webhooks tell your PMS about sync errors.",
+    link: { href: "/features#logs", label: "See what the logs cover" },
   },
 ];
 
