@@ -136,36 +136,114 @@ export const wrongFit = [
   "You want us to manage your listings for you — we're wholesale infrastructure, not a managed service",
 ];
 
-export const faqs = [
+/** OTAs and other channels connect on separate terms from the WhiteLabel plan. */
+export const OPEN_CHANNEL_FEE = 300;
+export const OPEN_CHANNEL_URL = "https://docs.channex.io/for-ota/open-channel-api";
+
+/** Terms from the Customer Agreement (sections 10.2, 11 and 13). */
+export const CONTRACT_TERMS =
+  "The contract runs for 1 year and renews automatically each year. You can cancel any time with 30 days' written notice.";
+
+export interface Faq {
+  /** Heading this entry is listed under. Entries without one go in the last group. */
+  group?: string;
+  question: string;
+  answer: string;
+}
+
+const WHEN = "When charges start";
+const WHAT = "What gets billed";
+const PAYING = "Paying and cancelling";
+const GENERAL = "General";
+
+export const faqs: Faq[] = [
   {
-    question: "Is there a free trial or sandbox environment?",
-    answer: "Yes. The staging server is free — sign up at staging.channex.io and start building straight away, no sales call and no card required. You get the full API to test against, map channels, and validate your integration before anything goes live or is billed."
+    group: WHEN,
+    question: "When do I start paying?",
+    answer: "When you subscribe after passing certification. Staging and certification are free: sign up at staging.channex.io with no sales call and no card, and test your integration against the full API. After certification, there's no deadline to subscribe."
   },
   {
+    group: WHEN,
+    question: "Can I subscribe before I'm certified, or run a paid pilot?",
+    answer: "No. Certify first, then subscribe. After that, a small pilot with a few users is fine, at standard prices."
+  },
+  {
+    group: WHEN,
+    question: `What does the $${PLATFORM_FEE}/month platform fee cover, and do I pay it with no live properties?`,
+    answer: "It covers API access, the Channex dashboard, the Mapping API, unlimited users, standard tech support and onboarding assistance. You pay it even with 0 live properties: the fee is per account and we don't waive it. Per-property charges are billed on top."
+  },
+  {
+    group: WHEN,
+    question: "Is there a startup discount, a free period or a volume discount?",
+    answer: "There's no startup discount or free period. The volume tiers are the only reductions: hotel rates drop from $7.00 to as low as $4.00 per property, and vacation rental rates from $0.50 to as low as $0.30 per unit. The pricing calculator shows the rate for your portfolio."
+  },
+  {
+    group: WHAT,
+    question: "What counts as an \"active\" property?",
+    answer: "A property counts as live once it has at least one active channel connection. Properties with no active connection aren't billed. Adding or removing a property mid-month doesn't change that month's invoice. There's no pro rata charge or credit, and the change shows on the next invoice."
+  },
+  {
+    group: WHAT,
+    question: "Am I charged the hotel rate or the vacation rental rate?",
+    answer: "Only the property type you set in Channex decides it. How the OTA lists the property makes no difference. If you don't set a type, the property is billed as a hotel. You can change the type later, and the change applies from the next invoice."
+  },
+  {
+    group: WHAT,
+    question: "What is a \"unit\"?",
+    answer: `For vacation rentals, units are the total of count_of_rooms across all of a property's room types. For example, two room types with count_of_rooms of 2 and 3 make 5 units, or $${(5 * VR_BASE_RATE).toFixed(2)} a month at the standard rate. Hotels are charged per property.`
+  },
+  {
+    group: WHAT,
+    question: "How do I set up an aparthotel or apartment building?",
+    answer: "Create one property in Channex for each Booking.com property, with one room type per apartment. Map your Airbnb listings to those room types. The property type you set decides how it's billed. A vacation rental property is limited to 50 room types, and a hotel property includes 20 before overage applies."
+  },
+  {
+    group: WHAT,
+    question: "Which properties are charged for Messages & Reviews?",
+    answer: "Only properties that have the app installed and at least one active channel. It's the add-on listed as Chat & Reviews on this page. If you install it mid-month, it's billed from the next invoice."
+  },
+  {
+    group: WHAT,
+    question: "Can I pause billing for a property, for example during a seasonal closure?",
+    answer: "Yes. Deactivate all its channels before the month-end count. You don't need to delete it. For longer closures, keep in mind that a channel is removed after 1 month disabled, and a property with no active channel is permanently deleted after 90 days."
+  },
+  {
+    group: WHAT,
     question: "Are there minimums, commissions or hidden fees?",
     answer: `No minimums and no commission — there's no minimum number of properties, no certification fee, no commission on bookings and no setup cost. Nor is anything hidden: every charge we can raise is published on this page. Most accounts pay the platform fee plus the per-property fee and nothing else, but three usage-based charges can be added on top: $${DUPLICATE_CHANNEL_FEE} a month for each duplicate connection where one property connects to the same OTA twice or more, $${STRIPE_TOKENISATION_FEE.toFixed(2)} per transaction if you use Stripe tokenisation, and overage on properties larger than the included limits of 20 room types and 200 rate plans per hotel.`
   },
   {
+    group: PAYING,
     question: "How and when am I billed?",
-    answer: "Your first month is pro-rated from your start date. After that, on the 1st of each month we automatically charge the platform fee plus the per-property fees for that month in advance, and email you the invoice."
+    answer: "In your first month, only the platform fee is pro-rated from your start date. Properties that go live mid-month are billed from the next 1st. On the 1st of each month we charge your card automatically for the platform fee and per-property fees for that month in advance, and email you the invoice. Invoices are due within 14 days of the invoice date."
   },
   {
-    question: "What counts as an \"active\" property?",
-    answer: "A property counts as live once it has at least one active channel connection. Properties that are set up but have no active connection are not billed. Because each month is charged in advance on the 1st, adding or removing a property mid-cycle doesn't change that month's invoice — there's no pro rata or credit either way, and the change is reflected on the next one."
+    group: PAYING,
+    question: "How can I pay, and in which currency?",
+    answer: "By card only, in USD only. We don't accept bank transfers."
   },
   {
-    question: "What does the $130/month platform fee cover?",
-    answer: "The platform fee covers your API access, the Channex dashboard, the Mapping API, unlimited user seats, standard tech support, and onboarding assistance. Per-property charges are billed on top of this fee based on the number of active connected properties."
+    group: PAYING,
+    question: "Do you charge VAT?",
+    answer: "We charge UK VAT only to UK companies. EU customers need to provide a VAT ID when they subscribe, and their invoices can show reverse charge."
   },
   {
-    question: "Are there volume discounts for large deployments?",
-    answer: "Yes. Hotel rates reduce from $7.00 to as low as $4.00 per property at scale, and vacation rental unit rates reduce from $0.50 to as low as $0.30 per unit. Use the pricing calculator to see the exact rate that applies to your portfolio size."
+    group: PAYING,
+    question: "How do I change my billing details or card?",
+    answer: "In Channex, go to Organization → Billing → Manage subscription."
   },
   {
-    question: "What contract length is required?",
-    answer: "There's no fixed term or minimum contract — Channex is billed monthly and you can cancel any time, with 30 days' notice. Scaling the number of connected properties up or down needs no notice at all."
+    group: PAYING,
+    question: "What contract length is required, and how do I cancel?",
+    answer: `${CONTRACT_TERMS} Send notice to support@channex.io. Billing stops at the end of the paid month in which your notice period ends. If a new month starts during those 30 days, that month is still billed. Adding or removing properties needs no notice.`
   },
   {
+    group: PAYING,
+    question: "Do I get a refund if I cancel?",
+    answer: "Generally no. Amounts already billed aren't refunded. The main exception is for new customers: if you cancel within 30 days of your first payment by emailing support@channex.io, we refund your first monthly invoice in full. The other exceptions are listed in section 10.5 of the Customer Agreement."
+  },
+  {
+    group: PAYING,
     question: "What agreement do we sign?",
     answer: "You sign up on our standard Customer Agreement, published in full on our Terms & Policies page at channex.io/policy. Read it before you sign up: it covers fees and billing, notice and termination, data protection and support."
   },
@@ -182,3 +260,15 @@ export const faqs = [
     answer: `Channex connects to ${OTA_CHANNEL_COUNT} booking channels including Booking.com, Expedia, Airbnb, Google Hotel Search, Agoda, Hotelbeds, Hostelworld, and Trip.com, plus ${PARTNER_COUNT} PMS and technology partners. See the full list on the integrations page.`
   }
 ];
+
+export const faqGroups: { title: string; items: Faq[] }[] = [WHEN, WHAT, PAYING, GENERAL].map((title) => ({
+  title,
+  items: faqs.filter((faq) => (faq.group ?? GENERAL) === title),
+}));
+
+/** The group heading to show above the entry at `index`, if it starts a group. */
+export function faqHeading(index: number): string | undefined {
+  const title = faqs[index].group ?? GENERAL;
+  const previous = index > 0 ? faqs[index - 1].group ?? GENERAL : undefined;
+  return title === previous ? undefined : title;
+}

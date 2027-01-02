@@ -9,7 +9,10 @@ import {
   plan,
   featureRows,
   channels,
-  faqs,
+  faqGroups,
+  CONTRACT_TERMS,
+  OPEN_CHANNEL_FEE,
+  OPEN_CHANNEL_URL,
   DUPLICATE_CHANNEL_FEE,
   STRIPE_TOKENISATION_FEE,
   INCLUDED_LIMITS,
@@ -108,9 +111,9 @@ ${OVERAGE_FEES.map((o) => `  - ${o.item}: ${o.fee}${o.note ? ` (${o.note})` : ""
 
 ### Billing Notes
 - Only properties with at least one active channel connection are billed.
-- The $${PLATFORM_FEE}/month platform fee applies in addition to per-property charges.
-- All prices are excluding VAT.
-- Billed monthly, no fixed term or minimum contract. Cancel any time with 30 days' notice. No setup fees.
+- The $${PLATFORM_FEE}/month platform fee is charged per account on top of per-property charges, even with 0 live properties.
+- All prices are in USD, excluding VAT. Payment is by card only.
+- Billed monthly. ${CONTRACT_TERMS} No setup fees.
 - Channex contracts on its standard Customer Agreement, published in full at https://channex.io/policy.
 
 ## Example Monthly Cost
@@ -140,7 +143,11 @@ ${wrongFit.map((f) => `- ${f}`).join("\n")}
 
 ## Frequently Asked Questions
 
-${faqs.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n")}
+${faqGroups.map((g) => `### ${g.title}\n\n${g.items.map((f) => `#### ${f.question}\n\n${f.answer}`).join("\n\n")}`).join("\n\n")}
+
+## For OTAs
+
+OTAs connect through [Open Channel](${OPEN_CHANNEL_URL}) for $${OPEN_CHANNEL_FEE} a year, with no property fees.
 `;
 }
 
