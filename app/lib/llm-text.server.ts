@@ -7,9 +7,17 @@ import {
   HOTEL_TIERS,
   VR_TIERS,
   plan,
-  featureRows,
-  channels,
-  faqs,
+  includedFeatures,
+  CHANNELS_INCLUDED,
+  CALCULATOR_PATH,
+  ADDON_NAME,
+  ADDON_DESCRIPTION,
+  ADDON_HOTEL_RATE,
+  ADDON_VR_RATE,
+  faqGroups,
+  CONTRACT_TERMS,
+  OPEN_CHANNEL_FEE,
+  OPEN_CHANNEL_URL,
   DUPLICATE_CHANNEL_FEE,
   STRIPE_TOKENISATION_FEE,
   INCLUDED_LIMITS,
@@ -77,14 +85,13 @@ export function buildPricingMarkdown(): string {
   return `# Channex Pricing
 
 > White-label channel manager API pricing for PMS providers and tech partners.
-> Human version: ${SITE_URL}/pricing — interactive estimator: ${SITE_URL}/pricing-calculator
+> Human version: ${SITE_URL}/pricing
 
 ## Plan: ${plan.name}
 
 ${plan.description}
 
 - Platform fee: $${PLATFORM_FEE} per month (flat)
-- Includes: ${plan.features.join(", ")}
 
 ## Per-Property Charges (billed monthly, on top of the platform fee)
 
@@ -94,9 +101,10 @@ ${tierLines(HOTEL_TIERS, "hotels")}
 - Vacation Rentals: ${money(VR_BASE_RATE)} per unit. Volume discounts:
 ${tierLines(VR_TIERS, "units")}
 
-### Chat & Reviews (optional add-on)
-- Hotels: ${money(HOTEL_BASE_RATE)} per property per month
-- Vacation Rentals: ${money(VR_BASE_RATE)} per unit per month
+### ${ADDON_NAME} (optional add-on)
+${ADDON_DESCRIPTION}
+- Hotels: ${money(ADDON_HOTEL_RATE)} per property per month
+- Vacation Rentals: ${money(ADDON_VR_RATE)} per unit per month
 
 ### Charged on top (usage and overage)
 - Duplicate channel connection: $${DUPLICATE_CHANNEL_FEE} per month, where one property connects to the same OTA more than once. The first connection to each channel is included.
@@ -108,9 +116,9 @@ ${OVERAGE_FEES.map((o) => `  - ${o.item}: ${o.fee}${o.note ? ` (${o.note})` : ""
 
 ### Billing Notes
 - Only properties with at least one active channel connection are billed.
-- The $${PLATFORM_FEE}/month platform fee applies in addition to per-property charges.
-- All prices are excluding VAT.
-- Billed monthly, no fixed term or minimum contract. Cancel any time with 30 days' notice. No setup fees.
+- The $${PLATFORM_FEE}/month platform fee is charged per account on top of per-property charges, even with 0 live properties.
+- All prices are in USD, excluding VAT. Payment is by card only.
+- Billed monthly. ${CONTRACT_TERMS} No setup fees.
 - Channex contracts on its standard Customer Agreement, published in full at https://channex.io/policy.
 
 ## Example Monthly Cost
@@ -118,15 +126,13 @@ ${OVERAGE_FEES.map((o) => `  - ${o.item}: ${o.fee}${o.note ? ` (${o.note})` : ""
 total = $${PLATFORM_FEE} + (hotels × hotel_rate) + (vr_units × vr_rate), where the rates
 step down at the volume thresholds above. Example: 100 hotels = $${PLATFORM_FEE} + 100 × ${money(HOTEL_BASE_RATE)} = ${money(PLATFORM_FEE + 100 * HOTEL_BASE_RATE)}/month.
 
-## Features Included (${plan.name})
+Interactive calculator: ${SITE_URL}${CALCULATOR_PATH}
 
-${featureRows.map((r) => `- ${r.feature}: ${r.whitelabel === "✓" ? "Included" : r.whitelabel}`).join("\n")}
+## What's Included
 
-## Supported Channels
+${includedFeatures.map((f) => `- ${f}`).join("\n")}
 
-${channels.map((c) => `- ${c}`).join("\n")}
-
-Full directory: ${SITE_URL}/integrations.md
+${CHANNELS_INCLUDED} Full directory: ${SITE_URL}/integrations.md
 
 ## Is this the right product for you?
 
@@ -140,7 +146,11 @@ ${wrongFit.map((f) => `- ${f}`).join("\n")}
 
 ## Frequently Asked Questions
 
-${faqs.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n")}
+${faqGroups.map((g) => `### ${g.title}\n\n${g.items.map((f) => `#### ${f.question}\n\n${f.answer}`).join("\n\n")}`).join("\n\n")}
+
+## For OTAs
+
+OTAs connect through [Open Channel](${OPEN_CHANNEL_URL}) for $${OPEN_CHANNEL_FEE} a year, with no property fees.
 `;
 }
 

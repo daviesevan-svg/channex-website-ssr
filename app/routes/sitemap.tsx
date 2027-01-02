@@ -17,7 +17,6 @@ const STATIC_PAGES: Array<{ path: string; priority: string; changefreq: string }
   { path: "/integration-guide", priority: "0.8", changefreq: "monthly" },
   { path: "/connect-first-property", priority: "0.8", changefreq: "monthly" },
   { path: "/contact", priority: "0.7", changefreq: "monthly" },
-  { path: "/pricing-calculator", priority: "0.6", changefreq: "monthly" },
   { path: "/policy", priority: "0.3", changefreq: "yearly" },
   { path: "/privacy", priority: "0.3", changefreq: "yearly" },
 ];
