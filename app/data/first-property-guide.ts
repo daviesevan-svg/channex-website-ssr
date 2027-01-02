@@ -11,7 +11,7 @@ export const guideSections = [
     id: "fit", title: "1. Check the fit", owner: "You and your developer",
     paragraphs: [
       "Channex supports commercial PMS products and in-house property software. If you are building with an AI coding agent, use this guide to scope the integration and the technical documentation to implement it. Generated code still needs testing, maintenance and certification before production.",
-      `There is no minimum property count. The monthly platform fee is $${PLATFORM_FEE}, plus $${HOTEL_BASE_RATE} per connected hotel or $${VR_BASE_RATE.toFixed(2)} per vacation rental unit before volume discounts and extras, excluding VAT. A single-property integration still carries the platform fee.`,
+      `There is no minimum property count. The monthly platform fee is $${PLATFORM_FEE}, plus $${HOTEL_BASE_RATE} per connected hotel or $${VR_BASE_RATE.toFixed(2)} per vacation rental unit before volume discounts and extras, excluding VAT. The platform fee applies to every subscribed account, including one with a single property or no live properties.`,
       "Your PMS needs to maintain availability, prices and reservations, keep API credentials on the server, and handle booking changes and cancellations reliably. If you are unsure whether your system is ready, send the team your property type, channels and supported workflows.",
     ],
     links: [{ label: "Pricing and extras", href: "/pricing" }, { label: "Discuss your integration", href: "/contact" }],

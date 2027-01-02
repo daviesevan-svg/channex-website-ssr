@@ -21,9 +21,12 @@ import {
   Ruler,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import {
   faqs,
+  faqHeading,
+  OPEN_CHANNEL_FEE,
+  OPEN_CHANNEL_URL,
   plan,
   featureRows,
   channels,
@@ -117,7 +120,7 @@ const Pricing = () => {
                   <Link to="/contact">Talk to us about your integration</Link>
                 </Button>
                 <p className="text-center text-xs text-muted-foreground">
-                  No setup fee. Billed monthly, cancel any time.
+                  No setup fee. Billed monthly, cancel any time with 30 days' notice.
                 </p>
               </CardContent>
             </Card>
@@ -211,7 +214,7 @@ const Pricing = () => {
 
             <p className="text-center text-sm text-muted-foreground mt-6">
               All prices exclude VAT. Only properties with at least one active channel connection are
-              billed.
+              billed. The platform fee applies even with 0 live properties.
             </p>
           </div>
 
@@ -462,7 +465,14 @@ const Pricing = () => {
             <div className="space-y-3">
               {faqs.map((faq, index) => {
                 const isOpen = openFaq === index;
+                const heading = faqHeading(index);
                 return (
+                  <Fragment key={faq.question}>
+                  {heading && (
+                    <h3 className={`text-xl font-semibold text-foreground ${index > 0 ? "pt-8" : ""}`}>
+                      {heading}
+                    </h3>
+                  )}
                   <div key={faq.question} className="border border-border rounded-xl overflow-hidden">
                     <button
                       className="w-full flex items-center justify-between p-6 text-left bg-background hover:bg-muted/30 transition-colors"
@@ -484,6 +494,7 @@ const Pricing = () => {
                       <p className="text-muted-foreground leading-relaxed">{faq.answer}</p>
                     </div>
                   </div>
+                  </Fragment>
                 );
               })}
             </div>
@@ -493,8 +504,9 @@ const Pricing = () => {
           <div className="text-center mb-16 p-8 bg-muted/50 rounded-lg max-w-3xl mx-auto">
             <h2 className="text-2xl font-semibold text-foreground mb-4">Are you an OTA?</h2>
             <p className="text-muted-foreground">
-              Get in touch if you'd like to connect Channex as a channel — that's a different
-              conversation.
+              OTAs connect through{" "}
+              <a href={OPEN_CHANNEL_URL} className="text-primary underline underline-offset-4">Open Channel</a>{" "}
+              for ${OPEN_CHANNEL_FEE} a year, with no property fees.
             </p>
           </div>
 
@@ -516,7 +528,7 @@ const Pricing = () => {
               </div>
               <h3 className="text-lg font-semibold text-foreground">No lock-in</h3>
               <p className="text-muted-foreground">
-                Billed monthly, no long-term contract, no setup fee. Scale up or down as you go.
+                Billed monthly, cancel any time with 30 days' notice. Scale up or down as you go.
               </p>
             </div>
 
