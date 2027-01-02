@@ -5830,6 +5830,17 @@ export const integrations: Integration[] = [
     ]
   },
   {
+    "id": "rezerva-tatrabyte",
+    "name": "Rezerva by TatraByte",
+    "aliases": ["Rezerva", "TatraByte", "Tatra Byte"],
+    "icon": "/images/integrations/pms-catalog-rezerva-tatrabyte.webp",
+    "categories": [
+      "PMS",
+      "Vacation Rentals",
+      "Europe"
+    ]
+  },
+  {
     "id": "keyhotel",
     "name": "KeyHotel PMS",
     "aliases": ["KeyHotel", "Query Soft", "QuerySoft"],
