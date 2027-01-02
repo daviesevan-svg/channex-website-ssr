@@ -1,183 +1,241 @@
-import { AI_BUILD_TITLE, AI_SKILL_URL } from "@/data/integration-copy";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { OTA_CHANNEL_COUNT } from "@/data/counts";
-import { 
-  Code2, 
-  Zap, 
-  Shield, 
-  Globe, 
-  BarChart3, 
-  Palette,
-  ArrowRight,
-  DollarSign,
-  Users
-} from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, ArrowRight, Check, Copy } from "lucide-react";
+import { Link } from "react-router";
+import { AI_BUILD_TITLE, AI_BUILD_DESCRIPTION, AI_SKILL_URL, SYNC_DESCRIPTION } from "@/data/integration-copy";
 
-const Features = () => {
-  const features = [
-    {
-      icon: Code2,
-      title: "Modern REST API",
-      description: "Send availability, rates and restrictions; receive reservations, modifications and cancellations. REST API, webhooks and a test sandbox included.",
-      highlight: "REST + Webhooks",
-      gradient: "from-blue-500 to-cyan-500"
-    },
-    {
-      icon: Zap,
-      title: AI_BUILD_TITLE,
-      description: "Build with the Channex integration skill for Claude Code, our API docs and the staging sandbox. Going live still needs testing, Channex certification and OTA account authorization.",
-      highlight: "AI-assisted",
-      gradient: "from-purple-500 to-pink-500"
-    },
-    {
-      icon: DollarSign,
-      title: "Transparent Pricing",
-      description: "WhiteLabel plan from $130/month plus $7 per hotel or $0.50 per vacation rental unit. No commission, no setup costs, and every chargeable extra published on the pricing page.",
-      highlight: "From $130/mo",
-      gradient: "from-green-500 to-emerald-500"
-    },
-    {
-      icon: Palette,
-      title: "Full White-Label",
-      description: "Your brand everywhere. No 'Powered by' badges. Custom domains supported. You own the relationship.",
-      highlight: "Your brand",
-      gradient: "from-orange-500 to-red-500"
-    },
-    {
-      icon: Globe,
-      title: `${OTA_CHANNEL_COUNT}+ OTA Connections`,
-      description: `Connect to Booking.com, Airbnb, Expedia, Agoda, Trip.com and dozens more — ${OTA_CHANNEL_COUNT} booking channels in total.`,
-      highlight: `${OTA_CHANNEL_COUNT}+ OTAs`,
-      gradient: "from-indigo-500 to-purple-500"
-    },
-    {
-      icon: Users,
-      title: "Wholesale Only",
-      description: "We sell through software, never direct to hotels. Whether you're a PMS vendor or a hotel group building in-house, we're never competing with you.",
-      highlight: "Never direct",
-      gradient: "from-teal-500 to-cyan-500"
-    },
-    {
-      icon: Shield,
-      title: "Enterprise Security",
-      description: "GDPR compliant, with activity logs and audit trails. Card handling designed in line with PCI DSS and processed by PCI DSS-certified providers.",
-      highlight: "GDPR",
-      gradient: "from-slate-500 to-gray-600"
-    },
-    {
-      icon: BarChart3,
-      title: "Real-time Analytics",
-      description: "Monitor channel errors, booking performance, and system health with detailed dashboards and alerts.",
-      highlight: "Live metrics",
-      gradient: "from-amber-500 to-orange-500"
-    }
-  ];
+const outbound = ["Availability", "Rates", "Restrictions"];
+const inbound = ["Reservations", "Modifications", "Cancellations"];
 
-  return (
-    <section id="features" className="py-24 bg-background">
-      <div className="container mx-auto px-4 lg:px-6">
-        {/* Section header */}
-        <div className="text-center space-y-6 mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
-            <Code2 size={16} />
-            Built for teams building hotel software
-          </div>
-          
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
-            Everything you need to
-            <span className="bg-gradient-primary bg-clip-text text-transparent"> connect your PMS</span>
-          </h2>
-          
-          <p className="text-xl text-muted-foreground font-inter max-w-3xl mx-auto leading-relaxed">
-            A complete channel manager API for anyone building hotel software — commercial PMS products and in-house systems alike. Modern, reliable, developer-friendly.
-          </p>
-        </div>
+const details = [
+  {
+    title: "Wholesale only",
+    description: "We sell through software, never direct to hotels. Whether you're a PMS vendor or a hotel group building in-house, we're never competing with you.",
+  },
+  {
+    title: "Enterprise security",
+    description: "GDPR compliant, with activity logs and audit trails. Card handling designed in line with PCI DSS and processed by PCI DSS-certified providers.",
+    link: { href: "/policy#security", label: "Read the security policy" },
+  },
+  {
+    title: "Real-time analytics",
+    description: "Monitor channel errors, booking performance, and system health with detailed dashboards and alerts.",
+  },
+];
 
-        {/* Features grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {features.map((feature, index) => (
-            <Card 
-              key={feature.title}
-              className="group border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg bg-card/50 backdrop-blur-sm animate-fade-in overflow-hidden relative"
-              style={{ animationDelay: `${index * 0.05}s` }}
-            >
-              <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
-              <CardContent className="p-6 space-y-4 relative">
-                <div className="flex items-start justify-between">
-                  <div className={`p-3 bg-gradient-to-br ${feature.gradient} rounded-lg group-hover:scale-110 transition-transform duration-300`}>
-                    <feature.icon size={24} className="text-white" />
-                  </div>
-                  <span className="text-xs font-medium text-primary bg-primary/10 px-2 py-1 rounded font-inter border border-primary/20">
-                    {feature.highlight}
-                  </span>
-                </div>
-                
-                <h3 className="text-lg font-semibold text-foreground font-inter">
-                  {feature.title}
-                </h3>
-                
-                <p className="text-sm text-muted-foreground font-inter leading-relaxed">
-                  {feature.description}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+const swatches = [
+  { name: "Green", color: "#0F6B4F" },
+  { name: "Red", color: "#B3261E" },
+  { name: "Teal", color: "#0B6477" },
+  { name: "Black", color: "#1C1C1C" },
+];
 
-        {/* Code Example Section */}
-        <div className="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-2xl p-8 lg:p-12 shadow-2xl">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/20 rounded-full text-sm font-medium text-primary">
-                <Code2 size={14} />
-                Developer Experience
-              </div>
-              <h3 className="text-3xl lg:text-4xl font-bold text-white font-inter">
-                Start integrating in minutes
-              </h3>
-              <p className="text-slate-300 font-inter leading-relaxed text-lg">
-                Create a free staging account, generate an API key, and run your first request. This example lists the Channex properties your key can access.
-              </p>
-              <a href={AI_SKILL_URL} className="inline-block text-white underline underline-offset-4">Channex integration skill for Claude Code</a>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <a href="https://docs.channex.io/api-v.1-documentation/api-reference" target="_blank" rel="noopener noreferrer">
-                  <Button className="bg-gradient-primary hover:shadow-primary transition-all duration-300 font-inter w-full sm:w-auto">
-                    View Documentation
-                    <ArrowRight size={16} className="ml-2" />
-                  </Button>
-                </a>
-                <a href="https://staging.channex.io/" target="_blank" rel="noopener noreferrer">
-                  <Button variant="outline" className="border-slate-600 bg-slate-800 text-white hover:bg-slate-700 font-inter w-full sm:w-auto">
-                    Try Sandbox
-                  </Button>
-                </a>
-              </div>
-            </div>
-            
-            <div className="min-w-0 bg-slate-950 rounded-xl p-6 overflow-hidden border border-slate-700">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                <span className="text-slate-400 text-sm ml-2 font-mono">staging.channex.io</span>
-              </div>
-              <pre className="text-sm text-slate-300 font-mono overflow-x-auto" tabIndex={0} aria-label="List staging properties using curl">
-                <code>{`# Set CHANNEX_API_KEY to your staging API key.
+const CURL = `# Set CHANNEX_API_KEY to your staging API key.
 # Run in your terminal or server environment.
 curl --fail-with-body \\
   'https://staging.channex.io/api/v1/properties/' \\
   --header "user-api-key: $CHANNEX_API_KEY" \\
-  --header 'Accept: application/json'`}</code>
-              </pre>
-              <p className="text-sm text-slate-400 mt-5 leading-relaxed">
-                Returns JSON containing property records and pagination metadata. A new account with no properties returns an empty list. This request reads properties; it does not create OTA listings or connect channels.
-              </p>
+  --header 'Accept: application/json'`;
+
+const WhiteLabelDemo = () => {
+  const [brand, setBrand] = useState("Your PMS");
+  const [color, setColor] = useState(swatches[0].color);
+  const name = brand.trim() || "Your PMS";
+  const domain = name.toLowerCase().replace(/[^a-z0-9]+/g, "") || "yourpms";
+
+  return (
+    <div className="grid gap-10 bg-card border border-border p-5 sm:p-8 lg:grid-cols-12 lg:p-12">
+      <div className="flex flex-col lg:col-span-5">
+        <h3 className="text-3xl font-semibold leading-tight lg:text-4xl">Full white-label</h3>
+        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+          Your brand everywhere. No 'Powered by' badges. Custom domains supported. You own the relationship.
+        </p>
+        <div className="mt-8">
+          <label htmlFor="brand-demo" className="text-sm font-semibold">Try your product name</label>
+          <div className="mt-2 flex flex-wrap items-center gap-4">
+            <input
+              id="brand-demo"
+              value={brand}
+              maxLength={24}
+              autoComplete="off"
+              onChange={(e) => setBrand(e.target.value)}
+              onFocus={(e) => e.target.select()}
+              className="h-11 min-w-0 flex-1 basis-40 rounded-md border border-input bg-white px-3 text-base"
+            />
+            <div role="group" aria-label="Brand colour" className="flex gap-2">
+              {swatches.map((s) => (
+                <button
+                  key={s.color}
+                  type="button"
+                  aria-label={s.name}
+                  aria-pressed={color === s.color}
+                  onClick={() => setColor(s.color)}
+                  style={{ backgroundColor: s.color }}
+                  className={`h-8 w-8 rounded-md ${color === s.color ? "ring-2 ring-foreground ring-offset-2" : ""}`}
+                />
+              ))}
             </div>
           </div>
         </div>
       </div>
-    </section>
+
+      <figure className="min-w-0 overflow-hidden rounded-lg border border-border lg:col-span-7">
+        <div className="truncate border-b border-border bg-muted px-4 py-2 font-mono text-xs text-muted-foreground">
+          channels.{domain}.com
+        </div>
+        <div className="flex items-center gap-3 px-4 py-4 text-white transition-colors" style={{ backgroundColor: color }}>
+          <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-sm bg-white font-display text-lg font-bold" style={{ color }}>
+            {name[0].toUpperCase()}
+          </span>
+          <span className="truncate font-display text-2xl font-semibold">{name}</span>
+        </div>
+        <div className="p-4 sm:p-6">
+          <p className="font-semibold">Connected channels</p>
+          <ul className="mt-3 divide-y divide-border border-y border-border text-sm">
+            {["Booking.com", "Airbnb", "Expedia"].map((c) => (
+              <li key={c} className="flex items-center justify-between py-3">
+                <span className="font-medium">{c}</span>
+                <span className="flex items-center gap-1.5 font-medium" style={{ color }}>
+                  <Check size={16} aria-hidden="true" /> Connected
+                </span>
+              </li>
+            ))}
+          </ul>
+          <figcaption className="mt-4 text-sm text-muted-foreground">Illustration. Channex runs underneath, out of sight.</figcaption>
+        </div>
+      </figure>
+    </div>
+  );
+};
+
+const Flow = ({ label, items, back }: { label: string; items: string[]; back?: boolean }) => {
+  const Icon = back ? ArrowLeft : ArrowRight;
+  return (
+    <div className={`flex items-center gap-4 ${back ? "flex-row-reverse justify-end md:justify-between" : "justify-between"}`}>
+      <div className={back ? "md:text-right" : ""}>
+        <p className="text-sm text-muted-foreground">{label}</p>
+        <ul className={`mt-2 flex flex-wrap gap-2 ${back ? "md:justify-end" : ""}`}>
+          {items.map((item) => (
+            <li key={item} className={`px-3 py-1.5 text-sm font-medium ${back ? "bg-signal/50" : "bg-accent text-accent-foreground"}`}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Icon size={28} aria-hidden="true" className="flex-none rotate-90 text-primary md:rotate-0" />
+    </div>
+  );
+};
+
+const CopyButton = () => {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(CURL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard access can be denied; the text stays selectable.
+    }
+  };
+  return (
+    <button type="button" onClick={copy} className="flex items-center gap-1.5 text-sm text-white/80 hover:text-white">
+      {copied ? <Check size={15} /> : <Copy size={15} />}
+      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+    </button>
+  );
+};
+
+const Features = () => {
+  return (
+    <>
+      <section id="features" className="border-t border-border bg-secondary/50 py-20 lg:py-28">
+        <div className="container mx-auto px-4 lg:px-6">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <h2 className="section-title lg:col-span-6">Everything you need to connect your PMS</h2>
+            <p className="text-lg leading-relaxed text-muted-foreground lg:col-span-6">
+              A complete channel manager API for anyone building hotel software — commercial PMS products and in-house
+              systems alike. <Link prefetch="intent" to="/features" className="text-link">See all features</Link>
+            </p>
+          </div>
+
+          <div className="my-12 grid gap-8 border-y-2 border-foreground py-8 lg:my-16 lg:grid-cols-12 lg:gap-10 lg:py-10">
+            <div className="lg:col-span-5">
+              <h3 className="text-3xl font-semibold leading-tight lg:text-4xl">Modern REST API</h3>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+                {SYNC_DESCRIPTION} REST API, webhooks and a test sandbox included.
+              </p>
+            </div>
+            <div className="flex flex-col justify-center gap-6 lg:col-span-7">
+              <Flow label="From your PMS, through Channex, to the OTAs" items={outbound} />
+              <div className="border-t border-border" />
+              <Flow label="From the OTAs, through Channex, back to your PMS" items={inbound} back />
+            </div>
+          </div>
+
+          <WhiteLabelDemo />
+
+          <div className="mt-12 grid gap-8 md:grid-cols-3 lg:mt-16 lg:gap-10">
+            {details.map(({ title, description, link }) => (
+              <div key={title} className="border-t border-foreground pt-5">
+                <h3 className="text-2xl font-semibold">{title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{description}</p>
+                {link && <a href={link.href} className="text-link mt-3 inline-block">{link.label}</a>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="developers" className="bg-ink py-20 text-white lg:py-28">
+        <div className="container mx-auto grid gap-12 px-4 lg:grid-cols-12 lg:gap-10 lg:px-6">
+          <div className="lg:col-span-6">
+            <h2 className="section-title">Start integrating in minutes</h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+              Create a free staging account, generate an API key, and run your first request. This example lists the Channex properties your key can access.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="https://docs.channex.io/api-v.1-documentation/api-reference" target="_blank" rel="noopener noreferrer" className="btn-signal">
+                View Documentation
+                <ArrowRight size={18} />
+              </a>
+              <a href="https://staging.channex.io/" target="_blank" rel="noopener noreferrer" className="btn-ghost-light">
+                Try Sandbox
+              </a>
+            </div>
+            <div className="mt-12 max-w-xl border-t border-white/20 pt-6">
+              <h3 className="text-2xl font-semibold">{AI_BUILD_TITLE}</h3>
+              <p className="mt-3 leading-relaxed text-white/80">
+                {AI_BUILD_DESCRIPTION} Use our integration skill for Claude Code alongside the API docs and the staging sandbox.
+              </p>
+              <a href={AI_SKILL_URL} className="mt-4 inline-block font-medium text-signal underline underline-offset-4 hover:text-white">
+                Channex integration skill for Claude Code
+              </a>
+            </div>
+          </div>
+
+          <div className="min-w-0 self-center lg:col-span-6">
+            <div className="overflow-hidden rounded-lg border border-white/15 bg-black/30">
+              <div className="flex items-center justify-between border-b border-white/15 px-5 py-3">
+                <span className="font-mono text-sm text-white/80">staging.channex.io</span>
+                <CopyButton />
+              </div>
+              <pre className="overflow-x-auto p-5 font-mono text-sm leading-7 text-white sm:p-6" tabIndex={0} aria-label="List staging properties using curl">
+                <code>
+                  <span className="text-white/60">{"# Set CHANNEX_API_KEY to your staging API key.\n# Run in your terminal or server environment.\n"}</span>
+                  <span className="text-signal">curl</span>{" --fail-with-body \\\n  "}
+                  <span className="text-sky-300">'https://staging.channex.io/api/v1/properties/'</span>{" \\\n  --header "}
+                  <span className="text-sky-300">"user-api-key: $CHANNEX_API_KEY"</span>{" \\\n  --header "}
+                  <span className="text-sky-300">'Accept: application/json'</span>
+                </code>
+              </pre>
+            </div>
+            <p className="mt-5 text-sm leading-relaxed text-white/70">
+              Returns JSON containing property records and pagination metadata. A new account with no properties returns an empty list. This request reads properties; it does not create OTA listings or connect channels.
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 };
 

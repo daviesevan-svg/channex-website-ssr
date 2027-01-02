@@ -83,17 +83,9 @@ const IntegrationDetail = ({ loaderData }: Route.ComponentProps) => {
   const [activeTab, setActiveTab] = useState("overview");
 
   const getCategoryColor = (category: string) => {
-    const colorMap: Record<string, string> = {
-      "OTA": "bg-primary/10 text-primary border-primary/20",
-      "PMS": "bg-accent/10 text-accent border-accent/20",
-      "Global": "bg-emerald-100 text-emerald-700 border-emerald-200",
-      "Regional": "bg-orange-100 text-orange-700 border-orange-200",
-      "B2B": "bg-purple-100 text-purple-700 border-purple-200",
-      "API": "bg-blue-100 text-blue-700 border-blue-200",
-      "RMS": "bg-pink-100 text-pink-700 border-pink-200",
-      "IBE": "bg-indigo-100 text-indigo-700 border-indigo-200"
-    };
-    return colorMap[category] || "bg-muted text-muted-foreground border-border";
+    if (category === "OTA") return "bg-accent text-accent-foreground border-transparent";
+    if (category === "PMS") return "bg-ink text-white border-transparent";
+    return "bg-muted text-muted-foreground border-transparent";
   };
   const relatedIntegrations = loaderData.related;
   const facts = factsOf(integration);
@@ -105,7 +97,7 @@ const IntegrationDetail = ({ loaderData }: Route.ComponentProps) => {
       <Header />
 
       {/* Breadcrumb and Back Navigation */}
-      <section className="pt-24 pb-8 border-b border-border/50">
+      <section className="pt-24 pb-8 border-b border-border">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="flex items-center gap-4 mb-6">
             <Button variant="ghost" asChild>
@@ -127,7 +119,7 @@ const IntegrationDetail = ({ loaderData }: Route.ComponentProps) => {
       </section>
 
       {/* Hero Section */}
-      <section className="py-12 bg-gradient-subtle">
+      <section className="py-12 bg-card border-b border-border">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="max-w-4xl mx-auto">
             {/* Stacks below `sm`: side by side, the logo left the heading
@@ -141,13 +133,13 @@ const IntegrationDetail = ({ loaderData }: Route.ComponentProps) => {
               />
               
               <div className="flex-1 min-w-0">
-                <h1 className="text-4xl lg:text-5xl font-bold text-foreground font-inter mb-4">
+                <h1 className="text-5xl lg:text-6xl font-semibold text-foreground mb-4">
                   {integration.name}
                 </h1>
                 
                 {/* Short summary here; the longer write-up (where one exists)
                     lives in the Overview tab, so the two don't repeat. */}
-                <p className="text-xl text-muted-foreground font-inter mb-6 leading-relaxed">
+                <p className="text-xl text-muted-foreground mb-6 leading-relaxed">
                   {integration.description}
                 </p>
                 
@@ -158,7 +150,7 @@ const IntegrationDetail = ({ loaderData }: Route.ComponentProps) => {
                 </div>
 
                 <div className="flex flex-wrap gap-4">
-                  <Button className="bg-gradient-primary hover:shadow-primary transition-all duration-300" asChild>
+                  <Button asChild>
                     <Link to="/start-integration">
                       Connect this channel
                       <ArrowRight size={16} className="ml-2" />
@@ -365,15 +357,15 @@ const IntegrationDetail = ({ loaderData }: Route.ComponentProps) => {
       </section>
 
       {/* Related Integrations */}
-      {relatedIntegrations.length > 0 && <section className="py-12 border-t border-border/50">
+      {relatedIntegrations.length > 0 && <section className="py-12 border-t border-border">
           <div className="container mx-auto px-4 lg:px-6">
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-2xl font-semibold text-foreground font-inter mb-8">
+              <h2 className="text-2xl font-semibold text-foreground mb-8">
                 Related Integrations
               </h2>
               
               <div className="grid md:grid-cols-3 gap-6">
-                {relatedIntegrations.map(relatedInt => <Card key={relatedInt.id} className="group hover:shadow-primary transition-all duration-300">
+                {relatedIntegrations.map(relatedInt => <Card key={relatedInt.id} className="group hover:border-primary transition-colors">
                     <CardHeader>
                       <div className="flex items-start gap-3">
                         <IntegrationLogo

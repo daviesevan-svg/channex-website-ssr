@@ -58,8 +58,8 @@ interface ActionData {
   failed?: boolean;
 }
 
-const fieldClass = "border-border/50 focus:border-primary/50 font-inter";
-const labelClass = "text-sm font-medium text-foreground font-inter";
+const fieldClass = "bg-white";
+const labelClass = "text-sm font-medium text-foreground";
 
 interface Props {
   /** Result of a document POST (no JS), passed in by the /contact route. */
@@ -122,11 +122,11 @@ const ContactForm = ({ result }: Props) => {
 
   if (data?.ok) {
     return (
-      <Card className="border-border/50 shadow-elegant">
+      <Card className="border-foreground">
         <CardContent className="p-8 space-y-4 text-center">
           <CheckCircle className="mx-auto h-12 w-12 text-primary" />
-          <h3 className="text-2xl font-semibold text-foreground font-inter">Thanks — message sent</h3>
-          <p className="text-muted-foreground font-inter">
+          <h3 className="text-2xl font-semibold text-foreground">Thanks — message sent</h3>
+          <p className="text-muted-foreground">
             We've got your enquiry and will reply within one business day. If it's urgent, email us
             directly at{" "}
             <a className="text-primary underline" href={`mailto:${SALES_EMAIL}`}>
@@ -140,11 +140,11 @@ const ContactForm = ({ result }: Props) => {
   }
 
   return (
-    <Card className="border-border/50 shadow-elegant">
-      <CardContent className="p-8 space-y-6">
+    <Card className="border-foreground">
+      <CardContent className="p-6 sm:p-8 space-y-6">
         <div className="space-y-2">
-          <h3 className="text-2xl font-semibold text-foreground font-inter">Start Your Integration</h3>
-          <p className="text-muted-foreground font-inter">
+          <h3 className="text-2xl font-semibold text-foreground">Start Your Integration</h3>
+          <p className="text-muted-foreground">
             Get in touch with our team to begin your channel manager integration.
           </p>
         </div>
@@ -152,7 +152,7 @@ const ContactForm = ({ result }: Props) => {
         {data?.failed && (
           <div className="flex gap-3 rounded-lg border border-destructive/40 bg-destructive/5 p-4">
             <AlertCircle className="mt-0.5 h-5 w-5 flex-none text-destructive" />
-            <p className="text-sm text-foreground font-inter">
+            <p className="text-sm text-foreground">
               Sorry — we couldn't send that just now. Please email us directly at{" "}
               <a className="text-primary underline" href={`mailto:${SALES_EMAIL}`}>
                 {SALES_EMAIL}
@@ -269,7 +269,7 @@ const ContactForm = ({ result }: Props) => {
 
           <Button
             type="submit"
-            className="w-full bg-gradient-primary hover:shadow-primary transition-all duration-300 font-inter"
+            className="w-full h-12 text-base"
             size="lg"
             disabled={busy}
           >
@@ -277,7 +277,7 @@ const ContactForm = ({ result }: Props) => {
             <ArrowRight size={16} className="ml-2" />
           </Button>
 
-          <p className="text-center text-xs text-muted-foreground font-inter">
+          <p className="text-center text-xs text-muted-foreground">
             Or email us directly at{" "}
             <a className="underline hover:text-foreground" href={`mailto:${SALES_EMAIL}`}>
               {SALES_EMAIL}

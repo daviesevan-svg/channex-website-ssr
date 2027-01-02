@@ -1,14 +1,14 @@
 const AcceptableUsePolicy = () => {
   return (
     <div id="acceptable" className="space-y-6 border-t pt-8">
-      <h2 className="text-3xl font-bold text-foreground font-inter">
+      <h2 className="text-3xl font-semibold text-foreground">
         Acceptable Use Policy
       </h2>
-      <p className="text-sm text-muted-foreground font-inter italic">
+      <p className="text-sm text-muted-foreground italic">
         Effective from: 17 August 2026
       </p>
 
-      <div className="space-y-6 text-muted-foreground font-inter leading-relaxed">
+      <div className="space-y-6 text-muted-foreground leading-relaxed">
         <div>
           <p>
             Channex moves live availability, rates and bookings between accommodation providers and the channels they sell on. When the platform is misused, the damage lands on other people — a property whose rooms are oversold, a guest charged for a stay that does not exist, a channel that suspends a connection everyone depends on. This policy sets out what we do not allow.

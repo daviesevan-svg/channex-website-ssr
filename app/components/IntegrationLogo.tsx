@@ -4,14 +4,11 @@
 // broken image before hydration.
 
 const PALETTE = [
-  "bg-blue-100 text-blue-700",
-  "bg-emerald-100 text-emerald-700",
-  "bg-violet-100 text-violet-700",
-  "bg-amber-100 text-amber-700",
-  "bg-rose-100 text-rose-700",
-  "bg-cyan-100 text-cyan-700",
-  "bg-indigo-100 text-indigo-700",
-  "bg-teal-100 text-teal-700",
+  "bg-accent text-accent-foreground",
+  "bg-ink text-white",
+  "bg-primary text-white",
+  "bg-signal text-ink",
+  "bg-secondary text-foreground",
 ];
 
 /** Stable per-name colour so a partner's tile looks the same on every visit. */
@@ -57,7 +54,7 @@ export default function IntegrationLogo({ name, logo, className = "w-16 h-16", t
       ) : (
         <div
           aria-hidden="true"
-          className={`${paletteFor(name)} ${textClassName} flex h-full aspect-square items-center justify-center rounded-lg font-semibold tracking-tight`}
+          className={`${paletteFor(name)} ${textClassName} flex h-full aspect-square items-center justify-center rounded-md font-display font-semibold tracking-tight`}
         >
           {initials(name)}
         </div>

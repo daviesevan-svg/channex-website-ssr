@@ -1,14 +1,14 @@
 const CustomerAgreement = () => {
   return (
     <div id="terms" className="space-y-6">
-      <h2 className="text-3xl font-bold text-foreground font-inter">
+      <h2 className="text-3xl font-semibold text-foreground">
         Channex Customer Agreement
       </h2>
-      <p className="text-sm text-muted-foreground font-inter italic">
+      <p className="text-sm text-muted-foreground italic">
         Effective from: 17 August 2026 · Last updated: 30 September 2026
       </p>
 
-      <div className="space-y-6 text-muted-foreground font-inter leading-relaxed">
+      <div className="space-y-6 text-muted-foreground leading-relaxed">
         <p>
           This Channex Customer Agreement (the "Agreement") is between you and Channex.io LTD, a company registered in England and Wales with company number 09250795, whose registered office is at Castell Pigyn Lodge, Abergwili, Carmarthen, SA31 2JL, United Kingdom ("Channex", "we", "us"). If you are agreeing to this Agreement on behalf of a company or other organisation rather than as an individual, then "Customer" or "you" means that organisation, and you confirm you have authority to bind it.
         </p>

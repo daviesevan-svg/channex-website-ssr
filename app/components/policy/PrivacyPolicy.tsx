@@ -6,14 +6,14 @@ const PrivacyPolicy = ({ heading = "h2" }: { heading?: "h1" | "h2" }) => {
 
   return (
     <div id="privacy" className={standalone ? "space-y-6" : "space-y-6 border-t pt-8"}>
-      <Title className={standalone ? "text-4xl lg:text-5xl font-bold text-foreground font-inter" : "text-3xl font-bold text-foreground font-inter"}>
+      <Title className={standalone ? "text-4xl lg:text-5xl font-bold text-foreground" : "text-3xl font-bold text-foreground"}>
         Privacy Policy
       </Title>
-      <p className="text-sm text-muted-foreground font-inter italic">
+      <p className="text-sm text-muted-foreground italic">
         Effective from: 17 August 2026 · Last updated: 30 November 2026
       </p>
 
-      <div className="space-y-6 text-muted-foreground font-inter leading-relaxed">
+      <div className="space-y-6 text-muted-foreground leading-relaxed">
         <div>
           <h3 className="text-xl font-semibold text-foreground mb-3">Introduction</h3>
           <p>

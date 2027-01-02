@@ -71,43 +71,37 @@ const Features = () => {
       icon: Smartphone,
       title: "White Label Channel Manager",
       description: "Seamlessly integrates into PMS platforms with your brand, your experience — Channex stays invisible. Fast to implement via API or iFrame widget.",
-      highlight: "Your Brand",
-      color: "from-blue-500/20 to-blue-600/20"
+      highlight: "Your Brand"
     },
     {
       icon: Zap,
       title: "Real-Time OTA Connectivity",
       description: SYNC_DESCRIPTION,
-      highlight: "API + Webhooks",
-      color: "from-amber-500/20 to-amber-600/20"
+      highlight: "API + Webhooks"
     },
     {
       icon: Code2,
       title: "Powerful API for Developers",
       description: "Fully documented REST API built for fast, scalable integrations with modern authentication, API keys, and granular access control.",
-      highlight: "Developer First",
-      color: "from-purple-500/20 to-purple-600/20"
+      highlight: "Developer First"
     },
     {
       icon: BarChart3,
       title: "High Reliability & Speed",
       description: "Built with performance in mind featuring low-latency updates to OTAs and scales seamlessly with your PMS growth.",
-      highlight: "Built to Scale",
-      color: "from-green-500/20 to-green-600/20"
+      highlight: "Built to Scale"
     },
     {
       icon: Users,
       title: "Multi-Property & Group Support",
       description: "Manage multiple properties from a single integration. Scalable for PMS systems with enterprise hotel groups.",
-      highlight: "Enterprise Ready",
-      color: "from-pink-500/20 to-pink-600/20"
+      highlight: "Enterprise Ready"
     },
     {
       icon: Eye,
       title: "Full Logs for OTA and PMS",
       description: "See all logs of what was sent to each channel and what the PMS sent to Channex. Find which API call changed availability or prices easily.",
-      highlight: "Complete Visibility",
-      color: "from-cyan-500/20 to-cyan-600/20"
+      highlight: "Complete Visibility"
     }
   ];
 
@@ -168,40 +162,37 @@ const Features = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background font-inter">
+    <div className="min-h-screen bg-background">
       <Header />
       
       {/* Hero Section - Enhanced */}
-      <section className="pt-32 pb-24 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden">
-        {/* Animated background elements */}
-        <div className="absolute top-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+      <section className="pt-32 pb-24 bg-primary text-white">
         
         <div className="container mx-auto px-4 lg:px-6 relative z-10">
           <div className="text-center space-y-8 max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
+            <div className="eyebrow !text-white">
               <Lightbulb size={16} />
               Complete Feature Overview
             </div>
             
-            <h1 className="text-5xl lg:text-7xl font-bold text-white font-inter leading-tight">
+            <h1 className="text-5xl lg:text-8xl font-semibold text-white leading-none">
               The Invisible
-              <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent"> Advantage</span>
+              <span className="text-signal"> Advantage</span>
               <br />for PMS Providers
             </h1>
             
-            <p className="text-xl text-slate-300 font-inter max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl text-white/90 max-w-2xl mx-auto leading-relaxed">
               Everything you need to connect your Property Management System to the world's leading booking platforms — while keeping your brand front and center.
             </p>
 
             <div className="grid grid-cols-2 gap-6 pt-8 max-w-xl mx-auto">
               <div className="text-center">
-                <div className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">&lt;100ms</div>
-                <div className="text-slate-300 text-sm mt-1">API response</div>
+                <div className="text-5xl font-display font-semibold">&lt;100ms</div>
+                <div className="text-white/90 text-sm mt-1">API response</div>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">{OTA_CHANNEL_COUNT}+</div>
-                <div className="text-slate-300 text-sm mt-1">OTA Partners</div>
+                <div className="text-5xl font-display font-semibold">{OTA_CHANNEL_COUNT}+</div>
+                <div className="text-white/90 text-sm mt-1">OTA Partners</div>
               </div>
             </div>
           </div>
@@ -215,9 +206,9 @@ const Features = () => {
         <div className="container mx-auto px-4 lg:px-6">
           <div className="grid md:grid-cols-3 gap-8">
             {benefits.map((benefit, index) => (
-              <Card key={benefit.title} className="border border-border/50 bg-card/50 backdrop-blur-sm hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10">
+              <Card key={benefit.title} className="border border-border bg-card hover:border-primary/30 transition-all duration-300">
                 <CardContent className="p-8 space-y-4">
-                  <div className="p-4 bg-gradient-to-br from-primary/20 to-primary/10 rounded-xl w-fit">
+                  <div className="p-4 bg-accent rounded-xl w-fit">
                     <benefit.icon size={28} className="text-primary" />
                   </div>
                   <h3 className="text-xl font-semibold text-foreground">{benefit.title}</h3>
@@ -230,16 +221,16 @@ const Features = () => {
       </section>
 
       {/* Core Features - Enhanced */}
-      <section className="py-24 bg-gradient-to-b from-slate-900/20 to-background">
+      <section className="py-24 bg-secondary/50 border-y border-border">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="text-center space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
+            <div className="eyebrow">
               Core Capabilities
             </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
+            <h2 className="text-4xl lg:text-5xl font-semibold text-foreground">
               Powerful Features Built for Scale
             </h2>
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               The foundation of our channel manager API designed specifically for PMS providers.
             </p>
           </div>
@@ -248,12 +239,11 @@ const Features = () => {
             {coreFeatures.map((feature, index) => (
               <Card 
                 key={feature.title}
-                className="group border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 bg-card/50 backdrop-blur-sm overflow-hidden"
+                className="group border border-border hover:border-primary/30 transition-all duration-300 bg-card overflow-hidden"
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
                 <CardContent className="p-8 space-y-6 relative z-10">
                   <div className="flex items-start justify-between">
-                    <div className="p-4 bg-primary/10 rounded-xl group-hover:scale-110 transition-transform duration-300">
+                    <div className="p-4 bg-primary/10 rounded-xl">
                       <feature.icon size={28} className="text-primary" />
                     </div>
                     <Badge variant="secondary" className="text-xs">
@@ -262,11 +252,11 @@ const Features = () => {
                   </div>
                   
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground font-inter mb-2">
+                    <h3 className="text-xl font-semibold text-foreground mb-2">
                       {feature.title}
                     </h3>
                     
-                    <p className="text-muted-foreground font-inter leading-relaxed">
+                    <p className="text-muted-foreground leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
@@ -281,13 +271,13 @@ const Features = () => {
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="text-center space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
+            <div className="eyebrow">
               Advanced Options
             </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
+            <h2 className="text-4xl lg:text-5xl font-semibold text-foreground">
               Advanced Integrations
             </h2>
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Optional add-ons to extend your PMS capabilities even further.
             </p>
           </div>
@@ -296,7 +286,7 @@ const Features = () => {
             {advancedFeatures.map((feature) => (
               <Card 
                 key={feature.title}
-                className="border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 bg-card/50 backdrop-blur-sm"
+                className="border border-border hover:border-primary/30 transition-all duration-300 bg-card"
               >
                 <CardContent className="p-8 space-y-6">
                   <div className="flex items-start justify-between">
@@ -309,11 +299,11 @@ const Features = () => {
                   </div>
                   
                   <div>
-                    <h3 className="text-2xl font-semibold text-foreground font-inter mb-2">
+                    <h3 className="text-2xl font-semibold text-foreground mb-2">
                       {feature.title}
                     </h3>
                     
-                    <p className="text-muted-foreground font-inter leading-relaxed">
+                    <p className="text-muted-foreground leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
@@ -325,16 +315,16 @@ const Features = () => {
       </section>
 
       {/* Security & Compliance */}
-      <section className="py-24 bg-gradient-to-b from-slate-900/20 to-background">
+      <section className="py-24 bg-secondary/50 border-y border-border">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="text-center space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
+            <div className="eyebrow">
               Enterprise Grade
             </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
+            <h2 className="text-4xl lg:text-5xl font-semibold text-foreground">
               Security & Compliance
             </h2>
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Enterprise-grade security and compliance built into every integration.
             </p>
           </div>
@@ -343,7 +333,7 @@ const Features = () => {
             {securityFeatures.map((feature) => (
               <Card 
                 key={feature.title}
-                className="border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 bg-card/50 backdrop-blur-sm"
+                className="border border-border hover:border-primary/30 transition-all duration-300 bg-card"
               >
                 <CardContent className="p-8 space-y-6">
                   <div className="p-4 bg-primary/10 rounded-xl w-fit">
@@ -351,11 +341,11 @@ const Features = () => {
                   </div>
                   
                   <div>
-                    <h3 className="text-2xl font-semibold text-foreground font-inter mb-2">
+                    <h3 className="text-2xl font-semibold text-foreground mb-2">
                       {feature.title}
                     </h3>
                     
-                    <p className="text-muted-foreground font-inter leading-relaxed">
+                    <p className="text-muted-foreground leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
@@ -370,13 +360,13 @@ const Features = () => {
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="text-center space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
+            <div className="eyebrow">
               Developer Experience
             </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
+            <h2 className="text-4xl lg:text-5xl font-semibold text-foreground">
               Developer-Friendly Tools
             </h2>
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Everything developers need to integrate quickly and efficiently.
             </p>
           </div>
@@ -385,19 +375,19 @@ const Features = () => {
             {developerTools.map((tool) => (
               <Card 
                 key={tool.title}
-                className="border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 bg-card/50 backdrop-blur-sm text-center group"
+                className="border border-border hover:border-primary/30 transition-all duration-300 bg-card text-center group"
               >
                 <CardContent className="p-8 space-y-6">
-                  <div className="p-4 bg-primary/10 rounded-xl w-fit mx-auto group-hover:scale-110 transition-transform duration-300">
+                  <div className="p-4 bg-primary/10 rounded-xl w-fit mx-auto">
                     <tool.icon size={28} className="text-primary" />
                   </div>
                   
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground font-inter mb-2">
+                    <h3 className="text-xl font-semibold text-foreground mb-2">
                       {tool.title}
                     </h3>
                     
-                    <p className="text-muted-foreground font-inter leading-relaxed">
+                    <p className="text-muted-foreground leading-relaxed">
                       {tool.description}
                     </p>
                   </div>
@@ -409,29 +399,29 @@ const Features = () => {
       </section>
 
       {/* Global Distribution & OTA Logos */}
-      <section className="py-24 bg-gradient-to-b from-slate-900/20 to-background">
+      <section className="py-24 bg-secondary/50 border-y border-border">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="text-center space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
+            <div className="eyebrow">
               Global Reach
             </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
+            <h2 className="text-4xl lg:text-5xl font-semibold text-foreground">
               Global Distribution
             </h2>
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Trusted by PMS providers worldwide with regional OTA support across Asia, Europe, and Americas.
             </p>
           </div>
 
-          <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl p-12 shadow-elegant hover:border-primary/30 transition-all duration-300">
-            <h3 className="text-2xl font-bold text-center text-foreground font-inter mb-12">
+          <div className="bg-card border border-border rounded-lg p-6 sm:p-12 hover:border-primary/30 transition-all duration-300">
+            <h3 className="text-2xl font-bold text-center text-foreground mb-12">
               Certified OTA Partners
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-center justify-items-center mb-8">
               {otaLogos.map((ota) => (
                 <div 
                   key={ota} 
-                  className="text-center p-4 bg-background/50 rounded-lg border border-border/30 hover:border-primary/30 hover:bg-primary/5 transition-all w-full group"
+                  className="text-center p-4 bg-background/50 rounded-lg border border-border hover:border-primary/30 hover:bg-primary/5 transition-all w-full group"
                 >
                   <div className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">{ota}</div>
                 </div>
@@ -449,23 +439,21 @@ const Features = () => {
       {/* Call to Action - Enhanced */}
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4 lg:px-6">
-          <div className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 rounded-3xl p-12 lg:p-20 text-center text-white shadow-2xl shadow-primary/20 relative overflow-hidden">
-            {/* Animated background */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+          <div className="bg-primary rounded-lg p-8 sm:p-12 lg:p-20 text-center text-white">
             
             <div className="relative z-10 space-y-8">
-              <h2 className="text-4xl lg:text-5xl font-bold font-inter leading-tight">
+              <h2 className="text-4xl lg:text-5xl font-semibold leading-none">
                 Ready to Get Started?
               </h2>
-              <p className="text-xl text-white/90 font-inter max-w-2xl mx-auto leading-relaxed">
+              <p className="text-xl text-white/90 max-w-2xl mx-auto leading-relaxed">
                 Join hundreds of PMS providers who trust Channex to power their OTA connectivity and drive revenue growth.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                <Button size="lg" variant="secondary" className="font-inter hover:shadow-lg" onClick={() => window.open('https://docs.channex.io/', '_blank')}>
+                <Button size="lg" variant="secondary" className="bg-signal text-ink hover:bg-white" onClick={() => window.open('https://docs.channex.io/', '_blank')}>
                   View the API
                   <ArrowRight size={16} className="ml-2" />
                 </Button>
-                <Button size="lg" variant="ghost" className="border border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white font-inter hover:shadow-lg" asChild>
+                <Button size="lg" variant="ghost" className="border border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white" asChild>
                   <Link to="/contact">Talk to Sales</Link>
                 </Button>
               </div>

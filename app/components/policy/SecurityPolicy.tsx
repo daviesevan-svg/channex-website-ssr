@@ -1,14 +1,14 @@
 const SecurityPolicy = () => {
   return (
     <div id="security" className="space-y-6 border-t pt-8">
-      <h2 className="text-3xl font-bold text-foreground font-inter">
+      <h2 className="text-3xl font-semibold text-foreground">
         Security Policy
       </h2>
-      <p className="text-sm text-muted-foreground font-inter italic">
+      <p className="text-sm text-muted-foreground italic">
         Effective from: 17 August 2026
       </p>
 
-      <div className="space-y-6 text-muted-foreground font-inter leading-relaxed">
+      <div className="space-y-6 text-muted-foreground leading-relaxed">
         <div>
           <h3 className="text-xl font-semibold text-foreground mb-4">Overview</h3>
           <p>

@@ -44,10 +44,10 @@ const Policy = () => {
           <div className="space-y-8">
             {/* Header */}
             <div className="text-center space-y-4">
-              <h1 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
+              <h1 className="text-5xl lg:text-6xl font-semibold text-foreground">
                 Terms & Policies
               </h1>
-              <p className="text-muted-foreground font-inter">
+              <p className="text-muted-foreground">
                 Updated on 30 November 2026
               </p>
             </div>

@@ -13,13 +13,13 @@ export const meta: Route.MetaFunction = ({ location }) => [
 
 export default function ConnectFirstProperty() {
   return (
-    <div className="min-h-screen bg-background font-inter">
+    <div className="min-h-screen bg-background">
       <Header />
       <main className="pt-28 pb-20">
         <div className="container mx-auto max-w-6xl px-4 lg:px-6">
           <header className="max-w-3xl mb-10">
             <p className="text-primary font-semibold mb-4">From PMS to your first live connection</p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-6">{guideTitle}</h1>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-none mb-6">{guideTitle}</h1>
             <p className="text-lg text-muted-foreground leading-relaxed">{guideIntro}</p>
             <div className="flex flex-wrap gap-3 mt-6">
               <Button asChild size="lg"><a href="https://staging.channex.io/">Create a free staging account</a></Button>
@@ -42,7 +42,7 @@ export default function ConnectFirstProperty() {
                   <div className="space-y-4 text-muted-foreground leading-relaxed">
                     {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   </div>
-                  {section.id === "sandbox" && <div className="mt-6 min-w-0"><h3 className="font-semibold mb-3">Your first authenticated request</h3><pre className="overflow-x-auto rounded-lg bg-slate-900 text-slate-100 p-5 text-sm leading-relaxed" tabIndex={0} aria-label="Staging API curl example"><code>{firstRequest}</code></pre><p className="mt-3 text-sm text-muted-foreground">This reads your accessible staging properties. An empty list is expected before you create any.</p></div>}
+                  {section.id === "sandbox" && <div className="mt-6 min-w-0"><h3 className="font-semibold mb-3">Your first authenticated request</h3><pre className="overflow-x-auto rounded-lg bg-ink text-white p-5 text-sm leading-relaxed" tabIndex={0} aria-label="Staging API curl example"><code>{firstRequest}</code></pre><p className="mt-3 text-sm text-muted-foreground">This reads your accessible staging properties. An empty list is expected before you create any.</p></div>}
                   <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm">
                     {section.links.map((link) => <li key={link.href}><a href={link.href} className="text-primary underline underline-offset-4 hover:no-underline">{link.label}</a></li>)}
                   </ul>

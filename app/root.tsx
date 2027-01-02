@@ -31,13 +31,14 @@ export function loader() {
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/lovable-uploads/147ee0ab-fa42-422d-9c56-59244be54b17.png", type: "image/png" },
-  // Inter is declared in app.css and served from our own origin (see the
+  // Fonts are declared in app.css and served from our own origin (see the
   // @font-face comment there). Preloading the latin subset starts it in
   // parallel with the stylesheet rather than after the browser has parsed the
   // CSS and matched the unicode-range — that discovery delay is the usual cause
   // of a visible swap from the fallback face. latin-ext is deliberately not
   // preloaded: most pages never need it.
-  { rel: "preload", href: "/fonts/inter-latin.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+  { rel: "preload", href: "/fonts/schibsted-grotesk-latin.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+  { rel: "preload", href: "/fonts/bricolage-grotesque-latin.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {

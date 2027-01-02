@@ -79,16 +79,16 @@ function CountField({
   tiers,
 }: CountFieldProps) {
   return (
-    <Card className="border-border/50">
+    <Card className="border-border">
       <CardContent className="p-6 space-y-4">
         <div className="flex items-center justify-between gap-3">
-          <label htmlFor={id} className="flex items-center gap-2 font-semibold text-foreground font-inter">
+          <label htmlFor={id} className="flex items-center gap-2 font-semibold text-foreground">
             <span className="rounded-lg bg-primary/10 p-2">
               <Icon size={18} className="text-primary" />
             </span>
             {label}
           </label>
-          <span className="text-xs text-muted-foreground font-inter">{hint}</span>
+          <span className="text-xs text-muted-foreground">{hint}</span>
         </div>
 
         <div className="flex items-center gap-3">
@@ -100,10 +100,10 @@ function CountField({
             value={value}
             placeholder="0"
             onChange={(e) => onChange(e.target.value)}
-            className="min-w-0 flex-1 border-border/50 focus:border-primary/50 font-inter [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+            className="min-w-0 flex-1 border-border focus:border-primary/50 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           />
           <span
-            className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-medium font-inter ${
+            className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-medium ${
               rate < baseRate ? CHIP.reached : "bg-muted text-muted-foreground border-border"
             }`}
           >
@@ -115,7 +115,7 @@ function CountField({
           {tiers.map((tier, i) => (
             <span
               key={tier.thresh}
-              className={`rounded-full border px-2.5 py-1 text-xs font-inter ${CHIP[tierState(i, count, tiers)]}`}
+              className={`rounded-full border px-2.5 py-1 text-xs ${CHIP[tierState(i, count, tiers)]}`}
             >
               {tier.thresh.toLocaleString("en-US")}+ → {fmt(tier.rate)}
             </span>
@@ -169,17 +169,17 @@ export default function PricingCalculator() {
     <div className="min-h-screen bg-background">
       <Header />
 
-      <section className="pt-24 pb-12 bg-gradient-subtle">
+      <section className="pt-24 pb-12 bg-secondary/50 border-b border-border">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="mx-auto max-w-3xl text-center space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-medium text-primary font-inter">
+            <div className="eyebrow">
               <Calculator size={16} />
               Instant estimate · no commitment
             </div>
-            <h1 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
+            <h1 className="text-5xl lg:text-6xl font-semibold text-foreground">
               Pricing calculator
             </h1>
-            <p className="text-lg text-muted-foreground font-inter">
+            <p className="text-lg text-muted-foreground">
               Enter your portfolio size for an exact monthly figure, including the volume discounts
               that apply automatically as you grow.
             </p>
@@ -221,7 +221,7 @@ export default function PricingCalculator() {
               />
 
               {/* Optional add-on */}
-              <Card className={`transition-colors ${addon ? "border-primary/40 bg-primary/5" : "border-border/50"}`}>
+              <Card className={`transition-colors ${addon ? "border-primary/40 bg-primary/5" : "border-border"}`}>
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
                     <Checkbox
@@ -233,14 +233,14 @@ export default function PricingCalculator() {
                     <div className="flex-1 space-y-1">
                       <label
                         htmlFor="addon"
-                        className="flex cursor-pointer items-center gap-2 font-semibold text-foreground font-inter"
+                        className="flex cursor-pointer items-center gap-2 font-semibold text-foreground"
                       >
                         <span className="rounded-lg bg-primary/10 p-2">
                           <MessageSquare size={18} className="text-primary" />
                         </span>
                         Add Chat &amp; Reviews
                       </label>
-                      <p className="text-sm text-muted-foreground font-inter leading-relaxed">
+                      <p className="text-sm text-muted-foreground leading-relaxed">
                         Guest messaging and review management, {fmt(HOTEL_BASE_RATE)} per hotel and{" "}
                         {fmt(VR_BASE_RATE)} per vacation rental unit on top of the channel manager.
                       </p>
@@ -251,14 +251,14 @@ export default function PricingCalculator() {
             </div>
 
             {/* Result */}
-            <Card className="border-primary/30 shadow-lg lg:sticky lg:top-24">
+            <Card className="border-foreground lg:sticky lg:top-24">
               <CardContent className="p-6 space-y-6">
                 <div className="text-center">
-                  <div className="text-sm text-muted-foreground font-inter">Estimated monthly cost</div>
-                  <div className="mt-1 text-4xl font-bold text-foreground font-inter tabular-nums">
+                  <div className="text-sm text-muted-foreground">Estimated monthly cost</div>
+                  <div className="mt-1 text-4xl font-bold text-foreground tabular-nums">
                     {fmtShort(total)}
                   </div>
-                  <div className="mt-1 text-sm text-muted-foreground font-inter">
+                  <div className="mt-1 text-sm text-muted-foreground">
                     {fmtShort(annual)} / year
                     {/* Blended: averages hotels and VR units together, so label it
                         as an average rather than implying a per-hotel rate. */}
@@ -266,7 +266,7 @@ export default function PricingCalculator() {
                   </div>
                 </div>
 
-                <div className="space-y-2 border-t border-border/50 pt-4 font-inter">
+                <div className="space-y-2 border-t border-border pt-4">
                   <div className="flex justify-between text-sm text-muted-foreground">
                     <span>Platform fee</span>
                     <span className="tabular-nums">{fmt(PLATFORM_FEE)}</span>
@@ -293,7 +293,7 @@ export default function PricingCalculator() {
                       <span className="tabular-nums">{fmt(addonCost)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between border-t border-border/50 pt-3 text-sm font-bold text-foreground">
+                  <div className="flex justify-between border-t border-border pt-3 text-sm font-bold text-foreground">
                     <span>Total / month</span>
                     <span className="tabular-nums">{fmt(total)}</span>
                   </div>
@@ -302,7 +302,7 @@ export default function PricingCalculator() {
                 {savings > 0 && (
                   <div className="flex items-center gap-2 rounded-lg border border-primary/20 bg-primary/10 px-3 py-2.5">
                     <TrendingDown size={16} className="flex-none text-primary" />
-                    <span className="text-xs text-primary font-inter">
+                    <span className="text-xs text-primary">
                       {savingsParts.join(" + ")} applied — {fmt(savings)}/mo saved
                     </span>
                   </div>
@@ -310,20 +310,20 @@ export default function PricingCalculator() {
 
                 {savings === 0 && hints.length > 0 && (
                   <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5">
-                    <p className="text-xs text-amber-800 font-inter leading-relaxed">
+                    <p className="text-xs text-amber-800 leading-relaxed">
                       {hints.join(" · ")}
                     </p>
                   </div>
                 )}
 
-                <Button asChild className="w-full font-inter" size="lg">
+                <Button asChild className="w-full" size="lg">
                   <Link to="/contact">
                     Talk to us about your integration
                     <ArrowRight size={16} className="ml-2" />
                   </Link>
                 </Button>
 
-                <p className="text-center text-xs text-muted-foreground font-inter">
+                <p className="text-center text-xs text-muted-foreground">
                   All prices in USD, excluding VAT. See{" "}
                   <Link to="/pricing" className="underline hover:text-foreground">
                     full pricing

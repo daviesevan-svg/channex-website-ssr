@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Audiences from "@/components/Audiences";
 import Partners from "@/components/Partners";
 import Features from "@/components/Features";
+import PricingPreview from "@/components/PricingPreview";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { pageMeta } from "@/lib/seo";
@@ -55,13 +56,16 @@ export const meta: Route.MetaFunction = ({ location }) => [
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background font-inter">
+    <div className="min-h-screen bg-background">
       <Header />
+      <main>
       <Hero />
       <Audiences />
       <Partners />
       <Features />
+      <PricingPreview />
       <Contact />
+      </main>
       <Footer />
     </div>
   );

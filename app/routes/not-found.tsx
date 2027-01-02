@@ -14,7 +14,7 @@ export default function NotFound() {
   return (
     <main className="pt-24 pb-16">
       <div className="container mx-auto px-4 lg:px-6 text-center">
-        <h1 className="text-4xl font-bold text-foreground mb-2">Page not found</h1>
+        <h1 className="text-4xl font-semibold text-foreground mb-2">Page not found</h1>
         <p className="text-muted-foreground mb-6">Sorry, we couldn't find that page.</p>
         <Button asChild>
           <Link to="/">Back to home</Link>

@@ -1,16 +1,32 @@
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
+
+const links = [
+  { to: "/features", label: "Features" },
+  { to: "/integrations", label: "Integrations" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/start-integration", label: "Start Integration" },
+  { to: "/blog", label: "Blog" },
+  { to: "/about", label: "About" },
+];
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMobileMenuOpen]);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border/50">
-      <div className="container mx-auto px-4 lg:px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <Link prefetch="intent" to="/" className="flex items-center space-x-2">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background border-b border-border">
+      <div className="container mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-6">
+        <Link prefetch="intent" to="/" className="flex items-center gap-2.5">
           {/* 96px source for a 32px slot — covers 3x displays with nothing to
               spare. The old asset was a 130px PNG. */}
           <img
@@ -18,47 +34,49 @@ const Header = () => {
             alt="Channex logo"
             width={32}
             height={32}
-            className="w-8 h-8 rounded-lg object-contain"
+            className="w-8 h-8 rounded-md object-contain"
           />
-          <span className="text-xl font-bold text-foreground font-inter">Channex</span>
+          <span className="font-display text-2xl font-semibold tracking-tight text-foreground">Channex</span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-8">
-          <Link prefetch="intent" to="/about" className="text-muted-foreground hover:text-foreground transition-colors font-inter">
-            About
-          </Link>
-          <Link prefetch="intent" to="/features" className="text-muted-foreground hover:text-foreground transition-colors font-inter">
-            Features
-          </Link>
-          <Link prefetch="intent" to="/integrations" className="text-muted-foreground hover:text-foreground transition-colors font-inter">
-            Integrations
-          </Link>
-          <Link prefetch="intent" to="/blog" className="text-muted-foreground hover:text-foreground transition-colors font-inter">
-            Blog
-          </Link>
-          <Link prefetch="intent" to="/start-integration" className="text-muted-foreground hover:text-foreground transition-colors font-inter">
-            Start Integration
-          </Link>
-          <Link prefetch="intent" to="/pricing" className="text-muted-foreground hover:text-foreground transition-colors font-inter">
-            Pricing
-          </Link>
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-6 xl:gap-8">
+          {links.map(({ to, label }) => (
+            <NavLink
+              key={to}
+              prefetch="intent"
+              to={to}
+              className={({ isActive }) =>
+                `whitespace-nowrap text-[15px] font-medium underline-offset-8 decoration-2 transition-colors hover:text-primary ${
+                  isActive ? "text-primary underline" : "text-foreground"
+                }`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden md:flex items-center space-x-4">
-          <Button variant="ghost" className="font-inter" onClick={() => window.open('https://app.channex.io/', '_blank')}>
+        <div className="hidden lg:flex items-center gap-5">
+          <a
+            href="https://app.channex.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[15px] font-medium hover:text-primary transition-colors"
+          >
             Login
-          </Button>
-          <Button asChild className="bg-gradient-primary hover:shadow-primary transition-all duration-300 font-inter">
-            <Link prefetch="intent" to="/contact">Contact Sales</Link>
-          </Button>
+          </a>
+          <Link
+            prefetch="intent"
+            to="/contact"
+            className="inline-flex h-10 items-center whitespace-nowrap rounded-md bg-ink px-4 text-[15px] font-semibold text-white transition-colors hover:bg-primary"
+          >
+            Contact Sales
+          </Link>
         </div>
 
-        {/* Mobile Menu Button */}
         <button
           type="button"
-          className="md:hidden"
+          className="lg:hidden -mr-2 p-2"
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-menu"
@@ -68,37 +86,31 @@ const Header = () => {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div id="mobile-menu" className="md:hidden bg-background border-b border-border">
-          <div className="container mx-auto px-4 py-4 space-y-4">
-            <Link prefetch="intent" to="/about" className="block text-muted-foreground hover:text-foreground transition-colors font-inter">
-              About
-            </Link>
-            <Link prefetch="intent" to="/features" className="block text-muted-foreground hover:text-foreground transition-colors font-inter">
-              Features
-            </Link>
-            <Link prefetch="intent" to="/integrations" className="block text-muted-foreground hover:text-foreground transition-colors font-inter">
-              Integrations
-            </Link>
-            <Link prefetch="intent" to="/blog" className="block text-muted-foreground hover:text-foreground transition-colors font-inter">
-              Blog
-            </Link>
-            <Link prefetch="intent" to="/start-integration" className="block text-muted-foreground hover:text-foreground transition-colors font-inter">
-              Start Integration
-            </Link>
-            <Link prefetch="intent" to="/pricing" className="block text-muted-foreground hover:text-foreground transition-colors font-inter">
-              Pricing
-            </Link>
-            <div className="pt-4 space-y-2">
-              <Button variant="ghost" className="w-full justify-start font-inter" onClick={() => window.open('https://app.channex.io/', '_blank')}>
+        <div id="mobile-menu" className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-background border-y border-border">
+          <nav aria-label="Mobile" className="container mx-auto px-4 pb-6">
+            {links.map(({ to, label }) => (
+              <NavLink
+                key={to}
+                prefetch="intent"
+                to={to}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={({ isActive }) =>
+                  `block border-b border-border py-3.5 font-display text-2xl font-medium ${isActive ? "text-primary" : ""}`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+            <div className="grid grid-cols-2 gap-3 pt-6">
+              <a href="https://app.channex.io/" target="_blank" rel="noopener noreferrer" className="btn-outline">
                 Login
-              </Button>
-              <Button asChild className="w-full bg-gradient-primary hover:shadow-primary transition-all duration-300 font-inter">
-                <Link prefetch="intent" to="/contact">Contact Sales</Link>
-              </Button>
+              </a>
+              <Link prefetch="intent" to="/contact" onClick={() => setIsMobileMenuOpen(false)} className="btn-primary">
+                Contact Sales
+              </Link>
             </div>
-          </div>
+          </nav>
         </div>
       )}
     </header>

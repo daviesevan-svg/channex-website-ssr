@@ -51,23 +51,19 @@ const About = () => {
   const values = [{
     icon: Code2,
     title: "Developer First",
-    description: "We build APIs that developers love to work with. Clean, well-documented, and reliable.",
-    color: "from-blue-500/20 to-blue-600/20"
+    description: "We build APIs that developers love to work with. Clean, well-documented, and reliable."
   }, {
     icon: Handshake,
     title: "Partnership Focused",
-    description: "We sell through software, never direct to hotels. Your product stays the one your customers rely on; we just make it better connected.",
-    color: "from-purple-500/20 to-purple-600/20"
+    description: "We sell through software, never direct to hotels. Your product stays the one your customers rely on; we just make it better connected."
   }, {
     icon: Target,
     title: "White Label by Design",
-    description: "Your brand stays front and center. We remain invisible while powering your connections behind the scenes.",
-    color: "from-pink-500/20 to-pink-600/20"
+    description: "Your brand stays front and center. We remain invisible while powering your connections behind the scenes."
   }, {
     icon: Zap,
     title: "Global Scale",
-    description: "From boutique hotels to enterprise chains, our infrastructure scales to meet any demand worldwide.",
-    color: "from-amber-500/20 to-amber-600/20"
+    description: "From boutique hotels to enterprise chains, our infrastructure scales to meet any demand worldwide."
   }];
 
   const teamMembers = [{
@@ -121,29 +117,26 @@ const About = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background font-inter">
+    <div className="min-h-screen bg-background">
       <Header />
       
       {/* Hero Section - Enhanced */}
-      <section className="pt-32 pb-24 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden">
-        {/* Animated background elements */}
-        <div className="absolute top-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+      <section className="pt-32 pb-24 bg-primary text-white">
         
         <div className="container mx-auto px-4 lg:px-6 relative z-10">
           <div className="text-center space-y-8 max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
+            <div className="eyebrow !text-white">
               <Lightbulb size={16} />
               Our Story
             </div>
             
-            <h1 className="text-5xl lg:text-7xl font-bold text-white font-inter leading-tight">
+            <h1 className="text-5xl lg:text-8xl font-semibold text-white leading-none">
               Connecting the
-              <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent"> Hospitality</span>
+              <span className="text-signal"> Hospitality</span>
               <br />Ecosystem
             </h1>
             
-            <p className="text-xl text-slate-300 font-inter max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl text-white/90 max-w-2xl mx-auto leading-relaxed">
               We're on a mission to make OTA connectivity seamless for everyone who builds the software a property runs on — commercial PMS vendors and hotel groups building their own — so properties can focus on what they do best: creating great guest experiences.
             </p>
           </div>
@@ -157,17 +150,17 @@ const About = () => {
             {stats.map((stat, index) => (
               <Card 
                 key={stat.label} 
-                className="border border-border/50 bg-card/50 backdrop-blur-sm hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 group"
+                className="border border-border bg-card hover:border-primary/30 transition-all duration-300 group"
               >
                 {/* Tighter padding and type below `sm`: in two columns at
                     375px a card has ~95px for content and "100,000+" at 36px
                     needs ~160px, which widened the whole page. */}
                 <CardContent className="p-5 sm:p-8 space-y-4">
-                  <div className="p-4 bg-gradient-to-br from-primary/20 to-primary/10 rounded-xl w-fit group-hover:scale-110 transition-transform duration-300">
+                  <div className="p-4 bg-accent rounded-xl w-fit">
                     <stat.icon size={28} className="text-primary" />
                   </div>
                   <div>
-                    <div className="text-2xl sm:text-4xl font-bold text-foreground">{stat.number}</div>
+                    <div className="text-2xl sm:text-4xl font-display font-semibold text-foreground">{stat.number}</div>
                     <div className="text-sm text-muted-foreground font-medium mt-1">{stat.label}</div>
                     <p className="text-xs text-muted-foreground/70 mt-2">{stat.description}</p>
                   </div>
@@ -179,29 +172,29 @@ const About = () => {
       </section>
 
       {/* Mission Section - Redesigned */}
-      <section className="py-24 bg-gradient-to-b from-background to-slate-900/20">
+      <section className="py-24 bg-secondary/50 border-y border-border">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-8">
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
+                <div className="eyebrow">
                   Our Mission
                 </div>
-                <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter leading-tight">
+                <h2 className="text-4xl lg:text-5xl font-semibold text-foreground leading-none">
                   Simplifying Hospitality Tech
                 </h2>
               </div>
               
               <div className="space-y-6">
-                <p className="text-lg text-muted-foreground font-inter leading-relaxed">
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   The hospitality industry should be about creating great guest experiences — not struggling with technical integrations. We believe Property Management System providers should focus on what they do best: building powerful, user-friendly PMS platforms.
                 </p>
-                <p className="text-lg text-muted-foreground font-inter leading-relaxed">
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   That's why we created Channex: the invisible infrastructure that connects your PMS to the world's leading booking platforms. We handle the complexity of OTA integrations, so you can deliver seamless connectivity without the hassle.
                 </p>
               </div>
               
-              <Button className="bg-gradient-primary hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 font-inter w-fit" asChild>
+              <Button className="w-fit" asChild>
                 <a href="https://docs.channex.io/" target="_blank" rel="noopener noreferrer">
                   Explore Our API
                   <ArrowRight size={16} className="ml-2" />
@@ -210,10 +203,10 @@ const About = () => {
             </div>
             
             <div className="space-y-6">
-              <div className="bg-gradient-to-br from-blue-500/10 to-blue-600/5 border border-blue-500/20 rounded-2xl p-8 hover:border-blue-500/40 transition-all duration-300">
+              <div className="bg-card border border-border rounded-lg p-8">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-blue-500/20 rounded-lg flex-shrink-0">
-                    <MapPin size={24} className="text-blue-400" />
+                  <div className="p-3 bg-accent rounded-lg flex-shrink-0">
+                    <MapPin size={24} className="text-primary" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground text-lg mb-2">
@@ -230,10 +223,10 @@ const About = () => {
                 </div>
               </div>
               
-              <div className="bg-gradient-to-br from-purple-500/10 to-purple-600/5 border border-purple-500/20 rounded-2xl p-8 hover:border-purple-500/40 transition-all duration-300">
+              <div className="bg-card border border-border rounded-lg p-8">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-purple-500/20 rounded-lg flex-shrink-0">
-                    <Target size={24} className="text-purple-400" />
+                  <div className="p-3 bg-accent rounded-lg flex-shrink-0">
+                    <Target size={24} className="text-primary" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground text-lg mb-2">Developer-Centric Approach</h3>
@@ -252,13 +245,13 @@ const About = () => {
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="text-center space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
+            <div className="eyebrow">
               Core Values
             </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
+            <h2 className="text-4xl lg:text-5xl font-semibold text-foreground">
               What We Stand For
             </h2>
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               The principles that guide everything we build and every partnership we form.
             </p>
           </div>
@@ -267,20 +260,19 @@ const About = () => {
             {values.map((value, index) => (
               <Card 
                 key={value.title} 
-                className="border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 bg-card/50 backdrop-blur-sm group overflow-hidden"
+                className="border border-border hover:border-primary/30 transition-all duration-300 bg-card group overflow-hidden"
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${value.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
                 <CardContent className="p-8 space-y-6 relative z-10">
-                  <div className="p-4 bg-primary/10 rounded-xl w-fit group-hover:scale-110 transition-transform duration-300">
+                  <div className="p-4 bg-primary/10 rounded-xl w-fit">
                     <value.icon size={28} className="text-primary" />
                   </div>
                   
                   <div>
-                    <h3 className="text-2xl font-semibold text-foreground font-inter mb-3">
+                    <h3 className="text-2xl font-semibold text-foreground mb-3">
                       {value.title}
                     </h3>
                     
-                    <p className="text-muted-foreground font-inter leading-relaxed">
+                    <p className="text-muted-foreground leading-relaxed">
                       {value.description}
                     </p>
                   </div>
@@ -292,13 +284,13 @@ const About = () => {
       </section>
 
       {/* Timeline Section */}
-      <section className="py-24 bg-gradient-to-b from-slate-900/20 to-background">
+      <section className="py-24 bg-secondary/50 border-y border-border">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="text-center space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
+            <div className="eyebrow">
               Our Journey
             </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
+            <h2 className="text-4xl lg:text-5xl font-semibold text-foreground">
               Milestones & Growth
             </h2>
           </div>
@@ -306,10 +298,10 @@ const About = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {milestones.map((milestone, index) => (
               <div key={milestone.year} className="relative">
-                <Card className="border border-border/50 hover:border-primary/30 transition-all duration-300 h-full bg-card/50 backdrop-blur-sm">
+                <Card className="border border-border hover:border-primary/30 transition-all duration-300 h-full bg-card">
                   <CardContent className="p-8 space-y-4">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                      <span className="text-4xl font-display font-semibold text-primary">
                         {milestone.year}
                       </span>
                     </div>
@@ -320,7 +312,7 @@ const About = () => {
                   </CardContent>
                 </Card>
                 {index < milestones.length - 1 && (
-                  <div className="hidden lg:block absolute top-1/2 -right-3 w-6 h-0.5 bg-gradient-to-r from-primary/50 to-transparent"></div>
+                  <div className="hidden lg:block absolute top-1/2 -right-3 w-6 h-0.5 bg-border"></div>
                 )}
               </div>
             ))}
@@ -332,13 +324,13 @@ const About = () => {
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="text-center space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-sm font-medium text-primary border border-primary/20">
+            <div className="eyebrow">
               Meet the Team
             </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
+            <h2 className="text-4xl lg:text-5xl font-semibold text-foreground">
               Industry Veterans & Innovators
             </h2>
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               We've been in your shoes and understand the challenges you face. Our team brings decades of combined experience in hospitality tech.
             </p>
           </div>
@@ -347,7 +339,7 @@ const About = () => {
             {teamMembers.map((member, index) => (
               <Card 
                 key={member.name} 
-                className="border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 bg-card/50 backdrop-blur-sm overflow-hidden group"
+                className="border border-border hover:border-primary/30 transition-all duration-300 bg-card overflow-hidden group"
               >
                 <CardContent className="p-6 space-y-4">
                   <div className="relative overflow-hidden rounded-xl">
@@ -355,10 +347,10 @@ const About = () => {
                       <img 
                         src={member.image} 
                         alt={member.name}
-                        className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
+                        className="w-full h-48 object-cover"
                       />
                     ) : (
-                      <div className="w-full h-48 bg-gradient-to-br from-primary to-primary/50 flex items-center justify-center">
+                      <div className="w-full h-48 bg-primary flex items-center justify-center">
                         <span className="text-white font-bold text-4xl">
                           {member.name.split(' ').map(n => n[0]).join('')}
                         </span>
@@ -367,13 +359,13 @@ const About = () => {
                   </div>
                   
                   <div className="space-y-2">
-                    <h3 className="text-lg font-semibold text-foreground font-inter">
+                    <h3 className="text-lg font-semibold text-foreground">
                       {member.name}
                     </h3>
                     <p className="text-primary font-medium text-sm">{member.role}</p>
                   </div>
                   
-                  <p className="text-sm text-muted-foreground font-inter leading-relaxed">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     {member.bio}
                   </p>
                 </CardContent>
@@ -384,27 +376,25 @@ const About = () => {
       </section>
 
       {/* Call to Action - Enhanced */}
-      <section className="py-24 bg-gradient-to-b from-background to-slate-900/20">
+      <section className="py-24 bg-secondary/50 border-y border-border">
         <div className="container mx-auto px-4 lg:px-6">
-          <div className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 rounded-3xl p-12 lg:p-20 text-center text-white shadow-2xl shadow-primary/20 relative overflow-hidden">
-            {/* Animated background */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+          <div className="bg-primary rounded-lg p-8 sm:p-12 lg:p-20 text-center text-white">
             
             <div className="relative z-10 space-y-8">
-              <h2 className="text-4xl lg:text-5xl font-bold font-inter leading-tight">
+              <h2 className="text-4xl lg:text-5xl font-semibold leading-none">
                 Ready to Transform Your OTA Connectivity?
               </h2>
-              <p className="text-xl text-white/90 font-inter max-w-2xl mx-auto leading-relaxed">
+              <p className="text-xl text-white/90 max-w-2xl mx-auto leading-relaxed">
                 Join hundreds of PMS providers who trust Channex to power their channel management and drive revenue growth.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                <Button size="lg" variant="secondary" className="font-inter hover:shadow-lg" asChild>
+                <Button size="lg" variant="secondary" className="bg-signal text-ink hover:bg-white" asChild>
                   <Link to="/start-integration">
                     Start Integration
                     <ArrowRight size={16} className="ml-2" />
                   </Link>
                 </Button>
-                <Button size="lg" variant="ghost" className="border border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white font-inter hover:shadow-lg" asChild>
+                <Button size="lg" variant="ghost" className="border border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white" asChild>
                   <Link to="/contact">Schedule a Demo</Link>
                 </Button>
               </div>

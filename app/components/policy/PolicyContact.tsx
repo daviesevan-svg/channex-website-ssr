@@ -1,10 +1,10 @@
 const PolicyContact = () => {
   return (
     <div className="bg-muted/50 rounded-lg p-6 space-y-4 border-t pt-8">
-      <h3 className="text-xl font-semibold text-foreground font-inter">
+      <h3 className="text-xl font-semibold text-foreground">
         Questions About Our Policies?
       </h3>
-      <p className="text-muted-foreground font-inter">
+      <p className="text-muted-foreground">
         If you have any questions about these terms and policies, please contact us at{" "}
         <a href="mailto:support@channex.io" className="text-primary hover:text-primary/80">
           support@channex.io

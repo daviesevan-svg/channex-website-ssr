@@ -81,12 +81,12 @@ const Contact = ({ actionData }: Route.ComponentProps) => {
       <section className="pt-24 py-20 bg-background">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="text-center space-y-6 mb-16">
-            <h1 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
+            <h1 className="text-5xl lg:text-6xl font-semibold text-foreground">
               Ready to
-              <span className="bg-gradient-primary bg-clip-text text-transparent"> Get Started?</span>
+              <span className="text-primary"> Get Started?</span>
             </h1>
             
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Join hundreds of PMS providers and in-house teams already using Channex to connect their properties worldwide.
             </p>
           </div>
@@ -99,10 +99,10 @@ const Contact = ({ actionData }: Route.ComponentProps) => {
             {/* Contact Info */}
             <div className="space-y-8">
               <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-foreground font-inter">
+                <h2 className="text-2xl font-semibold text-foreground">
                   Get in Touch
                 </h2>
-                <p className="text-muted-foreground font-inter leading-relaxed">
+                <p className="text-muted-foreground leading-relaxed">
                   Our technical team is ready to help you integrate Channex with your PMS. 
                   We provide comprehensive support throughout the integration process.
                 </p>
@@ -114,9 +114,9 @@ const Contact = ({ actionData }: Route.ComponentProps) => {
                     <Mail size={20} className="text-primary" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="font-semibold text-foreground font-inter">Email Us</h3>
-                    <p className="text-muted-foreground font-inter">hello@channex.io</p>
-                    <p className="text-sm text-muted-foreground font-inter">{SUPPORT_HOURS}</p>
+                    <h3 className="font-semibold text-foreground">Email Us</h3>
+                    <p className="text-muted-foreground">hello@channex.io</p>
+                    <p className="text-sm text-muted-foreground">{SUPPORT_HOURS}</p>
                   </div>
                 </div>
 
@@ -125,22 +125,22 @@ const Contact = ({ actionData }: Route.ComponentProps) => {
                     <MessageSquare size={20} className="text-primary" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="font-semibold text-foreground font-inter">Live Chat</h3>
-                    <p className="text-muted-foreground font-inter">{SUPPORT_HOURS}</p>
-                    <p className="text-sm text-muted-foreground font-inter">{SUPPORT_NOTE}</p>
+                    <h3 className="font-semibold text-foreground">Live Chat</h3>
+                    <p className="text-muted-foreground">{SUPPORT_HOURS}</p>
+                    <p className="text-sm text-muted-foreground">{SUPPORT_NOTE}</p>
                   </div>
                 </div>
 
               </div>
 
-              <div className="bg-gradient-subtle border border-border/50 rounded-lg p-6 space-y-4">
-                <h3 className="font-semibold text-foreground font-inter">
+              <div className="bg-secondary/50 border-b border-border border border-border rounded-lg p-6 space-y-4">
+                <h3 className="font-semibold text-foreground">
                   Self-Service Integration
                 </h3>
-                <p className="text-sm text-muted-foreground font-inter">
+                <p className="text-sm text-muted-foreground">
                   Ready to start immediately? Access our staging environment and begin testing your integration today.
                 </p>
-                <Button variant="outline" className="border-primary/20 hover:bg-primary/5 font-inter" asChild>
+                <Button variant="outline" className="border-primary/20 hover:bg-primary/5" asChild>
                   <a href="https://staging.channex.io/" target="_blank" rel="noopener noreferrer">Access Staging Environment</a>
                 </Button>
               </div>

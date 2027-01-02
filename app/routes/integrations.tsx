@@ -32,17 +32,9 @@ export const meta: Route.MetaFunction = ({ loaderData, location }) =>
 const HIDDEN_CATEGORIES = new Set(["Regional", "Budget", "Luxury", "Corporate", "API"]);
 
 const getCategoryColor = (category: string) => {
-  const colorMap: Record<string, string> = {
-    OTA: "bg-primary/10 text-primary border-primary/20",
-    PMS: "bg-accent/10 text-accent border-accent/20",
-    Global: "bg-emerald-100 text-emerald-700 border-emerald-200",
-    Regional: "bg-orange-100 text-orange-700 border-orange-200",
-    B2B: "bg-purple-100 text-purple-700 border-purple-200",
-    API: "bg-blue-100 text-blue-700 border-blue-200",
-    RMS: "bg-pink-100 text-pink-700 border-pink-200",
-    IBE: "bg-indigo-100 text-indigo-700 border-indigo-200",
-  };
-  return colorMap[category] || "bg-muted text-muted-foreground border-border";
+  if (category === "OTA") return "bg-accent text-accent-foreground border-transparent";
+  if (category === "PMS") return "bg-ink text-white border-transparent";
+  return "bg-muted text-muted-foreground border-transparent";
 };
 
 const visibleCategories = (cats: string[]) => cats.filter((c) => !HIDDEN_CATEGORIES.has(c));
@@ -99,14 +91,14 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
       <Header />
 
       {/* Hero Section */}
-      <section className="pt-24 pb-12 bg-gradient-subtle">
+      <section className="pt-24 pb-12 bg-secondary/50 border-b border-border">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="text-center space-y-6 max-w-4xl mx-auto">
-            <h1 className="text-4xl lg:text-5xl font-bold text-foreground font-inter">
+            <h1 className="text-5xl lg:text-6xl font-semibold text-foreground">
               Connect to
-              <span className="bg-gradient-primary bg-clip-text text-transparent"> {total} Integrations</span>
+              <span className="text-primary"> {total} Integrations</span>
             </h1>
-            <p className="text-xl text-muted-foreground font-inter max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Expand your reach with our comprehensive network of OTAs, PMS systems, and distribution
               channels. From Booking.com to specialized platforms, we connect you everywhere.
             </p>
@@ -129,7 +121,7 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
       </section>
 
       {/* Filters and Search */}
-      <section className="py-8 border-b border-border/50">
+      <section className="py-8 border-b border-border">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
             <div className="relative flex-1 max-w-md">
@@ -219,10 +211,10 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
             <section className="py-12">
               <div className="container mx-auto px-4 lg:px-6">
                 <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-foreground font-inter">
+                  <h2 className="text-2xl font-semibold text-foreground">
                     OTA &amp; booking channels
                   </h2>
-                  <p className="mt-1 text-muted-foreground font-inter">
+                  <p className="mt-1 text-muted-foreground">
                     Distribution channels your properties can sell through — {shownChannels.length}{" "}
                     shown.
                   </p>
@@ -238,7 +230,7 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
                   {shownChannels.map((channel) => (
                     <Card
                       key={channel.id}
-                      className={`group hover:shadow-primary transition-all duration-300 hover:scale-[1.02] flex ${
+                      className={`group hover:border-primary transition-colors flex ${
                         viewMode === "list" ? "flex-row" : "flex-col"
                       }`}
                     >
@@ -297,13 +289,13 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
 
           {/* PMS & tech partners — a directory, not 360 thin pages. */}
           {shownPartners.length > 0 && (
-            <section className="py-12 border-t border-border/50 bg-muted/20">
+            <section className="py-12 border-t border-border bg-muted/20">
               <div className="container mx-auto px-4 lg:px-6">
                 <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-foreground font-inter">
+                  <h2 className="text-2xl font-semibold text-foreground">
                     PMS &amp; technology partners
                   </h2>
-                  <p className="mt-1 text-muted-foreground font-inter">
+                  <p className="mt-1 text-muted-foreground">
                     Property management systems, booking engines and platforms already connected to
                     Channex — {shownPartners.length} shown.
                   </p>
@@ -313,7 +305,7 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
                   {shownPartners.map((partner) => (
                     <li
                       key={partner.id}
-                      className="flex items-center gap-3 rounded-lg border border-border/60 bg-background p-3"
+                      className="flex items-center gap-3 rounded-lg border border-border bg-background p-3"
                     >
                       <IntegrationLogo
                         name={partner.name}
