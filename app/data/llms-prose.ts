@@ -1,5 +1,5 @@
 import { CARD_PAYMENTS_ID, MESSAGING_PRICE_TEXT, cardIntro, cardOptions, cardRetention, coreFeatures, developerTools } from "@/data/features";
-import { CHANNEL_API_URL, AI_BUILD_DESCRIPTION, INTEGRATION_GUIDE_PATH, SYNC_DESCRIPTION, CONTENT_ROADMAP, limitations, API_RESPONSE_NOTE, SUPPORT_HOURS, SUPPORT_NOTE } from "@/data/integration-copy";
+import { CHANNEL_API_URL, AI_BUILD_DESCRIPTION, INTEGRATION_GUIDE_PATH, SYNC_DESCRIPTION, CONTENT_ROADMAP, limitations, SUPPORT_HOURS, SUPPORT_NOTE } from "@/data/integration-copy";
 // Hand-written prose for /llms.txt. The Pricing Model section that used to
 // live between these two chunks is now generated from app/data/pricing.ts by
 // the llms.txt route so it can never drift from the pricing page.
@@ -43,7 +43,7 @@ never competes with its partners.
 - Properties: ${approx(HOTEL_PROPERTY_COUNT)} hotel properties and ${approx(VR_LISTING_COUNT)} vacation rental / outdoor hospitality listings
 - Channel connections: ${approx(CHANNEL_CONNECTION_COUNT)} live property-to-channel connections
 - OTA connections: ${OTA_CHANNEL_COUNT} OTAs and booking channels (see the integrations directory)
-- API response time: sub-100ms. ${API_RESPONSE_NOTE}
+- Uptime commitment: at least 99.5% uptime, measured monthly (Customer Agreement section 9.2; exclusions apply, see section 9.3). https://channex.io/policy#terms
 
 ## Core Features
 - White-label through the API — PMS partners build their own channel management interface inside their PMS using the Channex API, including channel setup and mapping, so their users never need to see a Channex screen. An embeddable Channex mapping screen is available as an alternative. Channel API docs: ${CHANNEL_API_URL}
