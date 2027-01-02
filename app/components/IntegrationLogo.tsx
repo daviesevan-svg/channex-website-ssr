@@ -33,6 +33,8 @@ interface Props {
   className?: string;
   /** Text size for the monogram. */
   textClassName?: string;
+  /** Draw a bordered tile, so every entry in a list has the same footprint. */
+  framed?: boolean;
 }
 
 // The slot (`className`) is deliberately allowed to be wider than it is tall.
@@ -40,9 +42,17 @@ interface Props {
 // they render only a few pixels high and read as a smudge. A wide slot gives
 // them room while `object-contain` still leaves square logos square, and the
 // monogram stays a square inside the same slot so every row stays aligned.
-export default function IntegrationLogo({ name, logo, className = "w-16 h-16", textClassName = "text-lg" }: Props) {
+export default function IntegrationLogo({
+  name,
+  logo,
+  className = "w-16 h-16",
+  textClassName = "text-lg",
+  framed = false,
+}: Props) {
+  const frame = framed ? " overflow-hidden rounded-md border border-border bg-white px-2.5 py-2" : "";
+
   return (
-    <div className={`${className} flex flex-none items-center justify-center`}>
+    <div className={`${className} flex flex-none items-center justify-center${frame}`}>
       {logo ? (
         <img
           src={logo}

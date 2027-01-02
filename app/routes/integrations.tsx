@@ -10,7 +10,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import IntegrationLogo from "@/components/IntegrationLogo";
 import { pageMeta } from "@/lib/seo";
-import { integrationsIndex } from "@/lib/integrations.server";
+import { integrationsIndex, type ChannelRow, type PartnerRow } from "@/lib/integrations.server";
 import { OTA_CHANNEL_COUNT, PARTNER_COUNT } from "@/data/counts";
 import type { Route } from "./+types/integrations";
 
@@ -67,6 +67,90 @@ const MissingChannel = ({ className = "" }: { className?: string }) => (
       Tell us which channel <ArrowRight size={18} />
     </Link>
   </aside>
+);
+
+const CategoryBadges = ({ categories, className = "" }: { categories: string[]; className?: string }) => {
+  const shown = visibleCategories(categories);
+  return (
+    <div className={`flex flex-wrap gap-1 ${className}`}>
+      {shown.slice(0, 3).map((category) => (
+        <Badge key={category} variant="outline" className={`text-xs ${getCategoryColor(category)}`}>
+          {category}
+        </Badge>
+      ))}
+      {shown.length > 3 && (
+        <Badge variant="outline" className="text-xs">
+          +{shown.length - 3}
+        </Badge>
+      )}
+    </div>
+  );
+};
+
+// List view: one ruled panel per section. Every channel column but the
+// description has a fixed width, so logos, names, descriptions and actions
+// line up from row to row whatever the content.
+const ChannelListRow = ({ channel }: { channel: ChannelRow }) => (
+  <li className="group grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 p-4 transition-colors hover:bg-muted/40 sm:grid-cols-[7rem_minmax(0,1fr)] sm:px-5 md:grid-cols-[7rem_minmax(0,1fr)_8rem] md:gap-x-5 lg:grid-cols-[8rem_16rem_minmax(0,1fr)_8rem] lg:gap-x-6 lg:py-5 xl:grid-cols-[8rem_18rem_minmax(0,1fr)_8rem]">
+    <IntegrationLogo
+      framed
+      name={channel.name}
+      logo={channel.logo}
+      className="h-14 w-full sm:h-16 md:row-span-2 lg:row-span-1"
+      textClassName="text-base"
+    />
+    <div className="min-w-0 md:self-end lg:self-center">
+      <h3 className="text-lg font-semibold leading-snug text-foreground [overflow-wrap:anywhere] transition-colors group-hover:text-primary">
+        {channel.name}
+      </h3>
+      <CategoryBadges categories={channel.categories} className="mt-2" />
+    </div>
+    <p className="col-span-2 line-clamp-4 text-sm leading-relaxed text-muted-foreground md:col-span-1 md:col-start-2 md:self-start lg:col-start-auto xl:line-clamp-3 lg:self-center">
+      {channel.description}
+    </p>
+    <Button
+      variant="outline"
+      size="sm"
+      asChild
+      className="col-span-2 justify-self-end bg-card group-hover:border-primary group-hover:text-primary md:col-span-1 md:col-start-3 md:row-span-2 md:row-start-1 md:w-full lg:col-start-auto lg:row-span-1 lg:row-start-auto"
+    >
+      <Link prefetch="intent" to={`/integrations/${channel.slug}`}>
+        Learn More <ArrowRight aria-hidden="true" />
+      </Link>
+    </Button>
+  </li>
+);
+
+// Partners have no description or page. There are hundreds of them, so wide
+// screens show two rows side by side. Each row draws its own right and bottom
+// rule, and the panel clips the ones on its outer edge.
+const PartnerList = ({ partners }: { partners: PartnerRow[] }) => (
+  <div className="overflow-hidden rounded-lg border border-border bg-card">
+    <ul className="-mb-px -mr-px grid lg:grid-cols-2">
+      {partners.map((partner) => (
+        <li
+          key={partner.id}
+          className="flex items-center gap-4 border-b border-r border-border px-4 py-2.5 sm:gap-5 sm:px-5 lg:[&:last-child:nth-child(odd)]:border-r-transparent"
+        >
+          <IntegrationLogo
+            framed
+            name={partner.name}
+            logo={partner.logo}
+            className="h-12 w-20 sm:w-24"
+            textClassName="text-xs"
+          />
+          <div className="grid min-w-0 flex-1 items-center gap-x-5 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xl:gap-x-4">
+            <div className="min-w-0 text-base font-medium leading-snug text-foreground [overflow-wrap:anywhere]">
+              {partner.name}
+            </div>
+            {visibleCategories(partner.categories).length > 0 && (
+              <CategoryBadges categories={partner.categories} className="min-w-0" />
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
 );
 
 const Integrations = ({ loaderData }: Route.ComponentProps) => {
@@ -233,69 +317,52 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
                   </p>
                 </div>
 
-                <div
-                  className={
-                    viewMode === "grid"
-                      ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-6"
-                      : "space-y-4"
-                  }
-                >
-                  {shownChannels.map((channel) => (
-                    <Card
-                      key={channel.id}
-                      className={`group hover:border-primary transition-colors flex ${
-                        viewMode === "list" ? "flex-row" : "flex-col"
-                      }`}
-                    >
-                      <CardHeader className={viewMode === "list" ? "pb-3" : ""}>
-                        <div className="flex items-start gap-3">
-                          <IntegrationLogo
-                            name={channel.name}
-                            logo={channel.logo}
-                            className="w-28 h-20"
-                            textClassName="text-xl"
-                          />
-                          <div className="flex-1 min-w-0">
-                            <CardTitle className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                              {channel.name}
-                            </CardTitle>
-                            <div className="flex flex-wrap gap-1 mt-2">
-                              {visibleCategories(channel.categories)
-                                .slice(0, 3)
-                                .map((category) => (
-                                  <Badge
-                                    key={category}
-                                    variant="outline"
-                                    className={`text-xs ${getCategoryColor(category)}`}
-                                  >
-                                    {category}
-                                  </Badge>
-                                ))}
-                              {visibleCategories(channel.categories).length > 3 && (
-                                <Badge variant="outline" className="text-xs">
-                                  +{visibleCategories(channel.categories).length - 3}
-                                </Badge>
-                              )}
+                {viewMode === "list" ? (
+                  <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+                    {shownChannels.map((channel) => (
+                      <ChannelListRow key={channel.id} channel={channel} />
+                    ))}
+                  </ul>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-6">
+                    {shownChannels.map((channel) => (
+                      <Card
+                        key={channel.id}
+                        className="group hover:border-primary transition-colors flex flex-col"
+                      >
+                        <CardHeader>
+                          <div className="flex items-start gap-3">
+                            <IntegrationLogo
+                              name={channel.name}
+                              logo={channel.logo}
+                              className="w-28 h-20"
+                              textClassName="text-xl"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <CardTitle className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
+                                {channel.name}
+                              </CardTitle>
+                              <CategoryBadges categories={channel.categories} className="mt-2" />
                             </div>
                           </div>
-                        </div>
-                      </CardHeader>
+                        </CardHeader>
 
-                      <CardContent className={`flex flex-1 flex-col ${viewMode === "list" ? "pt-0" : ""}`}>
-                        {/* Clamped so every card is the same height; the full
-                            text is still in the HTML and on the channel page. */}
-                        <CardDescription className="text-sm text-muted-foreground leading-relaxed line-clamp-4">
-                          {channel.description}
-                        </CardDescription>
-                        <div className="mt-auto pt-4">
-                          <Button variant="ghost" size="sm" asChild>
-                            <Link prefetch="intent" to={`/integrations/${channel.slug}`}>Learn More</Link>
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
+                        <CardContent className="flex flex-1 flex-col">
+                          {/* Clamped so every card is the same height; the full
+                              text is still in the HTML and on the channel page. */}
+                          <CardDescription className="text-sm text-muted-foreground leading-relaxed line-clamp-4">
+                            {channel.description}
+                          </CardDescription>
+                          <div className="mt-auto pt-4">
+                            <Button variant="ghost" size="sm" asChild>
+                              <Link prefetch="intent" to={`/integrations/${channel.slug}`}>Learn More</Link>
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                )}
 
                 <MissingChannel className="mt-12" />
               </div>
@@ -325,29 +392,33 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
                   </p>
                 </div>
 
-                <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-                  {shownPartners.map((partner) => (
-                    <li
-                      key={partner.id}
-                      className="flex items-center gap-3 rounded-lg border border-border bg-background p-3"
-                    >
-                      <IntegrationLogo
-                        name={partner.name}
-                        logo={partner.logo}
-                        className="w-16 h-10"
-                        textClassName="text-xs"
-                      />
-                      <div className="min-w-0">
-                        <div className="truncate text-sm font-medium text-foreground" title={partner.name}>
-                          {partner.name}
+                {viewMode === "list" ? (
+                  <PartnerList partners={shownPartners} />
+                ) : (
+                  <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+                    {shownPartners.map((partner) => (
+                      <li
+                        key={partner.id}
+                        className="flex items-center gap-3 rounded-lg border border-border bg-background p-3"
+                      >
+                        <IntegrationLogo
+                          name={partner.name}
+                          logo={partner.logo}
+                          className="w-16 h-10"
+                          textClassName="text-xs"
+                        />
+                        <div className="min-w-0">
+                          <div className="truncate text-sm font-medium text-foreground" title={partner.name}>
+                            {partner.name}
+                          </div>
+                          <div className="truncate text-xs text-muted-foreground">
+                            {visibleCategories(partner.categories).slice(0, 2).join(" · ")}
+                          </div>
                         </div>
-                        <div className="truncate text-xs text-muted-foreground">
-                          {visibleCategories(partner.categories).slice(0, 2).join(" · ")}
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </section>
           )}
