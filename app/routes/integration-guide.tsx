@@ -36,12 +36,15 @@ export default function IntegrationGuide() {
               <a href="https://staging.channex.io/" className="btn-primary">Create a free staging account</a>
               <a href={MARKDOWN} className="btn-outline">Read as Markdown</a>
             </div>
+            <p className="mt-5 text-sm text-muted-foreground">
+              New to Channex? <Link to="/start-integration" className="text-link">Start with the short overview</Link>.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14">
-            <nav aria-label="On this page" className="border-t-2 border-foreground pt-4 lg:sticky lg:top-28">
+            <nav aria-label="On this page" className="border-t-2 border-foreground pt-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pb-2">
               <h2 className="mb-3 font-sans text-sm font-semibold tracking-normal">On this page</h2>
-              <ol className="space-y-2.5 text-sm leading-snug">
+              <ol className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm leading-snug lg:grid-cols-1 lg:gap-y-2">
                 {[{ id: "prompt", title: "Starter prompt" }, ...guideSections].map(({ id, title }) => (
                   <li key={id}><a href={`#${id}`} className="text-muted-foreground hover:text-primary">{title}</a></li>
                 ))}
@@ -64,8 +67,9 @@ export default function IntegrationGuide() {
                 </div>
               </section>
 
-              {guideSections.map(({ id, title, intro, points, check, links }) => (
-                <section key={id} id={id} className="scroll-mt-8 border-t-2 border-foreground pt-6">
+              {guideSections.map(({ id, alias, title, intro, points, code, check, links }) => (
+                <section key={id} id={id} className="relative scroll-mt-8 border-t-2 border-foreground pt-6">
+                  {alias && <span id={alias} className="absolute top-0 scroll-mt-8" />}
                   <h2 className="text-3xl font-semibold">{title}</h2>
                   <p className="mt-3 text-lg leading-relaxed text-muted-foreground"><Inline text={intro} /></p>
                   <ul className="mt-6 space-y-4">
@@ -76,6 +80,15 @@ export default function IntegrationGuide() {
                       </li>
                     ))}
                   </ul>
+                  {code && (
+                    <div className="mt-6 overflow-hidden rounded-lg bg-ink text-white">
+                      <div className="flex items-center justify-between border-b border-white/15 px-5 py-3">
+                        <span className="text-sm text-white/80">{code.label}</span>
+                        <CopyButton text={code.text} />
+                      </div>
+                      <pre className="overflow-x-auto p-5 font-mono text-sm leading-6" tabIndex={0} aria-label={code.label}><code>{code.text}</code></pre>
+                    </div>
+                  )}
                   {check && (
                     <p className="mt-6 border-l-4 border-signal bg-card px-5 py-4 leading-relaxed">
                       <strong className="font-semibold">Check it works:</strong> <Inline text={check} />
@@ -90,12 +103,12 @@ export default function IntegrationGuide() {
               ))}
 
               <aside className="bg-primary p-6 text-white sm:p-8">
-                <h2 className="text-2xl font-semibold">Ready to go live?</h2>
+                <h2 className="text-2xl font-semibold">Ready to start building?</h2>
                 <p className="mt-3 leading-relaxed text-white/90">
-                  Production access needs Channex certification and authorization from the property's OTA account owner.
+                  Staging and certification are free. For a question about scope, tell us your property type, the channels you need and what your PMS supports.
                 </p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                  <Link to="/connect-first-property#certification" className="btn-signal">See the certification steps</Link>
+                  <a href="https://staging.channex.io/" className="btn-signal">Create a free staging account</a>
                   <Link to="/contact" className="btn-ghost-light">Talk to the team</Link>
                 </div>
               </aside>
