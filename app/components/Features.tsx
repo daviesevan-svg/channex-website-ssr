@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Copy } from "lucide-react";
 import { Link } from "react-router";
-import { AI_BUILD_TITLE, AI_BUILD_DESCRIPTION, AI_SKILL_URL, SYNC_DESCRIPTION } from "@/data/integration-copy";
+import { CHANNEL_API_URL, DATA_HANDLING_DESCRIPTION, WHITE_LABEL_DESCRIPTION, AI_BUILD_TITLE, AI_BUILD_DESCRIPTION, AI_SKILL_URL, SYNC_DESCRIPTION } from "@/data/integration-copy";
 
 const outbound = ["Availability", "Rates", "Restrictions"];
 const inbound = ["Reservations", "Modifications", "Cancellations"];
@@ -12,8 +12,8 @@ const details = [
     description: "We sell through software, never direct to hotels. Whether you're a PMS vendor or a hotel group building in-house, we're never competing with you.",
   },
   {
-    title: "Enterprise security",
-    description: "GDPR compliant, with activity logs and audit trails. Card handling designed in line with PCI DSS and processed by PCI DSS-certified providers.",
+    title: "Data handling",
+    description: DATA_HANDLING_DESCRIPTION,
     link: { href: "/policy#security", label: "Read the security policy" },
   },
   {
@@ -22,11 +22,12 @@ const details = [
   },
 ];
 
-const swatches = [
-  { name: "Green", color: "#0F6B4F" },
-  { name: "Red", color: "#B3261E" },
-  { name: "Teal", color: "#0B6477" },
-  { name: "Black", color: "#1C1C1C" },
+// The common connection flow from the Channel API docs (CHANNEL_API_URL).
+const setupSteps = [
+  { screen: "Choose a booking channel", calls: ["GET /channels/list"] },
+  { screen: "Enter the hotel ID and test it", calls: ["POST /channels/test_connection"] },
+  { screen: "Match rooms and rates", calls: ["POST /channels/mapping_details", "POST /channels"] },
+  { screen: "Go live", calls: ["POST /channels/{id}/activate"] },
 ];
 
 const CURL = `# Set CHANNEX_API_KEY to your staging API key.
@@ -36,76 +37,52 @@ curl --fail-with-body \\
   --header "user-api-key: $CHANNEX_API_KEY" \\
   --header 'Accept: application/json'`;
 
-const WhiteLabelDemo = () => {
-  const [brand, setBrand] = useState("Your PMS");
-  const [color, setColor] = useState(swatches[0].color);
-  const name = brand.trim() || "Your PMS";
-  const domain = name.toLowerCase().replace(/[^a-z0-9]+/g, "") || "yourpms";
-
-  return (
-    <div className="grid gap-10 bg-card border border-border p-5 sm:p-8 lg:grid-cols-12 lg:p-12">
-      <div className="flex flex-col lg:col-span-5">
-        <h3 className="text-3xl font-semibold leading-tight lg:text-4xl">Full white-label</h3>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-          Your brand everywhere. No 'Powered by' badges. Custom domains supported. You own the relationship.
-        </p>
-        <div className="mt-8">
-          <label htmlFor="brand-demo" className="text-sm font-semibold">Try your product name</label>
-          <div className="mt-2 flex flex-wrap items-center gap-4">
-            <input
-              id="brand-demo"
-              value={brand}
-              maxLength={24}
-              autoComplete="off"
-              onChange={(e) => setBrand(e.target.value)}
-              onFocus={(e) => e.target.select()}
-              className="h-11 min-w-0 flex-1 basis-40 rounded-md border border-input bg-white px-3 text-base"
-            />
-            <div role="group" aria-label="Brand colour" className="flex gap-2">
-              {swatches.map((s) => (
-                <button
-                  key={s.color}
-                  type="button"
-                  aria-label={s.name}
-                  aria-pressed={color === s.color}
-                  onClick={() => setColor(s.color)}
-                  style={{ backgroundColor: s.color }}
-                  className={`h-8 w-8 rounded-md ${color === s.color ? "ring-2 ring-foreground ring-offset-2" : ""}`}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <figure className="min-w-0 overflow-hidden rounded-lg border border-border lg:col-span-7">
-        <div className="truncate border-b border-border bg-muted px-4 py-2 font-mono text-xs text-muted-foreground">
-          channels.{domain}.com
-        </div>
-        <div className="flex items-center gap-3 px-4 py-4 text-white transition-colors" style={{ backgroundColor: color }}>
-          <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-sm bg-white font-display text-lg font-bold" style={{ color }}>
-            {name[0].toUpperCase()}
-          </span>
-          <span className="truncate font-display text-2xl font-semibold">{name}</span>
-        </div>
-        <div className="p-4 sm:p-6">
-          <p className="font-semibold">Connected channels</p>
-          <ul className="mt-3 divide-y divide-border border-y border-border text-sm">
-            {["Booking.com", "Airbnb", "Expedia"].map((c) => (
-              <li key={c} className="flex items-center justify-between py-3">
-                <span className="font-medium">{c}</span>
-                <span className="flex items-center gap-1.5 font-medium" style={{ color }}>
-                  <Check size={16} aria-hidden="true" /> Connected
-                </span>
-              </li>
-            ))}
-          </ul>
-          <figcaption className="mt-4 text-sm text-muted-foreground">Illustration. Channex runs underneath, out of sight.</figcaption>
-        </div>
-      </figure>
+const WhiteLabel = () => (
+  <div className="grid gap-10 border border-border bg-card p-5 sm:p-8 lg:grid-cols-12 lg:p-12">
+    <div className="lg:col-span-5">
+      <h3 className="text-3xl font-semibold leading-tight lg:text-4xl">White-label through the API</h3>
+      <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{WHITE_LABEL_DESCRIPTION}</p>
+      <p className="mt-4 leading-relaxed text-muted-foreground">
+        You decide how connecting a channel looks and works, and you keep the customer relationship. The Channel and
+        Mapping API is included in the plan.
+      </p>
+      <a href={CHANNEL_API_URL} target="_blank" rel="noopener noreferrer" className="text-link mt-6 inline-block">
+        Read the Channel API docs
+      </a>
     </div>
-  );
-};
+
+    <figure className="min-w-0 lg:col-span-7">
+      <div className="hidden grid-cols-[minmax(0,5fr)_minmax(0,7fr)] text-sm font-semibold sm:grid" aria-hidden="true">
+        <p className="border-x-2 border-t-2 border-foreground px-4 py-3">What your users do in your PMS</p>
+        <p className="bg-ink px-4 py-3 text-white">What your PMS calls in Channex</p>
+      </div>
+      <ol className="border-2 border-foreground sm:border-0">
+        {setupSteps.map(({ screen, calls }, i) => (
+          <li key={screen} className={`grid sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] ${i === setupSteps.length - 1 ? "sm:[&>p]:border-b-2" : ""}`}>
+            <p className="flex items-center gap-3 border-foreground px-4 py-4 font-medium sm:border-l-2 sm:border-t sm:py-5">
+              <span className="flex h-7 w-7 flex-none items-center justify-center bg-signal text-sm font-semibold text-ink">{i + 1}</span>
+              {screen}
+            </p>
+            <ul aria-label="Channex API calls" className="flex flex-col justify-center gap-1.5 bg-ink px-4 py-4 font-mono text-[13px] leading-snug text-white sm:border-t sm:border-white/15">
+              {calls.map((call) => {
+                const [method, path] = call.split(" ");
+                return (
+                  <li key={call} className="break-words">
+                    <span className="text-signal">{method}</span> {path}
+                  </li>
+                );
+              })}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      <figcaption className="mt-4 text-sm leading-relaxed text-muted-foreground">
+        A simplified example. The exact steps vary by channel, and the property still authorizes the connection on the
+        OTA side.
+      </figcaption>
+    </figure>
+  </div>
+);
 
 const Flow = ({ label, items, back }: { label: string; items: string[]; back?: boolean }) => {
   const Icon = back ? ArrowLeft : ArrowRight;
@@ -175,7 +152,7 @@ const Features = () => {
             </div>
           </div>
 
-          <WhiteLabelDemo />
+          <WhiteLabel />
 
           <div className="mt-12 grid gap-8 md:grid-cols-3 lg:mt-16 lg:gap-10">
             {details.map(({ title, description, link }) => (

@@ -1,5 +1,5 @@
 import IntegrationLimits from "@/components/IntegrationLimits";
-import { AI_BUILD_TITLE, AI_BUILD_DESCRIPTION, SYNC_DESCRIPTION, API_RESPONSE_NOTE } from "@/data/integration-copy";
+import { DATA_HANDLING_DESCRIPTION, WHITE_LABEL_DESCRIPTION, AI_BUILD_TITLE, AI_BUILD_DESCRIPTION, SYNC_DESCRIPTION, API_RESPONSE_NOTE } from "@/data/integration-copy";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -26,7 +26,7 @@ export const meta: Route.MetaFunction = ({ location }) =>
               name: "What is a white-label channel manager API for PMS systems?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "An API that embeds OTA connectivity into your PMS under your own brand, handling rates, availability, restrictions and reservations across OTAs.",
+                text: "An API that lets you build OTA connectivity into your own PMS interface, handling channel setup, mapping, rates, availability, restrictions and reservations across OTAs.",
               },
             },
             {
@@ -46,14 +46,12 @@ export const meta: Route.MetaFunction = ({ location }) =>
 import { 
   Code2, 
   Zap, 
-  Shield, 
   Globe, 
   BarChart3, 
-  Smartphone,
+  Plug,
   ArrowRight,
   CheckCircle,
   Lock,
-  Activity,
   CreditCard,
   Puzzle,
   FileText,
@@ -68,10 +66,10 @@ import {
 const Features = () => {
   const coreFeatures = [
     {
-      icon: Smartphone,
+      icon: Plug,
       title: "White Label Channel Manager",
-      description: "Seamlessly integrates into PMS platforms with your brand, your experience — Channex stays invisible. Fast to implement via API or iFrame widget.",
-      highlight: "Your Brand"
+      description: WHITE_LABEL_DESCRIPTION,
+      highlight: "Channel API"
     },
     {
       icon: Zap,
@@ -94,8 +92,8 @@ const Features = () => {
     {
       icon: Users,
       title: "Multi-Property & Group Support",
-      description: "Manage multiple properties from a single integration. Scalable for PMS systems with enterprise hotel groups.",
-      highlight: "Enterprise Ready"
+      description: "Manage multiple properties from a single integration, including portfolios run by hotel groups.",
+      highlight: "Hotel groups"
     },
     {
       icon: Eye,
@@ -109,7 +107,7 @@ const Features = () => {
     {
       icon: CreditCard,
       title: "Payment Gateway API",
-      description: "Charge cards without PCI burden. Supports Stripe & other gateways with simple unified API for payments and refunds.",
+      description: "Charge cards and issue refunds through Stripe and other gateways with one API. Card processing is carried out by PCI DSS-compliant providers.",
       badge: "Optional Add-on"
     },
     {
@@ -117,19 +115,6 @@ const Features = () => {
       title: "Marketplace & App Integrations",
       description: "Connect to third-party apps (Pricelabs, Room Price Genie etc.) Future-ready for AI integrations & automation tools.",
       badge: "Optional"
-    }
-  ];
-
-  const securityFeatures = [
-    {
-      icon: Shield,
-      title: "GDPR Compliant",
-      description: "Secure data handling with full control over access to customer data."
-    },
-    {
-      icon: Activity,
-      title: "Activity Logs & Audit Trail",
-      description: "Track all API activity for troubleshooting and compliance with transparent data flow."
     }
   ];
 
@@ -314,44 +299,17 @@ const Features = () => {
         </div>
       </section>
 
-      {/* Security & Compliance */}
-      <section className="py-24 bg-secondary/50 border-y border-border">
+      {/* Data handling */}
+      <section className="py-16 bg-secondary/50 border-y border-border">
         <div className="container mx-auto px-4 lg:px-6">
-          <div className="text-center space-y-6 mb-20">
-            <div className="eyebrow">
-              Enterprise Grade
-            </div>
-            <h2 className="text-4xl lg:text-5xl font-semibold text-foreground">
-              Security & Compliance
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Enterprise-grade security and compliance built into every integration.
+          <div className="max-w-2xl mx-auto text-center space-y-4">
+            <h2 className="text-3xl font-semibold text-foreground">Data handling</h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              {DATA_HANDLING_DESCRIPTION} We process booking and guest data on your instructions, in line with UK GDPR.
             </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {securityFeatures.map((feature) => (
-              <Card 
-                key={feature.title}
-                className="border border-border hover:border-primary/30 transition-all duration-300 bg-card"
-              >
-                <CardContent className="p-8 space-y-6">
-                  <div className="p-4 bg-primary/10 rounded-xl w-fit">
-                    <feature.icon size={28} className="text-primary" />
-                  </div>
-                  
-                  <div>
-                    <h3 className="text-2xl font-semibold text-foreground mb-2">
-                      {feature.title}
-                    </h3>
-                    
-                    <p className="text-muted-foreground leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+            <p>
+              <a href="/policy#security" className="text-link">Read the security policy</a>
+            </p>
           </div>
         </div>
       </section>

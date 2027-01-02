@@ -1,4 +1,4 @@
-import { AI_BUILD_DESCRIPTION } from "@/data/integration-copy";
+import { AI_BUILD_DESCRIPTION, WHITE_LABEL_DESCRIPTION } from "@/data/integration-copy";
 // Single source of truth for pricing facts. Rendered by the /pricing page,
 // the /pricing-calculator, the /pricing.md markdown mirror, and /llms.txt —
 // change numbers here and every surface stays in sync.
@@ -174,8 +174,8 @@ export const faqs = [
     answer: "No. There are no setup fees. Onboarding and technical support are included in the platform fee."
   },
   {
-    question: "Can I white-label the Channex interface for my customers?",
-    answer: "Yes — the WhiteLabel plan is specifically designed for PMS providers and booking engines who want to offer channel management under their own brand. The interface, API responses, and documentation can all be white-labelled."
+    question: "How does white-labelling work?",
+    answer: `White-labelling is API-first. ${WHITE_LABEL_DESCRIPTION} If you would rather not build channel mapping yourself, you can embed the Channex mapping screen in your PMS instead.`
   },
   {
     question: "Which channels are supported?",

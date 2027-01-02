@@ -59,11 +59,11 @@ const About = () => {
   }, {
     icon: Target,
     title: "White Label by Design",
-    description: "Your brand stays front and center. We remain invisible while powering your connections behind the scenes."
+    description: "You build the interface inside your own PMS using our API. We stay behind the scenes, handling the connections."
   }, {
     icon: Zap,
     title: "Global Scale",
-    description: "From boutique hotels to enterprise chains, our infrastructure scales to meet any demand worldwide."
+    description: "From boutique hotels to hotel groups, our partners connect properties around the world."
   }];
 
   const teamMembers = [{
@@ -112,7 +112,7 @@ const About = () => {
     { year: "2015", title: "The problem, first-hand", description: "Our founder builds his own PMS while running hotels — and hits the channel-manager wall" },
     { year: "2019", title: "PMS sold", description: "The PMS is sold in December, but the connectivity gap it exposed is still there" },
     { year: "2020", title: "Channex founded", description: "Launched in January to build the channel manager that PMS had needed: modern API, per-property pricing, wholesale only" },
-    { year: "2022", title: "Enterprise scale", description: "Hundreds of PMS integrations live, serving properties around the clock" },
+    { year: "2022", title: "Growing reach", description: "Hundreds of PMS integrations live, serving properties around the clock" },
     { year: "Today", title: `${PMS_COUNT}+ PMS partners`, description: `${OTA_CHANNEL_COUNT} booking channels behind one API, serving partners worldwide` }
   ];
 

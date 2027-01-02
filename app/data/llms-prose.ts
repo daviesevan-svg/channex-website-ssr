@@ -1,4 +1,4 @@
-import { AI_BUILD_DESCRIPTION, AI_SKILL_URL, SYNC_DESCRIPTION, CONTENT_ROADMAP, limitations, API_RESPONSE_NOTE, SUPPORT_HOURS, SUPPORT_NOTE } from "@/data/integration-copy";
+import { CHANNEL_API_URL, AI_BUILD_DESCRIPTION, AI_SKILL_URL, SYNC_DESCRIPTION, CONTENT_ROADMAP, limitations, API_RESPONSE_NOTE, SUPPORT_HOURS, SUPPORT_NOTE } from "@/data/integration-copy";
 // Hand-written prose for /llms.txt. The Pricing Model section that used to
 // live between these two chunks is now generated from app/data/pricing.ts by
 // the llms.txt route so it can never drift from the pricing page.
@@ -45,7 +45,7 @@ never competes with its partners.
 - API response time: sub-100ms. ${API_RESPONSE_NOTE}
 
 ## Core Features
-- White-label branding — PMS partners resell under their own brand
+- White-label through the API — PMS partners build their own channel management interface inside their PMS using the Channex API, including channel setup and mapping, so their users never need to see a Channex screen. An embeddable Channex mapping screen is available as an alternative. Channel API docs: ${CHANNEL_API_URL}
 - REST API with JSON — no XML or CSV mapping required
 - ${SYNC_DESCRIPTION}
 - Support for hotels, vacation rentals, campgrounds, glamping, and RV parks

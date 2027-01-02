@@ -29,10 +29,10 @@ export const guideSections = [
     id: "scope", title: "3. Choose your first integration scope", owner: "You and your developer",
     paragraphs: [
       "Start with availability, rates, restrictions and reservation delivery. Map your PMS property, room types and rate plans to their Channex IDs. For a vacation rental, model the inventory your PMS actually sells; do not copy a multi-room hotel example unchanged.",
-      "You can create inventory through the API and embed Channex's channel mapping interface in your PMS using a one-time access token. This lets property users manage their connections within your product; OTA authorization and certification still have their own steps.",
+      "You can create inventory through the API and build your own channel setup and mapping screens with the Channel API, so property users manage their connections entirely within your product. Alternatively, you can embed Channex's channel mapping interface in your PMS using a one-time access token. OTA authorization and certification still have their own steps.",
       "Messaging and reviews are optional add-ons. Support is channel-specific: the messaging documentation covers Booking.com and Airbnb; the reviews documentation covers Airbnb, Expedia and Booking.com. Check the dedicated API docs for any additional feature you plan to offer.",
     ],
-    links: [{ label: "PMS integration guide", href: "https://docs.channex.io/guides/pms-integration-guide" }, { label: "Embed channel mapping", href: "https://docs.channex.io/api-v.1-documentation/channel-iframe" }, { label: "Messaging API", href: "https://docs.channex.io/api-v.1-documentation/messages-collection" }, { label: "Reviews API", href: "https://docs.channex.io/api-v.1-documentation/reviews-collection" }],
+    links: [{ label: "PMS integration guide", href: "https://docs.channex.io/guides/pms-integration-guide" }, { label: "Channel API", href: "https://docs.channex.io/api-v.1-documentation/channel-api" }, { label: "Embed channel mapping", href: "https://docs.channex.io/api-v.1-documentation/channel-iframe" }, { label: "Messaging API", href: "https://docs.channex.io/api-v.1-documentation/messages-collection" }, { label: "Reviews API", href: "https://docs.channex.io/api-v.1-documentation/reviews-collection" }],
   },
   {
     id: "limitations", title: "What Channex doesn’t support yet", owner: "Current scope and roadmap",

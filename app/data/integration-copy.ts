@@ -12,3 +12,6 @@ export const limitations = [
   { title: "Channel differences", description: "A supported channel does not necessarily support every pricing option, restriction, messaging or review feature. Check the channel-specific documentation before implementing a workflow." },
 ];
 export const CONTENT_ROADMAP = "Listing creation and content management are planned for Booking.com and Airbnb only in 2027. This is a roadmap target, not a guaranteed release date.";
+export const CHANNEL_API_URL = "https://docs.channex.io/api-v.1-documentation/channel-api";
+export const WHITE_LABEL_DESCRIPTION = "Build your own channel management screens inside your PMS with the Channex API, including channel setup and mapping. Your users work in your interface and never need to see a Channex screen.";
+export const DATA_HANDLING_DESCRIPTION = "Platform data is hosted in the EU and encrypted in transit and at rest. Bookings are deleted six months after departure.";
