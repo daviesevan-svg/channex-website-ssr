@@ -1,11 +1,12 @@
-import type { ComponentProps, ReactNode } from "react";
+import { Fragment, type ComponentProps, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SUPPORT_HOURS, SUPPORT_NOTE } from "@/data/integration-copy";
 import ContactForm from "./ContactForm";
 import LiveChatButton from "./LiveChatButton";
 
 interface Props {
-  /** Renders as the main content of /contact rather than a homepage section. */
+  /** Renders as the main content of /contact rather than a homepage section.
+   *  Below `lg` the form then sits between the intro and the contact details. */
   asPage?: boolean;
   /** Outcome of a no-JS form submission, passed in by the /contact route. */
   result?: ComponentProps<typeof ContactForm>["result"];
@@ -22,6 +23,7 @@ const Row = ({ label, labelClass = "", children }: { label: string; labelClass?:
 
 const Contact = ({ asPage = false, result, children }: Props) => {
   const Heading = asPage ? "h1" : "h2";
+  const Intro = asPage ? "div" : Fragment;
 
   return (
     <section
@@ -30,15 +32,17 @@ const Contact = ({ asPage = false, result, children }: Props) => {
     >
       <div className="container mx-auto px-4 lg:px-6">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-6">
-            {asPage && <p className="eyebrow mb-5">Contact</p>}
-            <Heading className="section-title">Ready to get started?</Heading>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Join hundreds of PMS providers and in-house teams already using Channex to connect their properties
-              worldwide. Our technical team is ready to help you integrate Channex with your PMS.
-            </p>
+          <div className={asPage ? "max-lg:contents lg:col-span-6" : "lg:col-span-6"}>
+            <Intro>
+              {asPage && <p className="eyebrow mb-5">Contact</p>}
+              <Heading className="section-title">Ready to get started?</Heading>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                Join hundreds of PMS providers and in-house teams already using Channex to connect their properties
+                worldwide. Our technical team is ready to help you integrate Channex with your PMS.
+              </p>
+            </Intro>
 
-            <dl className="mt-10 max-w-xl divide-y divide-border border-y border-border">
+            <dl className={`${asPage ? "max-lg:order-last lg:mt-10" : "mt-10"} max-w-xl divide-y divide-border border-y border-border`}>
               <Row label="Email us">
                 <a href="mailto:hello@channex.io" className="text-link">hello@channex.io</a>
                 <p className="mt-1 text-sm text-muted-foreground">{SUPPORT_HOURS}</p>
