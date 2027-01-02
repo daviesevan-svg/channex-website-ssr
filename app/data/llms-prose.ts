@@ -1,3 +1,4 @@
+import { CARD_PAYMENTS_ID, MESSAGING_PRICE_TEXT, cardIntro, cardOptions, cardRetention, coreFeatures, developerTools } from "@/data/features";
 import { CHANNEL_API_URL, AI_BUILD_DESCRIPTION, INTEGRATION_GUIDE_PATH, SYNC_DESCRIPTION, CONTENT_ROADMAP, limitations, API_RESPONSE_NOTE, SUPPORT_HOURS, SUPPORT_NOTE } from "@/data/integration-copy";
 // Hand-written prose for /llms.txt. The Pricing Model section that used to
 // live between these two chunks is now generated from app/data/pricing.ts by
@@ -51,8 +52,16 @@ never competes with its partners.
 - Support for hotels, vacation rentals, campgrounds, glamping, and RV parks
 - Transparent per-property pricing
 - ${AI_BUILD_DESCRIPTION}
-- Test sandbox environment
+${coreFeatures.map(({ id, title, summary, points, links }) => `- ${title}: ${summary}${id === "messages-reviews" ? ` Costs ${MESSAGING_PRICE_TEXT}.` : ""} ${points.join(" ")} Docs: ${links[0].href}`).join("\n")}
+${developerTools.map(({ title, text, code }) => `- ${title}: ${text}${code ? ` MCP server: ${code}` : ""}`).join("\n")}
+- Full feature list: https://channex.io/features
 - GDPR compliant. Card handling is designed in line with PCI DSS and processed by PCI DSS-certified providers; Channex itself is not certified to PCI DSS or ISO 27001
+
+## Guest cards and payments
+${cardIntro}
+${cardOptions.map(({ title, text, cost, links }) => `- ${title}: ${text}${cost ? ` Cost: ${cost}` : ""} Docs: ${links[0].href}`).join("\n")}
+- ${cardRetention}
+Details: https://channex.io/features#${CARD_PAYMENTS_ID}
 
 ## Supported Property Types
 - Hotels and serviced apartments
@@ -61,7 +70,7 @@ never competes with its partners.
 - Glamping properties
 
 ## OTA Connections (examples)
-Booking.com, Expedia, Airbnb, Vrbo, Hotels.com, Agoda, Trip.com and Hostelworld are examples. See the integrations directory for all ${OTA_CHANNEL_COUNT} OTA and booking channels; PMS and technology partners are counted separately.`;
+Booking.com, Expedia, Airbnb, Vrbo, Agoda, Hotelbeds, Trip.com and Hostelworld are examples. See the integrations directory for all ${OTA_CHANNEL_COUNT} OTA and booking channels; PMS and technology partners are counted separately.`;
 
 export const LLMS_PROSE_REST = `## How it compares to competitors
 - vs Staah: Channex offers white-label B2B partnerships; Staah primarily sells direct to properties
