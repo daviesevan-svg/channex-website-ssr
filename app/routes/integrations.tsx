@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Search, Filter, Grid, List, Download } from "lucide-react";
+import { Search, Filter, Grid, List, Download, ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import IntegrationLogo from "@/components/IntegrationLogo";
 import { pageMeta } from "@/lib/seo";
 import { integrationsIndex } from "@/lib/integrations.server";
+import { OTA_CHANNEL_COUNT, PARTNER_COUNT } from "@/data/counts";
 import type { Route } from "./+types/integrations";
 
 // The index is built server-side so the browser only receives names, categories
@@ -23,8 +24,8 @@ export async function loader() {
 export const meta: Route.MetaFunction = ({ loaderData, location }) =>
   pageMeta(
     {
-      title: "OTA & PMS Integrations | Channel Manager API",
-      description: `Browse ${loaderData?.channels.length ?? 60} OTA booking channels and ${loaderData?.partners.length ?? 360}+ PMS integrations powered by Channex's white-label channel manager API.`,
+      title: "OTA Channels & PMS Partners | Channel Manager API",
+      description: `${loaderData?.channels.length ?? OTA_CHANNEL_COUNT} booking channels available through the Channex API, and ${loaderData?.partners.length ?? PARTNER_COUNT} PMS and technology partners connected to it.`,
     },
     location,
   );
@@ -48,6 +49,25 @@ const fold = (s: string) =>
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase();
+
+// Source: docs.channex.io/about-channex-and-faq ("Can Channex add a missing
+// channel from our area?").
+const MissingChannel = ({ className = "" }: { className?: string }) => (
+  <aside
+    className={`flex flex-col gap-6 bg-primary p-6 text-left text-white sm:p-8 md:flex-row md:items-center md:justify-between md:gap-10 ${className}`}
+  >
+    <div className="max-w-2xl">
+      <h2 className="text-2xl font-semibold sm:text-3xl">Missing a channel?</h2>
+      <p className="mt-3 leading-relaxed text-white/90">
+        We are willing to add regional OTAs. To do that, we need the OTA to agree to a connection
+        with Channex and to provide its API documentation.
+      </p>
+    </div>
+    <Link to="/contact" prefetch="intent" className="btn-signal flex-none self-start md:self-auto">
+      Tell us which channel <ArrowRight size={18} />
+    </Link>
+  </aside>
+);
 
 const Integrations = ({ loaderData }: Route.ComponentProps) => {
   const { channels, partners, categoryCounts, total } = loaderData;
@@ -94,19 +114,14 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
       <section className="pt-28 pb-12 bg-secondary/50 border-b border-border">
         <div className="container mx-auto px-4 lg:px-6">
           <div className="space-y-6 max-w-4xl">
-            <h1 className="text-5xl lg:text-6xl font-semibold text-foreground">
-              Connect to
-              <span className="text-primary"> {total} Integrations</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-foreground">
+              <span className="text-primary">{channels.length} booking channels</span> through one API
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl">
-              Expand your reach with our comprehensive network of OTAs, PMS systems, and distribution
-              channels. From Booking.com to specialized platforms, we connect you everywhere.
+              Connect your PMS to OTAs, bedbanks and other booking channels, from Booking.com and
+              Airbnb to regional and specialist sites. Below them are the {partners.length} PMS and
+              technology partners connected to Channex.
             </p>
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="secondary" className="text-sm">{channels.length} OTA channels</Badge>
-              <Badge variant="secondary" className="text-sm">{partners.length} PMS &amp; tech partners</Badge>
-              <Badge variant="secondary" className="text-sm">One API</Badge>
-            </div>
             <div className="mt-6 flex">
               {/* Generated at build time by the emit-ota-xlsx Vite plugin and
                   served as an edge-cached static asset. */}
@@ -202,6 +217,7 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
             <Button variant="outline" onClick={clearFilters} className="mt-4">
               Clear filters
             </Button>
+            <MissingChannel className="mx-auto mt-10 max-w-4xl" />
           </div>
         </section>
       ) : (
@@ -283,6 +299,17 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
                     </Card>
                   ))}
                 </div>
+
+                <MissingChannel className="mt-12" />
+              </div>
+            </section>
+          )}
+
+          {/* A search that only finds partners still needs the prompt. */}
+          {shownChannels.length === 0 && searchTerm.trim() && (
+            <section className="py-12">
+              <div className="container mx-auto px-4 lg:px-6">
+                <MissingChannel />
               </div>
             </section>
           )}

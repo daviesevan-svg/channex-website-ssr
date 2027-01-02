@@ -5,13 +5,13 @@ import { OTA_CHANNEL_COUNT } from "@/data/counts";
 // Literal copies of entries in app/data/integrations.ts. Importing the dataset
 // here would ship all of it to the browser (see app/data/counts.ts).
 const partners = [
-  { name: "Booking.com", slug: "booking-com", logo: "/lovable-uploads/bookingcom-logo.webp" },
+  { name: "Booking.com", slug: "booking-com", logo: "/images/integrations/ota-booking-com.webp" },
   { name: "Airbnb", slug: "airbnb", logo: "/lovable-uploads/airbnb-logo.webp" },
-  { name: "Expedia", slug: "expedia", logo: "/lovable-uploads/expedia-logo.webp" },
-  { name: "Agoda", slug: "agoda", logo: "/lovable-uploads/agoda-logo.webp", zoom: true },
+  { name: "Expedia", slug: "expedia", logo: "/images/integrations/ota-expedia.webp" },
+  { name: "Agoda", slug: "agoda", logo: "/images/integrations/ota-agoda.webp" },
   { name: "HRS", slug: "hrs", logo: "/lovable-uploads/hrs-logo.webp" },
   { name: "Google Hotels", slug: "google-hotels-and-vacation-rentals", logo: "/lovable-uploads/google-hotels-logo.png" },
-  { name: "Trip.com", slug: "trip-com", logo: "/lovable-uploads/tripcom-logo.webp" },
+  { name: "Trip.com", slug: "trip-com", logo: "/images/integrations/ota-trip-com.webp" },
   { name: "Hostelworld", slug: "hostelworld", logo: "/lovable-uploads/hostelworld-logo.png" },
   { name: "Hotelbeds", slug: "hotelbeds", logo: "/lovable-uploads/hotelbeds-logo.webp" },
   { name: "Traveloka", slug: "traveloka", logo: "/lovable-uploads/traveloka-logo.webp" },
@@ -31,7 +31,7 @@ const Partners = () => {
         </div>
 
         <ul className="mt-12 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 lg:mt-16 lg:grid-cols-6">
-          {partners.map(({ name, slug, logo, zoom }) => (
+          {partners.map(({ name, slug, logo }) => (
             <li key={slug} className="bg-white">
               <Link
                 prefetch="intent"
@@ -39,7 +39,7 @@ const Partners = () => {
                 className="flex h-28 sm:h-36 flex-col items-center overflow-hidden justify-between px-4 pb-3 pt-4 sm:pb-4 sm:pt-6 transition-colors hover:bg-accent focus-visible:-outline-offset-2"
               >
                 <span className="flex h-12 w-full sm:h-16 items-center justify-center">
-                  <img src={logo} alt="" loading="lazy" decoding="async" className={`max-h-12 sm:max-h-16 max-w-full object-contain mix-blend-multiply sm:max-w-[8.5rem] ${zoom ? "scale-[1.8]" : ""}`} />
+                  <img src={logo} alt="" loading="lazy" decoding="async" className="max-h-12 sm:max-h-16 max-w-full object-contain mix-blend-multiply sm:max-w-[8.5rem]" />
                 </span>
                 <span className="text-sm font-medium text-muted-foreground">{name}</span>
               </Link>

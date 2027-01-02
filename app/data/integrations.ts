@@ -5,7 +5,7 @@ export const integrations: Integration[] = [
     id: "agoda", 
     name: "Agoda",
     description: "One of Asia's leading OTAs with a strong presence in Southeast Asia and global reach. Agoda offers competitive rates and extensive inventory for leisure and business travelers.",
-    icon: "/lovable-uploads/agoda-logo.webp",
+    icon: "/images/integrations/ota-agoda.webp",
     categories: ["OTA", "Global", "Asia"],
     slug: "agoda",
     longDescription: "Agoda is a premier online travel agency that connects travelers with accommodations worldwide, with a particular strength in the Asian market. As part of Booking Holdings Inc., Agoda provides a platform for hotels, vacation rentals, and unique stays to reach millions of travelers globally. Known for its competitive pricing, extensive inventory, and user-friendly booking experience, Agoda is an essential channel for properties looking to expand their reach in Asia and beyond.",
@@ -340,7 +340,7 @@ export const integrations: Integration[] = [
     id: "16",
     name: "Trip.com",
     description: "Attract travellers from Asia and beyond. Ideal for properties seeking a global audience with a focus on Asian markets.",
-    icon: "/lovable-uploads/tripcom-logo.webp",
+    icon: "/images/integrations/ota-trip-com.webp",
     categories: ["Asia", "Global", "OTA"],
     slug: "trip-com",
     longDescription: "Trip.com is China's leading online travel platform and one of the world's largest travel service providers. With over 400 million users globally, Trip.com offers unparalleled access to Chinese outbound travelers and growing Asian markets. Our integration enables properties to tap into this massive and lucrative market segment with localized services and payment methods.",
@@ -436,7 +436,7 @@ export const integrations: Integration[] = [
     id: "19",
     name: "VRBO",
     description: "Manage vacation rental bookings seamlessly. Perfect for properties offering unique stays and family-friendly accommodations.",
-    icon: "/lovable-uploads/vrbo-logo.webp",
+    icon: "/images/integrations/ota-vrbo.webp",
     categories: ["Vacation Rentals", "Global", "OTA"],
     slug: "vrbo",
     longDescription: "VRBO (Vacation Rentals by Owner) is the world's leading vacation rental marketplace, specializing in whole-home rentals for families and groups. As part of Expedia Group, VRBO connects property owners with travelers seeking authentic, home-like experiences. Our integration provides comprehensive tools for managing vacation rental bookings and property optimization across this premium platform.",
@@ -777,7 +777,7 @@ export const integrations: Integration[] = [
     id: "44",
     name: "Booking.com",
     description: "Connect your PMS to Booking.com for seamless management of rates, availability, and reservations. Ideal for all property types aiming for global reach.",
-    icon: "/lovable-uploads/bookingcom-logo.webp",
+    icon: "/images/integrations/ota-booking-com.webp",
     categories: ["OTA", "Global"],
     slug: "booking-com",
     longDescription: "Booking.com is the world's leading digital travel company, connecting properties with millions of travelers worldwide. Our integration provides real-time synchronization of rates, availability, and reservations, ensuring your property maintains optimal visibility and booking efficiency across this massive platform.",
@@ -845,7 +845,7 @@ export const integrations: Integration[] = [
     id: "45",
     name: "Expedia",
     description: "Integrate your PMS with Expedia to streamline bookings, rates, and availability. Perfect for properties targeting a wide, global audience.",
-    icon: "/lovable-uploads/expedia-logo.webp",
+    icon: "/images/integrations/ota-expedia.webp",
     categories: ["OTA", "Global"],
     slug: "expedia",
     longDescription: "Expedia Group is one of the world's largest online travel companies, reaching over 750 million people annually across its family of brands including Expedia.com, Hotels.com, and Vrbo. Our integration provides seamless connectivity to this massive distribution network, enabling properties to manage rates, availability, and bookings across multiple Expedia Group platforms from a single interface.",
@@ -5109,6 +5109,121 @@ export const integrations: Integration[] = [
     icon: "/images/integrations/ota-bookd.svg",
     categories: ["Vacation Rentals", "Global", "OTA"],
     website: "https://bookd.direct/"
+  },
+  {
+    // From mandiratravel.com (About Us, Contact Us, register-agent). Channex
+    // changelog 2026-12-22; no channel code published when added. Logo is their
+    // header mandira.png, trimmed.
+    id: "mandira-abadi",
+    slug: "mandira-abadi",
+    name: "Mandira Abadi",
+    aliases: ["Mandira Travel", "MandiraTravel.com", "MDA"],
+    description: "B2B hotel reservation company based in Surabaya, Indonesia, and established in 2001. Travel agents book hotels for their clients in real time through its Mandira Travel portal.",
+    icon: "/images/integrations/ota-mandira-abadi.webp",
+    categories: ["OTA", "B2B", "Asia"],
+    website: "https://www.mandiratravel.com/"
+  },
+  {
+    // From unpaqd.com (home, About us) and host.unpaqd.com. Formerly
+    // BidYourStay. Channex changelog 2026-12-16; no channel code published when
+    // added. Logo from their unpaqd_logo.svg.
+    id: "unpaqd",
+    slug: "unpaqd",
+    name: "Unpaqd",
+    aliases: ["BidYourStay"],
+    description: "Indian booking platform for villas, homestays and hotels, where travellers book directly with hosts. Unpaqd says it charges hosts no commission per booking.",
+    icon: "/images/integrations/ota-unpaqd.webp",
+    categories: ["OTA", "Asia", "Hotels", "Vacation Rentals"],
+    website: "https://unpaqd.com/"
+  },
+  {
+    // From sval.ee (About us, For hotels, and the 2026-11-24 post announcing the
+    // rename from Metsa.ai, which names Channex). Channex adapter Metsa (docs:
+    // channel-api-examples/metsa). Logo from their favicon.svg.
+    id: "sval",
+    slug: "sval",
+    name: "Sval",
+    aliases: ["Metsa", "Metsa.ai", "Sval Travel"],
+    description: "Curated collection of independent, nature-focused hotels across Europe, formerly called Metsa. Travellers start with an activity such as hiking, cycling or skiing and find a stay that fits.",
+    icon: "/images/integrations/ota-sval.webp",
+    categories: ["OTA", "Europe"],
+    website: "https://sval.ee/"
+  },
+  {
+    // From nomadstudent.co (home, Terms). Nomad Student Ltd, London. Channex
+    // adapter NomadStudent, code NST (docs: channel-api-examples/nomad-student).
+    // Logo is their SVG favicon.
+    id: "nomad-student",
+    slug: "nomad-student",
+    name: "Nomad Student",
+    aliases: ["NomadStudents", "NomadStudent", "NST"],
+    description: "Marketplace where verified students book short stays in student-only accommodation across the UK and Europe. Accommodation operators list rooms and studios that would otherwise sit empty.",
+    icon: "/images/integrations/ota-nomad-student.webp",
+    categories: ["OTA", "Europe", "Vacation Rentals"],
+    website: "https://nomadstudent.co/"
+  },
+  {
+    // From offer2stay.co.uk (home, About). Channex adapter Offer2Stay, code O2S
+    // (docs: channel-api-examples/offer2stay). Logo is their icon-512.png.
+    id: "offer2stay",
+    slug: "offer2stay",
+    name: "Offer2Stay",
+    aliases: ["Offer 2 Stay", "Offer to Stay", "O2S"],
+    description: "UK booking platform for holiday lets, serviced apartments and contractor stays. Guests can book at the listed price, make an offer, or post a request and let hosts send offers.",
+    icon: "/images/integrations/ota-offer2stay.webp",
+    categories: ["OTA", "Europe", "Vacation Rentals"],
+    website: "https://www.offer2stay.co.uk/"
+  },
+  {
+    // From stayinto.com (home, About, How it works, Legal notice). Channex
+    // changelog 2026-09-08, code SYT. Logo is their icon.svg; the wordmark is
+    // too wide for a tile.
+    id: "stayinto",
+    slug: "stayinto",
+    name: "Stayinto",
+    aliases: ["Stay Into", "SYT"],
+    description: "Paris-based OTA for hotels, villas and apartments, which travellers can combine with yacht charters and local experiences. Booking and payment take place on Stayinto.",
+    icon: "/images/integrations/ota-stayinto.webp",
+    categories: ["OTA", "Global", "Hotels", "Vacation Rentals"],
+    website: "https://stayinto.com/en"
+  },
+  {
+    // From book.julian-alps.com (accommodations page and FAQ). Channex adapter
+    // JulianAlpsBooking, code JAB (docs:
+    // channel-api-examples/julian-alps-booking). Logo from their
+    // Logo-JA-BOOK-ENG.svg.
+    id: "julian-alps-booking",
+    slug: "julian-alps-booking",
+    name: "Julian Alps Booking",
+    aliases: ["JA Book", "JABook", "JulianAlpsBooking", "JAB"],
+    description: "Official accommodation booking platform of the Julian Alps Association in Slovenia, branded JA Book. It lists hotels, apartments, tourist farms and campsites, and travellers can combine stays in several destinations in one cart.",
+    icon: "/images/integrations/ota-julian-alps-booking.webp",
+    categories: ["OTA", "Europe", "Hotels", "Vacation Rentals", "Outdoor"],
+    website: "https://book.julian-alps.com/en/accommodations"
+  },
+  {
+    // From vibelobby.com (home page). Channex adapter VibeLobby, code VLB (docs:
+    // channel-api-examples/vibe-lobby). Logo is their favicon.png, also used in
+    // the header.
+    id: "vibelobby",
+    slug: "vibelobby",
+    name: "VibeLobby",
+    aliases: ["Vibe Lobby", "VLB"],
+    description: "Hotel booking app for solo travellers and digital nomads, with hotels worldwide. Guests can join their hotel's group chat before they arrive and meet other travellers in the same city.",
+    icon: "/images/integrations/ota-vibelobby.webp",
+    categories: ["OTA", "Global"],
+    website: "https://vibelobby.com/"
+  },
+  {
+    // From padelbound.com (home, Contact). Channex changelog 2026-03-09, code
+    // PBD. No logo: their thin, wide wordmark is hard to read in a tile.
+    id: "padelbound",
+    slug: "padelbound",
+    name: "PadelBound",
+    aliases: ["Padel Bound", "PBD"],
+    description: "Belgium-based booking platform for padel holidays. It lists villas and hotels with padel courts, along with padel camps and clinics.",
+    categories: ["OTA", "Global", "Hotels", "Vacation Rentals"],
+    website: "https://www.padelbound.com/"
   },
   {
     "id": "keyspms",

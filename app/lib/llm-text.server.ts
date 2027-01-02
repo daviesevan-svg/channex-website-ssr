@@ -174,9 +174,11 @@ export function buildIntegrationsMarkdown(): string {
     })
     .join("\n\n");
 
+  const channelCount = integrations.filter(hasDetailPage).length;
+
   return `# Channex Integrations Directory
 
-> ${integrations.length} OTAs, PMS systems, and distribution channels connected to the Channex channel manager API.
+> ${channelCount} booking channels available through the Channex channel manager API, and ${integrations.length - channelCount} PMS and technology partners connected to it.
 > Booking channels have their own page (linked); PMS and technology partners are listed by name.
 > Human version: ${SITE_URL}/integrations
 
