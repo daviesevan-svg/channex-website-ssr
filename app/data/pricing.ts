@@ -245,7 +245,7 @@ export const faqs: Faq[] = [
   {
     group: PAYING,
     question: "What agreement do we sign?",
-    answer: "You sign up on our standard Customer Agreement, published in full on our Terms & Policies page at channex.io/policy. Read it before you sign up: it covers fees and billing, notice and termination, data protection and support."
+    answer: "You sign up on our standard Customer Agreement, published in full at channex.io/terms. Read it before you sign up: it covers fees and billing, notice and termination, data protection and support."
   },
   {
     question: "Is there a setup or onboarding fee?",

@@ -1,20 +1,25 @@
-const PolicyNavigation = () => {
-  return (
-    <div className="flex flex-wrap gap-4 justify-center border-b pb-6">
-      <a href="#terms" className="text-primary hover:text-primary/80 transition-colors font-medium">
-        Terms and Services
-      </a>
-      <a href="#privacy" className="text-primary hover:text-primary/80 transition-colors font-medium">
-        Privacy Policy
-      </a>
-      <a href="#acceptable" className="text-primary hover:text-primary/80 transition-colors font-medium">
-        Acceptable Use Policy
-      </a>
-      <a href="#security" className="text-primary hover:text-primary/80 transition-colors font-medium">
-        Security Policy
-      </a>
-    </div>
-  );
-};
+import { Link } from "react-router";
+import { policies, type PolicyPath } from "@/data/legal";
+
+const PolicyNavigation = ({ current }: { current: PolicyPath }) => (
+  <nav aria-label="Terms and policies" className="no-print border-b border-border">
+    <ul className="grid grid-cols-2 gap-x-4 text-[15px] font-medium sm:flex sm:flex-wrap sm:gap-x-8">
+      {policies.map(({ path, name }) => (
+        <li key={path}>
+          <Link
+            to={path}
+            prefetch="intent"
+            aria-current={path === current ? "page" : undefined}
+            className={`-mb-px block border-b-2 py-2.5 transition sm:py-3-colors ${
+              path === current ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {name}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </nav>
+);
 
 export default PolicyNavigation;

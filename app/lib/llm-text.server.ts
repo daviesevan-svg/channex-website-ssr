@@ -27,6 +27,8 @@ import { blogPosts } from "@/data/blogPosts";
 import { integrations } from "@/data/integrations";
 import { hasDetailPage, integrationSlug } from "@/lib/integrations.server";
 import { SITE_URL } from "@/lib/seo";
+import { DPA_PATH, policies, POLICY_INDEX_PATH, TRUST_PATH } from "@/data/legal";
+import { certification, questionnaire, STATUS_URL, trustPrecedence, trustTopics, type TrustPoint } from "@/data/trust";
 
 // Plain-text/markdown mirrors of the site for LLMs and agents. Everything is
 // generated from the same data modules the pages render from, so it cannot
@@ -129,7 +131,7 @@ ${OVERAGE_FEES.map((o) => `  - ${o.item}: ${o.fee}${o.note ? ` (${o.note})` : ""
 - The $${PLATFORM_FEE}/month platform fee is charged per account on top of per-property charges, even with 0 live properties.
 - All prices are in USD, excluding VAT. Payment is by card only.
 - Billed monthly. ${CONTRACT_TERMS} No setup fees.
-- Channex contracts on its standard Customer Agreement, published in full at https://channex.io/policy.
+- Channex contracts on its standard Customer Agreement, published in full at https://channex.io/terms.
 
 ## Example Monthly Cost
 
@@ -206,6 +208,34 @@ ${sections}
 `;
 }
 
+const absolute = (href: string) => (href.startsWith("/") ? `${SITE_URL}${href}` : href);
+const trustLine = ({ text, sources }: TrustPoint) =>
+  `- ${text} (Source: ${sources.map(({ label, href }) => `[${label}](${absolute(href)})`).join("; ")})`;
+
+function buildTrustMarkdown(): string {
+  const topics = trustTopics.map(({ title, points, table }) => {
+    const rows = (table?.rows ?? []).map(([data, period]) => trustLine({ text: `${data}: ${period}`, sources: [table!.source] }));
+    return `### ${title}\n${[...rows, ...points.map(trustLine)].join("\n")}`;
+  });
+  return `## Trust and reliability
+Summary: ${SITE_URL}${TRUST_PATH}
+Service status: ${STATUS_URL}
+${trustPrecedence}
+
+### Certification
+${trustLine(certification)}
+
+${topics.join("\n\n")}
+
+### Security questionnaires
+${trustLine(questionnaire)}
+
+## Terms and policies
+${policies.map(({ name, path, summary }) => `- [${name}](${SITE_URL}${path}) — ${summary}`).join("\n")}
+- [Data Protection Addendum](${SITE_URL}${DPA_PATH}) — section 21 of the Customer Agreement
+- [All terms and policies](${SITE_URL}${POLICY_INDEX_PATH})`;
+}
+
 export function buildLlmsTxt(baseProse: string): string {
   const posts = blogPosts
     .slice()
@@ -214,6 +244,8 @@ export function buildLlmsTxt(baseProse: string): string {
     .join("\n");
 
   return `${baseProse.trim()}
+
+${buildTrustMarkdown()}
 
 ## Machine-Readable Pages (Markdown)
 - [Build your Channex integration](${SITE_URL}/integration-guide.md) — detailed guide for developers and AI coding assistants: scope, implementation, OTA authorization, certification and going live

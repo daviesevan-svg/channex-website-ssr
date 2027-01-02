@@ -1497,7 +1497,7 @@ export const blogPosts: BlogPost[] = [
       <p>Su describes its pricing as a flat fee per property or per unit, with a minimum and maximum monthly fee per hotel. You get the actual numbers by talking to their team.</p>
 
       <h3>Is there a contract?</h3>
-      <p>Yes. Our standard <a href="/policy#terms">Customer Agreement</a> runs for one year and renews automatically for another year at a time, unless your order says otherwise. You're not locked in, though. You can cancel any time with 30 days' written notice.</p>
+      <p>Yes. Our standard <a href="/terms">Customer Agreement</a> runs for one year and renews automatically for another year at a time, unless your order says otherwise. You're not locked in, though. You can cancel any time with 30 days' written notice.</p>
       <p>We bill monthly, in advance. If you're a new customer and it's not working out, cancel within 30 days of your first payment and we'll refund your first monthly invoice.</p>
 
       <h3>How does white-label work?</h3>
@@ -1597,7 +1597,7 @@ export const blogPosts: BlogPost[] = [
         <li><a href="${INTEGRATION_GUIDE_PATH}">Integration guide for developers and AI assistants</a></li>
         <li><a href="https://docs.channex.io/">API docs</a></li>
         <li><a href="/pricing">Pricing</a></li>
-        <li><a href="/policy#terms">Customer Agreement</a></li>
+        <li><a href="/terms">Customer Agreement</a></li>
       </ul>
       <p class="text-sm text-muted-foreground">Su sources: <a href="https://www.su-api.com/">su-api.com</a>, <a href="https://www.su-api.com/private-label-channel-manager/">product page</a>, <a href="https://go.su-api.com/su-pricing">pricing</a> and <a href="https://suissu.gitbook.io/su-api-documentation">API docs</a>. STAAH's founding year is from <a href="https://www.theaccessgroup.com/en-au/about/news/the-access-group-launches-apac-hospitality-division-with-the-acquisition-of-staah/">The Access Group</a>.</p>
       </div>

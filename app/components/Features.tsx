@@ -14,7 +14,7 @@ const details = [
   {
     title: "Data handling",
     description: DATA_HANDLING_DESCRIPTION,
-    link: { href: "/policy#security", label: "Read the security policy" },
+    link: { href: "/trust", label: "See how we handle data and security" },
   },
   {
     title: "Logs for troubleshooting",
