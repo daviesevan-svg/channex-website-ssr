@@ -2,14 +2,23 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, NavLink } from "react-router";
 
-const links = [
+const links: { to: string; label: string; external?: boolean }[] = [
   { to: "/features", label: "Features" },
   { to: "/integrations", label: "Integrations" },
   { to: "/pricing", label: "Pricing" },
   { to: "/start-integration", label: "Start Integration" },
+  { to: "https://docs.channex.io/", label: "Docs", external: true },
   { to: "/blog", label: "Blog" },
   { to: "/about", label: "About" },
 ];
+
+const navClass = (isActive: boolean) =>
+  `whitespace-nowrap text-[15px] font-medium underline-offset-8 decoration-2 transition-colors hover:text-primary ${
+    isActive ? "text-primary underline" : "text-foreground"
+  }`;
+
+const mobileClass = (isActive: boolean) =>
+  `block border-b border-border py-3.5 font-display text-2xl font-medium ${isActive ? "text-primary" : ""}`;
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -25,8 +34,8 @@ const Header = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background border-b border-border">
-      <div className="container mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-6">
-        <Link prefetch="intent" to="/" className="flex items-center gap-2.5">
+      <div className="container mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4 xl:gap-6">
+        <Link prefetch="intent" to="/" className="flex shrink-0 items-center gap-2.5">
           {/* 96px source for a 32px slot — covers 3x displays with nothing to
               spare. The old asset was a 130px PNG. */}
           <img
@@ -39,24 +48,21 @@ const Header = () => {
           <span className="font-display text-2xl font-semibold tracking-tight text-foreground">Channex</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:flex items-center gap-6 xl:gap-8">
-          {links.map(({ to, label }) => (
-            <NavLink
-              key={to}
-              prefetch="intent"
-              to={to}
-              className={({ isActive }) =>
-                `whitespace-nowrap text-[15px] font-medium underline-offset-8 decoration-2 transition-colors hover:text-primary ${
-                  isActive ? "text-primary underline" : "text-foreground"
-                }`
-              }
-            >
-              {label}
-            </NavLink>
-          ))}
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-5 xl:gap-8">
+          {links.map(({ to, label, external }) =>
+            external ? (
+              <a key={to} href={to} target="_blank" rel="noopener noreferrer" className={navClass(false)}>
+                {label}
+              </a>
+            ) : (
+              <NavLink key={to} prefetch="intent" to={to} className={({ isActive }) => navClass(isActive)}>
+                {label}
+              </NavLink>
+            ),
+          )}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-5">
+        <div className="hidden lg:flex shrink-0 items-center gap-4 xl:gap-5">
           <a
             href="https://app.channex.io/"
             target="_blank"
@@ -89,19 +95,30 @@ const Header = () => {
       {isMobileMenuOpen && (
         <div id="mobile-menu" className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-background border-y border-border">
           <nav aria-label="Mobile" className="container mx-auto px-4 pb-6">
-            {links.map(({ to, label }) => (
-              <NavLink
-                key={to}
-                prefetch="intent"
-                to={to}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={({ isActive }) =>
-                  `block border-b border-border py-3.5 font-display text-2xl font-medium ${isActive ? "text-primary" : ""}`
-                }
-              >
-                {label}
-              </NavLink>
-            ))}
+            {links.map(({ to, label, external }) =>
+              external ? (
+                <a
+                  key={to}
+                  href={to}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={mobileClass(false)}
+                >
+                  {label}
+                </a>
+              ) : (
+                <NavLink
+                  key={to}
+                  prefetch="intent"
+                  to={to}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={({ isActive }) => mobileClass(isActive)}
+                >
+                  {label}
+                </NavLink>
+              ),
+            )}
             <div className="grid grid-cols-2 gap-3 pt-6">
               <a href="https://app.channex.io/" target="_blank" rel="noopener noreferrer" className="btn-outline">
                 Login
