@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { Search, Filter, Grid, List, Download, ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { Input } from "@/components/ui/input";
@@ -75,24 +75,21 @@ const Integrations = ({ loaderData }: Route.ComponentProps) => {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
-  const matches = (item: { name: string; aliases?: string[]; categories: string[] }) => {
-    const query = fold(searchTerm.trim());
-    const matchesSearch = [item.name, ...(item.aliases ?? [])].some((name) =>
-      fold(name).includes(query),
-    );
-    const matchesCategories =
-      selectedCategories.length === 0 || selectedCategories.some((c) => item.categories.includes(c));
-    return matchesSearch && matchesCategories;
-  };
+  const matches = useCallback(
+    (item: { name: string; aliases?: string[]; categories: string[] }) => {
+      const query = fold(searchTerm.trim());
+      const matchesSearch = [item.name, ...(item.aliases ?? [])].some((name) =>
+        fold(name).includes(query),
+      );
+      const matchesCategories =
+        selectedCategories.length === 0 || selectedCategories.some((c) => item.categories.includes(c));
+      return matchesSearch && matchesCategories;
+    },
+    [searchTerm, selectedCategories],
+  );
 
-  const shownChannels = useMemo(
-    () => channels.filter(matches),
-    [channels, searchTerm, selectedCategories],
-  );
-  const shownPartners = useMemo(
-    () => partners.filter(matches),
-    [partners, searchTerm, selectedCategories],
-  );
+  const shownChannels = useMemo(() => channels.filter(matches), [channels, matches]);
+  const shownPartners = useMemo(() => partners.filter(matches), [partners, matches]);
   const shownTotal = shownChannels.length + shownPartners.length;
 
   const toggleCategory = (category: string) => {
