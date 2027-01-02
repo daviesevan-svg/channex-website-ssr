@@ -258,7 +258,11 @@ await each(redirects, async ([from, { to, status }]) => {
     const expected = new URL(to, SITE_URL + from);
     if (decode(actual.href, decodeURI) !== decode(expected.href, decodeURI)) fail(from, `redirects to ${res.location}, expected ${to}`);
   }
-  addRef("link", actual.href, from);
+  const target = resolveRef(actual.href, from, SITE_URL);
+  if (!target?.path) return;
+  const { res: landed } = await follow(target.path);
+  if (landed.status !== 200) fail(from, `redirects to ${target.path}, which returns ${statusOf(landed)}`);
+  else if (target.hash) anchors.set(`${target.path}#${target.hash}`, from);
 });
 
 // --- Links, images and assets ------------------------------------------------
