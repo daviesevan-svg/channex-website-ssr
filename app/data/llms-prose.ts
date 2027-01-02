@@ -90,12 +90,11 @@ ${SUPPORT_HOURS}. ${SUPPORT_NOTE}
 ## AI-assisted integration
 ${AI_BUILD_DESCRIPTION}
 Implementation guide for any AI coding assistant: https://channex.io${INTEGRATION_GUIDE_PATH}.md
-Going-live guide: https://channex.io/connect-first-property.md
 API documentation index: https://docs.channex.io/llms.txt
 
 ## Integration Guide
-First-property overview: https://channex.io/connect-first-property
-Full guide: https://channex.io/start-integration
+Overview from signup to go-live: https://channex.io/start-integration
+Full guide: https://channex.io${INTEGRATION_GUIDE_PATH} (Markdown: https://channex.io${INTEGRATION_GUIDE_PATH}.md)
 
 ### Step 1 — Get Access
 - Read API docs at https://docs.channex.io
@@ -112,16 +111,21 @@ Full guide: https://channex.io/start-integration
 - Send daily rates and restrictions (minimum stay, closed dates) via separate API call
 
 ### Step 4 — Receive Bookings
-Two options (both recommended together):
-- **Pull method**: Poll the Booking Revisions Feed API across all properties. Acknowledge each revision after saving. When using webhooks, also poll this feed every 15–20 minutes as a backup.
-- **Push method (webhooks)**: Channex sends a webhook on new bookings. Pull the booking by ID, save it, and acknowledge. Must use HTTPS and return 200 OK.
+- **Webhooks**: Certification expects a webhook endpoint. Channex sends a webhook for each new, modified or cancelled booking. Fetch the booking revision by ID, save it, then acknowledge it.
+- **Backup polling**: Poll the Booking Revisions Feed across all properties every 15–20 minutes to catch anything a webhook missed.
 
 ### Certification
 Before going live, all integrations must pass Channex certification:
-- Efficiency check (no unnecessary API flooding)
-- Correct endpoint usage and best practices
-- Live screen-sharing session with Channex team
-- Full certification guide: https://docs.channex.io (see Certification Test Guide)
+- Certification is free
+- Run the test scenarios through your PMS and submit the task IDs
+- Only changes are sent, batched through a queue that respects rate limits
+- Live screen-sharing review with the Channex team
+- Full certification guide: https://docs.channex.io/api-v.1-documentation/pms-certification-tests
+
+### Going Live
+- Subscribe after certification. Nothing is charged before that.
+- The property owner authorizes Channex on each OTA, then rooms and rates are mapped and the connection is activated.
+- Details: https://channex.io${INTEGRATION_GUIDE_PATH}#go-live
 
 ### Authentication
 REST API with API key authentication. JSON-based. No XML or CSV required.

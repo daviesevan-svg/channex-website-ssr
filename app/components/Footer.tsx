@@ -56,8 +56,8 @@ const Footer = () => {
 
           <div className="lg:col-span-3">
             <Column title="Product">
+              <li><Link to="/start-integration" className={linkClass}>Start Integration</Link></li>
               <li><Link to="/integration-guide" className={linkClass}>Integration Guide</Link></li>
-              <li><Link to="/connect-first-property" className={linkClass}>Connect Your First Property</Link></li>
               <External href="https://docs.channex.io/">API Documentation</External>
               <li><Link prefetch="intent" to="/integrations" className={linkClass}>Integrations</Link></li>
               <li><Link prefetch="intent" to="/pricing" className={linkClass}>Pricing</Link></li>

@@ -194,8 +194,7 @@ export function buildLlmsTxt(baseProse: string): string {
   return `${baseProse.trim()}
 
 ## Machine-Readable Pages (Markdown)
-- [Build your Channex integration](${SITE_URL}/integration-guide.md) — implementation advice for developers and AI coding assistants
-- [Connect your first property](${SITE_URL}/connect-first-property.md) — PMS readiness, OTA authorization, sandbox, certification and production
+- [Build your Channex integration](${SITE_URL}/integration-guide.md) — detailed guide for developers and AI coding assistants: scope, implementation, OTA authorization, certification and going live
 - [Pricing](${SITE_URL}/pricing.md) — full pricing model, volume tiers, FAQ
 - [Integrations directory](${SITE_URL}/integrations.md) — all ${integrations.length} connected channels and PMS systems
 - Blog posts: append \`.md\` to any post URL for a markdown version

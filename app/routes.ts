@@ -18,8 +18,9 @@ export default [
   route("contact", "routes/contact.tsx"),
   route("pricing", "routes/pricing.tsx"),
   route("start-integration", "routes/start-integration.tsx"),
-  route("connect-first-property", "routes/connect-first-property.tsx"),
-  route("connect-first-property.md", "routes/connect-first-property-md.ts"),
+  // Retired guide; 301s to /integration-guide and its .md mirror.
+  route("connect-first-property", "routes/connect-first-property-redirect.ts"),
+  route("connect-first-property.md", "routes/connect-first-property-redirect.ts", { id: "connect-first-property-md" }),
   route("integration-guide", "routes/integration-guide.tsx"),
   route("integration-guide.md", "routes/integration-guide-md.ts"),
   route("blog", "routes/blog.tsx"),

@@ -1,448 +1,197 @@
-import IntegrationLimits from "@/components/IntegrationLimits";
-import { AI_BUILD_DESCRIPTION, INTEGRATION_GUIDE_PATH } from "@/data/integration-copy";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router";
+import type { Route } from "./+types/start-integration";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import IntegrationLimits from "@/components/IntegrationLimits";
+import { INTEGRATION_GUIDE_PATH, SYNC_DESCRIPTION } from "@/data/integration-copy";
+import { HOTEL_BASE_RATE, PLATFORM_FEE, VR_BASE_RATE } from "@/data/pricing";
 import { pageMeta } from "@/lib/seo";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { CheckCircle, AlertCircle, ArrowRight, ExternalLink } from "lucide-react";
-import type { Route } from "./+types/start-integration";
-import { Link } from "react-router";
 
 export const meta: Route.MetaFunction = ({ location }) =>
   pageMeta(
     {
       title: "Start Integration | Channel Manager API for PMS",
-      description: "Start integrating your PMS with Channex's white-label channel manager API.",
+      description: "How to connect your PMS to the Channex channel manager API: free staging, building, certification, subscribing and your first live property.",
     },
     location,
   );
 
-const StartIntegration = () => {
+const DOCS = "https://docs.channex.io";
+const STAGING = "https://staging.channex.io/";
+const guide = (id: string) => `${INTEGRATION_GUIDE_PATH}#${id}`;
+
+const prices = [
+  { value: `$${PLATFORM_FEE}`, label: "platform fee" },
+  { value: `$${HOTEL_BASE_RATE}`, label: "per hotel" },
+  { value: `$${VR_BASE_RATE.toFixed(2)}`, label: "per vacation rental unit" },
+];
+
+interface Step {
+  id: string;
+  title: string;
+  cost?: string;
+  body: string;
+  points?: string[];
+  links: { label: string; href: string }[];
+}
+
+const steps: Step[] = [
+  {
+    id: "fit",
+    title: "Check fit and prerequisites",
+    body: "Channex is for teams that build the software a property runs on: a commercial PMS, a booking engine or an in-house system. You need:",
+    points: [
+      "Software that manages availability, prices and reservations.",
+      "A developer who can build and maintain an API integration.",
+      "A server that keeps the API key private and can receive webhooks.",
+    ],
+    links: [
+      { label: "Choose your scope", href: guide("scope") },
+      { label: "Ask about your setup", href: "/contact" },
+    ],
+  },
+  {
+    id: "staging",
+    title: "Open a staging account",
+    cost: "Free",
+    body: "Sign up for staging and create an API key. You don't need a sales call or a card. Staging is separate from production, and Channex provides Booking.com test accounts for trying out bookings.",
+    links: [
+      { label: "Sign up for staging", href: STAGING },
+      { label: "Create an API key", href: `${DOCS}/application-documentation/api-key-access` },
+    ],
+  },
+  {
+    id: "build",
+    title: "Build the integration",
+    body: "Connect your PMS to the Channex API. Any AI coding assistant can help, and the guide includes a starter prompt.",
+    points: [
+      "Create properties, room types and rate plans.",
+      "Send availability, rates and restrictions when they change.",
+      "Receive bookings by webhook, with polling as a backup.",
+      "Add channel setup and mapping to your own interface.",
+    ],
+    links: [
+      { label: "Read the integration guide", href: INTEGRATION_GUIDE_PATH },
+      { label: "API reference", href: `${DOCS}/api-v.1-documentation/api-reference` },
+    ],
+  },
+  {
+    id: "certification",
+    title: "Pass certification",
+    cost: "Free",
+    body: "Run the certification tests through your PMS and submit the results. Then show the integration working on a live screen-sharing call with the Channex team.",
+    links: [
+      { label: "How certification works", href: guide("certification") },
+      { label: "Certification tests", href: `${DOCS}/api-v.1-documentation/pms-certification-tests` },
+    ],
+  },
+  {
+    id: "subscribe",
+    title: "Subscribe",
+    cost: "Billing starts",
+    body: "Nothing is charged until you subscribe after certification. From then on, the platform fee applies even with 0 live properties. Monthly prices, before volume discounts and extras, excluding VAT:",
+    links: [
+      { label: "Full pricing", href: "/pricing" },
+      { label: "Estimate your cost", href: "/pricing-calculator" },
+    ],
+  },
+  {
+    id: "go-live",
+    title: "Connect your first live property",
+    body: "The property owner authorizes Channex on each OTA. Map the rooms and rates, activate the connection and import future reservations where the channel supports it. Check the result on the OTA before adding more properties.",
+    links: [
+      { label: "Going live", href: guide("go-live") },
+      { label: "OTA authorization", href: guide("access") },
+    ],
+  },
+];
+
+const StepLink = ({ href, label }: { href: string; label: string }) =>
+  href.startsWith("/") ? (
+    <Link to={href} className="text-link">{label}</Link>
+  ) : (
+    <a href={href} className="text-link">{label}</a>
+  );
+
+export default function StartIntegration() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      
-      <main className="pt-28 pb-16">
-        <div className="container mx-auto px-4 lg:px-6 max-w-4xl">
-          {/* Hero Section */}
-          <div className="text-center mb-12">
-            <h1 className="text-5xl font-semibold text-foreground mb-4">
-              Start Integration
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Channex is an API platform designed to help Property Management Systems (PMS) seamlessly connect with multiple Online Travel Agencies (OTAs). Our service simplifies the complexity of OTA integrations, allowing you to focus on building great PMS experiences while we handle the connectivity.
+      <main className="pt-28 pb-20">
+        <div className="container mx-auto max-w-6xl px-4 lg:px-6">
+          <div className="mb-12 max-w-3xl lg:mb-16">
+            <p className="eyebrow mb-5">Start integration</p>
+            <h1 className="text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">From signup to your first live property</h1>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              Connect your PMS to Booking.com, Airbnb, Expedia and other channels through one API. {SYNC_DESCRIPTION}
             </p>
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+              <a href={STAGING} className="btn-primary col-span-2">Create a free staging account</a>
+              <Link to={INTEGRATION_GUIDE_PATH} className="btn-outline px-2 sm:px-6">Integration guide</Link>
+              <a href={`${DOCS}/`} className="btn-outline px-2 sm:px-6">API docs</a>
+            </div>
           </div>
 
-          <aside className="rounded-lg border border-primary/20 bg-primary/5 p-5 mb-8">
-            <p className="font-semibold mb-2">Connecting your first property?</p>
-            <p className="text-muted-foreground leading-relaxed">Before the API steps, read about OTA authorization, what you can automate, certification and going live.{" "}<Link to="/connect-first-property" className="text-primary underline underline-offset-4">Read the first-property guide</Link>.</p>
+          <ol className="border-t-2 border-foreground">
+            {steps.map(({ id, title, cost, body, points, links }, i) => (
+              <li key={id} id={id} className="grid scroll-mt-8 grid-cols-[2rem_minmax(0,1fr)] gap-x-3 gap-y-4 border-b border-border py-8 md:grid-cols-[4rem_minmax(0,5fr)_minmax(0,7fr)] md:gap-x-8 lg:py-10">
+                <span aria-hidden="true" className="font-display text-3xl font-semibold leading-none text-primary md:text-5xl">{i + 1}</span>
+                <div>
+                  <h2 className="text-2xl font-semibold leading-tight md:text-3xl">{title}</h2>
+                  {cost && (
+                    <p className={`mt-3 inline-block px-2 py-0.5 text-sm font-semibold ${cost === "Free" ? "bg-accent text-accent-foreground" : "bg-signal text-ink"}`}>{cost}</p>
+                  )}
+                </div>
+                <div className="col-span-2 md:col-span-1">
+                  <p className="text-lg leading-relaxed text-muted-foreground">{body}</p>
+                  {points && (
+                    <ul className="mt-4 space-y-2">
+                      {points.map((point) => (
+                        <li key={point} className="relative pl-6 leading-relaxed">
+                          <span aria-hidden="true" className="absolute left-0 top-2.5 h-2 w-2 bg-primary" />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {id === "subscribe" && (
+                    <dl className="mt-5 grid grid-cols-3 border border-border bg-card">
+                      {prices.map(({ value, label }) => (
+                        <div key={label} className="flex flex-col-reverse justify-end border-l border-border p-3 first:border-l-0 sm:p-4">
+                          <dt className="mt-1 text-sm text-muted-foreground">{label}</dt>
+                          <dd className="font-display text-2xl font-semibold leading-none sm:text-4xl">{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                  <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                    {links.map((link) => <li key={link.href}><StepLink {...link} /></li>)}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="my-12 lg:my-14">
+            <IntegrationLimits />
+          </div>
+
+          <aside className="bg-primary p-6 text-white sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:p-10">
+            <div className="max-w-xl">
+              <h2 className="text-2xl font-semibold sm:text-3xl">Ready for the details?</h2>
+              <p className="mt-3 leading-relaxed text-white/90">
+                The integration guide covers each step, with common mistakes and a way to check your work.
+              </p>
+            </div>
+            <div className="mt-6 flex flex-none flex-col gap-3 sm:flex-row lg:mt-0">
+              <Link to={INTEGRATION_GUIDE_PATH} className="btn-signal">Read the guide <ArrowRight size={18} /></Link>
+              <Link to="/contact" className="btn-ghost-light">Talk to the team</Link>
+            </div>
           </aside>
-
-          <p className="text-muted-foreground leading-relaxed mb-4">{AI_BUILD_DESCRIPTION}</p>
-          <Link to={INTEGRATION_GUIDE_PATH} className="inline-block mb-4 text-primary underline underline-offset-4">Read the build guide for developers and AI assistants</Link>
-          <IntegrationLimits />
-
-          {/* Prerequisites */}
-          <Card className="mb-8">
-            <CardContent className="p-6">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">
-                Prerequisites
-              </h2>
-              <p className="text-muted-foreground mb-4">
-                Before starting your integration with Channex, please ensure the following:
-              </p>
-              <ul className="space-y-3">
-                {[
-                  "You are a PMS or a software system capable of managing property availability, rates, and reservations.",
-                  "You have a developer (or technical team) who can build and maintain the integration using our RESTful API.",
-                  "You have access to at least one hotel/property account to use for testing availability, rates, and booking flows.",
-                  "Your system can securely store API credentials and manage authentication",
-                  "You are able to process and synchronise inventory updates in real time (recommended for best results).",
-                  "(Optional but recommended) You have a clear plan for how your system will handle booking modifications, cancellations, and overbookings."
-                ].map((item, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <CheckCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span className="text-foreground">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-
-          {/* Step 1 */}
-          <Card className="mb-8">
-            <CardContent className="p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <Badge variant="default" className="text-sm font-semibold">Step 1</Badge>
-                <h2 className="text-2xl font-semibold text-foreground">
-                  Get Access and Prepare Your Environment
-                </h2>
-              </div>
-              
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
-                    1. Review the API Documentation
-                  </h3>
-                  <p className="text-muted-foreground mb-2">
-                    Start by reading our API docs at docs.channex.io. This will help you understand the API structure, authentication, and key workflows for your integration.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
-                    2. Create a Staging Account
-                  </h3>
-                  <p className="text-muted-foreground mb-2">
-                    Sign up for a free account on our Staging Environment at staging.channex.io.
-                  </p>
-                  <p className="text-muted-foreground">
-                    The staging environment lets you safely build and test your integration before going live.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
-                    3. Generate an API Key
-                  </h3>
-                  <p className="text-muted-foreground">
-                    After creating your account, generate an API key to authenticate your API requests.{" "}
-                    <Button 
-                      variant="link" 
-                      className="p-0 h-auto"
-                      onClick={() => window.open('https://docs.channex.io/application-documentation/api-key-access#setup-an-api-key', '_blank')}
-                    >
-                      API Key Setup <ArrowRight className="h-4 w-4 ml-1" />
-                    </Button>
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Step 2 */}
-          <Card className="mb-8">
-            <CardContent className="p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <Badge variant="default" className="text-sm font-semibold">Step 2</Badge>
-                <h2 className="text-2xl font-semibold text-foreground">
-                  Create Your Property, Rooms, and Rates
-                </h2>
-              </div>
-              
-              <p className="text-muted-foreground mb-4">
-                We recommend creating properties, room types, and rate plans via the API. This approach speeds up onboarding and reduces the risk of manual data entry errors.
-              </p>
-
-              <div className="space-y-4">
-                {[
-                  { title: "Create a Property", desc: "Use the API to create a property (hotel or rental)." },
-                  { title: "Add Room Types", desc: "Define the rooms available at your property (e.g., Single Room, Suite)." },
-                  { title: "Set Up Rate Plans", desc: "Create rate plans for your rooms (e.g., Standard Rate, Non-Refundable)." }
-                ].map((item, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                    <div>
-                      <h4 className="font-semibold text-foreground">{item.title}</h4>
-                      <p className="text-sm text-muted-foreground">{item.desc}</p>
-                    </div>
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                     
-                      onClick={() => {
-                        const urls = [
-                          'https://docs.channex.io/api-v.1-documentation/hotels-collection#create-property',
-                          'https://docs.channex.io/api-v.1-documentation/room-types-collection#create-room-type', 
-                          'https://docs.channex.io/api-v.1-documentation/rate-plans-collection#create-rate-plan'
-                        ];
-                        window.open(urls[index], '_blank');
-                      }}
-                    >
-                      View API Guide <ExternalLink className="h-4 w-4 ml-1" />
-                    </Button>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Step 3 */}
-          <Card className="mb-8">
-            <CardContent className="p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <Badge variant="default" className="text-sm font-semibold">Step 3</Badge>
-                <h2 className="text-2xl font-semibold text-foreground">
-                  Send Availability, Prices, and Restrictions
-                </h2>
-              </div>
-              
-              <p className="text-muted-foreground mb-4">
-                You'll need to update your property's availability, prices, and restrictions using two separate API calls:
-              </p>
-
-              <div className="space-y-4 mb-6">
-                {[
-                  { title: "Update Availability", desc: "Use this API to send the number of available rooms for each date." },
-                  { title: "Update Prices & Restrictions", desc: "Use this API to send daily rates and apply restrictions such as minimum stay or closed dates." }
-                ].map((item, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                    <div>
-                      <h4 className="font-semibold text-foreground">{item.title}</h4>
-                      <p className="text-sm text-muted-foreground">{item.desc}</p>
-                    </div>
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                     
-                      onClick={() => {
-                        const urls = [
-                          'https://docs.channex.io/api-v.1-documentation/ari#update-availability',
-                          'https://docs.channex.io/api-v.1-documentation/ari#update-rate-and-restrictions'
-                        ];
-                        window.open(urls[index], '_blank');
-                      }}
-                    >
-                      View API Guide <ExternalLink className="h-4 w-4 ml-1" />
-                    </Button>
-                  </div>
-                ))}
-              </div>
-
-              <div className="bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
-                  <div>
-                    <h4 className="font-semibold text-green-800 dark:text-green-400">
-                      Verify Your Updates:
-                    </h4>
-                    <ul className="text-green-700 dark:text-green-300 text-sm mt-1 space-y-1">
-                      <li>• Check the API response for confirmation that your update was successful.</li>
-                      <li>• You can also log in to the Channex UI to double-check your availability and prices are correct.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Step 4 */}
-          <Card className="mb-8">
-            <CardContent className="p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <Badge variant="default" className="text-sm font-semibold">Step 4</Badge>
-                <h2 className="text-2xl font-semibold text-foreground">
-                  Receive Bookings
-                </h2>
-              </div>
-              
-              <p className="text-muted-foreground mb-6">
-                This is the final technical step before certification. You will need to receive new bookings from OTAs through Channex and save them into your PMS. After receiving a booking, you should also update your property's availability — even though Channex will already send automatic updates to OTAs. This ensures your system stays in sync.
-              </p>
-
-              <div className="border-l-4 border-primary pl-4 mb-6">
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  Two Ways to Receive Bookings
-                </h3>
-                <p className="text-muted-foreground">
-                  You can choose Pull or Push, or combine both for better reliability. Both methods are scalable when implemented correctly.
-                </p>
-              </div>
-
-              {/* Pull Method */}
-              <div className="mb-6">
-                <h3 className="text-lg font-semibold text-foreground mb-3">
-                  Option 1: Pull Method (Recommended for Simplicity)
-                </h3>
-                <div className="bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-4">
-                  <p className="text-blue-800 dark:text-blue-300">
-                    Use the Booking Revisions Feed API to check for new bookings across all properties.{" "}
-                    <Button 
-                      variant="link" 
-                      className="p-0 h-auto text-blue-600 dark:text-blue-400"
-                      onClick={() => window.open('https://docs.channex.io/api-v.1-documentation/bookings-collection#booking-revisions-feed', '_blank')}
-                    >
-                      Booking Revisions Feed <ArrowRight className="h-4 w-4 ml-1" />
-                    </Button>
-                  </p>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-foreground">Best Practice:</p>
-                      <p className="text-muted-foreground text-sm">
-                        Always request bookings for all properties in one API call. Avoid checking per property — this causes unnecessary load and many API calls per hour.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <AlertCircle className="h-5 w-5 text-blue-500 mt-0.5" />
-                    <p className="text-muted-foreground text-sm">
-                      If no new bookings are available, the API will return an empty result.
-                    </p>
-                  </div>
-
-                  <div className="bg-muted rounded-lg p-4">
-                    <p className="font-semibold text-foreground mb-2">When you receive a booking:</p>
-                    <ul className="text-muted-foreground text-sm space-y-1">
-                      <li>• Save it in your PMS.</li>
-                      <li>• Acknowledge the booking to confirm receipt: <Button variant="link" className="p-0 h-auto text-sm" onClick={() => window.open('https://docs.channex.io/api-v.1-documentation/bookings-collection#acknowledge-booking-revision-receiving', '_blank')}>Acknowledge Booking <ArrowRight className="h-3 w-3 ml-1" /></Button></li>
-                    </ul>
-                    <p className="text-sm text-orange-600 dark:text-orange-400 mt-2">
-                      Acknowledging is mandatory. Without it, Channex will continue sending the booking in the feed.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Push Method */}
-              <div className="mb-6">
-                <h3 className="text-lg font-semibold text-foreground mb-3">
-                  Option 2: Push Method (Webhook Notifications)
-                </h3>
-                <p className="text-muted-foreground mb-4">
-                  Channex can send a Webhook to your system as soon as a booking is created.
-                </p>
-
-                <div className="space-y-3 mb-4">
-                  <p className="text-muted-foreground">
-                    • Create your webhook here: <Button variant="link" className="p-0 h-auto" onClick={() => window.open('https://docs.channex.io/api-v.1-documentation/webhook-collection#create-webhook', '_blank')}>Create Webhook <ArrowRight className="h-4 w-4 ml-1" /></Button>
-                  </p>
-                  <p className="text-muted-foreground">• Your webhook URL must use HTTPS.</p>
-                  <p className="text-muted-foreground">• Your server must respond with a success status code (200 OK) even if an error occurs in your PMS (e.g., overbooking).</p>
-                </div>
-
-                <div className="bg-muted rounded-lg p-4">
-                  <p className="font-semibold text-foreground mb-2">When you receive a webhook:</p>
-                  <ol className="text-muted-foreground text-sm space-y-1">
-                    <li>1. Pull the booking revision by ID: <Button variant="link" className="p-0 h-auto text-sm" onClick={() => window.open('https://docs.channex.io/api-v.1-documentation/bookings-collection#get-booking-revision-by-id', '_blank')}>Get Booking by ID <ArrowRight className="h-3 w-3 ml-1" /></Button></li>
-                    <li>2. Save the booking in your PMS.</li>
-                    <li>3. Acknowledge the booking: <Button variant="link" className="p-0 h-auto text-sm" onClick={() => window.open('https://docs.channex.io/api-v.1-documentation/bookings-collection#acknowledge-booking-revision-receiving', '_blank')}>Acknowledge Booking <ArrowRight className="h-3 w-3 ml-1" /></Button></li>
-                  </ol>
-                </div>
-
-                <div className="bg-yellow-50 dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mt-4">
-                  <div className="flex items-start gap-3">
-                    <AlertCircle className="h-5 w-5 text-yellow-600 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-yellow-800 dark:text-yellow-400">Important:</p>
-                      <p className="text-yellow-700 dark:text-yellow-300 text-sm">
-                        Even if using webhooks, you must implement the Pull method as a backup, running every 15–20 minutes (cron job). This ensures you don't miss bookings if a webhook fails.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Final Step */}
-          <Card className="mb-8">
-            <CardContent className="p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <Badge variant="secondary" className="text-sm font-semibold">Final Step</Badge>
-                <h2 className="text-2xl font-semibold text-foreground">
-                  Certification
-                </h2>
-              </div>
-              
-              <p className="text-muted-foreground mb-6">
-                Before going live in production, your integration must pass the Channex Certification Process. This ensures your system works reliably and efficiently.
-              </p>
-
-              <h3 className="text-lg font-semibold text-foreground mb-3">
-                What We Look For During Certification:
-              </h3>
-              <ul className="space-y-2 mb-6">
-                {[
-                  "Your integration is efficient and does not flood our servers with unnecessary API calls.",
-                  "You are using the correct API endpoints and following best practices.",
-                  "Any workflows that could cause overbookings or missed updates are addressed before launch."
-                ].map((item, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <CheckCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                    <span className="text-foreground">{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-lg p-4 mb-6">
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
-                  <div>
-                    <p className="text-green-800 dark:text-green-400">
-                      View the full certification tests here:{" "}
-                      <Button 
-                        variant="link" 
-                        className="p-0 h-auto text-green-600 dark:text-green-400"
-                        onClick={() => window.open('https://docs.channex.io/api-v.1-documentation/pms-certification-tests', '_blank')}
-                      >
-                        Certification Test Guide <ArrowRight className="h-4 w-4 ml-1" />
-                      </Button>
-                    </p>
-                    <p className="text-green-700 dark:text-green-300 text-sm mt-1">
-                      If your PMS doesn't support a specific feature, just let us know in the test notes.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
-                  <div className="flex items-start gap-3">
-                    <AlertCircle className="h-5 w-5 text-red-600 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-red-800 dark:text-red-400">Important:</p>
-                      <ul className="text-red-700 dark:text-red-300 text-sm mt-1 space-y-1">
-                        <li>• Do not use Postman or manual API tools for the certification test.</li>
-                        <li>• All actions must be performed through your application to demonstrate a working integration.</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-                  <div className="flex items-start gap-3">
-                    <AlertCircle className="h-5 w-5 text-blue-600 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-blue-800 dark:text-blue-400 mb-1">Final Review:</p>
-                      <p className="text-blue-700 dark:text-blue-300 text-sm">
-                        Once you complete the certification tests and submit the form, we'll arrange a live screen-sharing session to:
-                      </p>
-                      <ul className="text-blue-700 dark:text-blue-300 text-sm mt-1 space-y-1">
-                        <li>• Review your test results</li>
-                        <li>• Watch your application perform key API operations in real time</li>
-                        <li>• Answer any final questions</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* CTA Section */}
-          <div className="text-center">
-            <Button 
-              size="lg" 
-             
-              onClick={() => window.open('https://docs.channex.io/', '_blank')}
-            >
-              Get Started with API Documentation
-              <ExternalLink className="h-5 w-5 ml-2" />
-            </Button>
-          </div>
         </div>
       </main>
-
       <Footer />
     </div>
   );
-};
-
-export default StartIntegration;
+}

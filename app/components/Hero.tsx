@@ -39,7 +39,7 @@ const Hero = () => {
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
           Already built a PMS?{" "}
-          <Link to="/connect-first-property" className="text-link">Connect your first Booking.com or Airbnb property</Link>.
+          <Link to="/integration-guide" className="text-link">Read the guide to connecting your first property</Link>.
         </p>
       </div>
 

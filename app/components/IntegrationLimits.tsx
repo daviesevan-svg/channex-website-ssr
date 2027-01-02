@@ -8,6 +8,6 @@ export default function IntegrationLimits() {
       {limitations.map((item) => <div key={item.title}><h3 className="font-semibold mb-2">{item.title}</h3><p className="text-muted-foreground leading-relaxed">{item.description}</p></div>)}
     </div>
     <p className="mt-6 border-t pt-5 text-muted-foreground leading-relaxed">{CONTENT_ROADMAP}</p>
-    <Link to="/connect-first-property#limitations" className="inline-block mt-4 text-primary underline underline-offset-4">Plan your first connection</Link>
+    <Link to="/integration-guide#scope" className="inline-block mt-4 text-primary underline underline-offset-4">Plan your integration</Link>
   </section>;
 }
