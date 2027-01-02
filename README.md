@@ -124,6 +124,17 @@ SPARKPOST_API_KEY=...
 # SPARKPOST_API_URL=http://127.0.0.1:8788
 ```
 
+## Images
+
+Images live in `public/images/`, grouped into `brand/`, `team/`, `blog/` and
+`integrations/`. Give new files a descriptive name. Each blog featured image
+(`<name>.webp`) needs a `<name>-og.jpg` sibling for social cards.
+
+`public/_redirects` permanently redirects the previous image URLs to their
+current locations. If you rename or replace one of those images, update its
+redirect too. Cloudflare allows 2,000 static redirects, and they must come
+before any wildcard rule.
+
 ## Deploy
 
 Push to `main` with a Cloudflare Workers Builds git integration configured (Cloudflare dashboard → Workers & Pages →

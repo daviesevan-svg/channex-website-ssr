@@ -30,7 +30,7 @@ export function loader() {
 // (app/lib/seo.ts); the SoftwareApplication JSON-LD lives on the homepage.
 
 export const links: Route.LinksFunction = () => [
-  { rel: "icon", href: "/lovable-uploads/147ee0ab-fa42-422d-9c56-59244be54b17.png", type: "image/png" },
+  { rel: "icon", href: "/images/brand/favicon.png", type: "image/png" },
   // Fonts are declared in app.css and served from our own origin (see the
   // @font-face comment there). Preloading the latin subset starts it in
   // parallel with the stylesheet rather than after the browser has parsed the
@@ -61,7 +61,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 // The site has no client-side data fetching, no toasts and no tooltips: it's
 // server-rendered pages with loaders. This used to wrap everything in
-// QueryClientProvider + TooltipProvider + two toast portals (Lovable
+// QueryClientProvider + TooltipProvider + two toast portals (leftover
 // scaffolding), which pulled react-query, sonner, next-themes and two Radix
 // packages into the chunk loaded on every page for nothing.
 export default function App() {

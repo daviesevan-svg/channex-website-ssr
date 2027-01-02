@@ -30,7 +30,7 @@ const Header = () => {
           {/* 96px source for a 32px slot — covers 3x displays with nothing to
               spare. The old asset was a 130px PNG. */}
           <img
-            src="/lovable-uploads/channex-logo-mark.webp"
+            src="/images/brand/channex-logo-mark.webp"
             alt="Channex logo"
             width={32}
             height={32}

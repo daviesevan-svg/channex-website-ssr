@@ -22,7 +22,7 @@ const Footer = () => {
           <div className="col-span-2 lg:col-span-5">
             <Link to="/" className="inline-flex items-center gap-2.5">
               <img
-                src="/lovable-uploads/channex-logo-mark.webp"
+                src="/images/brand/channex-logo-mark.webp"
                 alt="Channex logo"
                 width={32}
                 height={32}

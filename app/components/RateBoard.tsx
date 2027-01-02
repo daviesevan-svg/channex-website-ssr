@@ -179,7 +179,7 @@ const RateBoard = () => {
 
       <div className={`${ROW} min-h-12 bg-ink text-white`}>
         <div className={`${LABEL} gap-2 font-semibold`}>
-          <img src="/lovable-uploads/channex-logo-mark.webp" alt="" width={20} height={20} className="hidden h-5 w-5 rounded-sm sm:block" />
+          <img src="/images/brand/channex-logo-mark.webp" alt="" width={20} height={20} className="hidden h-5 w-5 rounded-sm sm:block" />
           Channex
         </div>
         {nights.map((_, i) => (
