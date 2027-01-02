@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import IntegrationLimits from "@/components/IntegrationLimits";
 import { INTEGRATION_GUIDE_PATH, SYNC_DESCRIPTION } from "@/data/integration-copy";
-import { HOTEL_BASE_RATE, PLATFORM_FEE, VR_BASE_RATE } from "@/data/pricing";
+import { CALCULATOR_PATH, HOTEL_BASE_RATE, PLATFORM_FEE, VR_BASE_RATE } from "@/data/pricing";
 import { pageMeta } from "@/lib/seo";
 
 export const meta: Route.MetaFunction = ({ location }) =>
@@ -93,7 +93,7 @@ const steps: Step[] = [
     body: "Nothing is charged until you subscribe after certification. From then on, the platform fee applies even with 0 live properties. Monthly prices, before volume discounts and extras, excluding VAT:",
     links: [
       { label: "Full pricing", href: "/pricing" },
-      { label: "Estimate your cost", href: "/pricing-calculator" },
+      { label: "Estimate your cost", href: CALCULATOR_PATH },
     ],
   },
   {
